@@ -1,172 +1,261 @@
-### PRD — 10xCards (MVP)
+# PRD — 10xCards
 
-### 1) Podsumowanie
-**10xCards** to webowa aplikacja do tworzenia i nauki fiszek (front/back) z wykorzystaniem AI oraz algorytmu powtórek **FSRS**. MVP koncentruje się na: CRUD fiszek, kontach OAuth (Google), generowaniu fiszek z wklejanego tekstu, tagach + trudności, wyszukiwaniu, sesjach dziennych FSRS oraz trybie offline (IndexedDB) dla nauki i ręcznej edycji. Backend działa w chmurze (**DigitalOcean**) i przechowuje dane w bazie.
+## 1) Podsumowanie
 
-### 2) Cele produktu
-- **Skrócić czas tworzenia fiszek** dzięki AI, przy zachowaniu wysokiej zgodności z tekstem źródłowym.
-- Zapewnić **skuteczne utrwalanie** przez powtórki (FSRS) w dziennej sesji.
-- Dostarczyć MVP nadające się do realnego użytku (Ty + znajomi), z kontrolą kosztów AI i monitoringiem.
+**10xCards** to webowa aplikacja do tworzenia i nauki fiszek (front/back) z wykorzystaniem AI oraz algorytmu powtórek **FSRS**.
+MVP skupia się wyłącznie na:
 
-### 3) Problem
+* szybkim generowaniu fiszek z wklejanego tekstu,
+* selekcji/edycji wygenerowanych kart,
+* codziennej nauce (FSRS),
+* kontroli kosztów AI.
+
+Backend działa w chmurze (**DigitalOcean**) i przechowuje dane w bazie.
+
+---
+
+## 2) Product Hypothesis (KLUCZOWE)
+
+> **Użytkownicy są w stanie wygenerować zestaw fiszek wystarczający do nauki bez ręcznego pisania większości kart, co mierzymy poprzez ≥75% acceptance rate fiszek wygenerowanych przez AI.**
+
+### Kryterium sukcesu MVP
+
+* Acceptance rate (AI → zapisane, także po edycji) **≥ 75%**
+
+### Kryterium porażki
+
+* Acceptance rate < 75% mimo iteracji promptów i limitów
+
+---
+
+## 3) Problem
+
 Manualne tworzenie wysokiej jakości fiszek jest czasochłonne, co obniża chęć korzystania ze spaced repetition.
 
-### 4) Zakres MVP
+---
 
-#### In-scope
-- **Konta użytkowników**: OAuth **Google**.
-- **CRUD fiszek**: tworzenie, podgląd, edycja, soft delete.
-- **Wersjonowanie**: każda zmiana tworzy wersję (w tym regenerate z AI).
-- **Generowanie AI**: z tekstu kopiuj-wklej (limit znaków), batch output, multi-select akceptacja/odrzucenie, edycja przed zapisem, regenerate per karta i batch.
-- **Format fiszek**: tylko **front/back**; treść w **Markdown** + możliwość diagramów **Mermaid**.
-- **Metadane**: tagi + trudność (proponowane przez AI, edytowalne przez usera).
-- **Tag governance**: AI wybiera wyłącznie z predefiniowanej listy; user może dodać nowe tagi ręcznie.
-- **Talie**: ręczne (many-to-many) + dynamiczne (np. po tagach).
-- **Wyszukiwanie**: po front + po tagach (back opcjonalnie później).
-- **Powtórki**: dzienna sesja **FSRS** z ocenami: Again / Hard / Good / Easy.
-- **Offline**: IndexedDB do przeglądania/nauki i ręcznego tworzenia/edycji; sync do backendu po powrocie online.
-- **Admin panel**: konfiguracje języków generatora, limity znaków, limity tokenów/dzień, max fiszek/batch, lista tagów, limity sesji.
-- **Monitoring**: Prometheus + Grafana (koszty, tokeny, błędy, metryki produktu).
+## 4) MVP Priorities (JEDYNE P0)
 
-#### Out-of-scope
-- Import PDF/DOCX.
-- Współdzielenie talii i funkcje społecznościowe.
-- Zaawansowane wykrywanie duplikatów (future improvement).
-- Upload obrazków / wklejane URL-e do obrazków (nice-to-have po MVP).
-- Zaawansowany onboarding (na koniec MVP lub później).
+**P0 (MVP musi to mieć):**
 
-### 5) Użytkownicy (personas)
-- Uczniowie, studenci, inżynierowie — różne cele nauki, wspólny problem: czas tworzenia fiszek i potrzeba regularnych powtórek.
+* Generowanie fiszek AI + akceptacja/edycja
+* Anti-hallucination (źródła z inputText)
+* Dzienna sesja FSRS
+* Kontrola kosztów AI (limity tokenów)
 
-### 6) Kluczowe user stories
-- Jako użytkownik chcę **wkleić tekst** i dostać paczkę fiszek AI, żeby szybko rozpocząć naukę.
-- Jako użytkownik chcę **zaakceptować/odrzucić** fiszki batchowo i poprawić wybrane, żeby zachować jakość.
-- Jako użytkownik chcę **uczyć się codziennie** w krótkiej sesji FSRS, żeby utrwalać materiał.
-- Jako użytkownik chcę **szukać fiszek** po pytaniu i tagach, żeby szybko znaleźć potrzebne karty.
-- Jako użytkownik chcę działać **offline** (nauka + ręczne edycje), żeby aplikacja była użyteczna bez sieci.
-- Jako admin chcę ustawiać **limity znaków i tokenów**, żeby kontrolować koszty AI.
+**P1:**
 
-### 7) Przepływy (flows)
+* Talie (manual + dynamiczne)
+* Wyszukiwanie
 
-#### 7.1 Generowanie AI
-1. Użytkownik wkleja tekst (1–2 akapity).
-2. Wybiera język generatora (dropdown; domyślnie PL/EN, konfigurowalne w admin).
-3. Ustawia liczbę fiszek (do limitu admin).
-4. System generuje fiszki (front/back + tagi + trudność + źródła).
-5. Użytkownik:
-   - multi-select akceptuje/odrzuca,
-   - edytuje wybrane,
-   - opcjonalnie regenerate dla karty lub batcha,
-   - zapisuje zaakceptowane.
-6. Zapis tworzy rekordy fiszek + wersje + metryki edycji.
+**P2 (out-of-scope MVP):**
 
-#### 7.2 Manualne tworzenie
-- Użytkownik tworzy fiszkę w Markdown, wybiera tagi i trudność, zapisuje.
+* Offline
+* Monitoring
+* Wersjonowanie historii
+* Mermaid / diagramy
 
-#### 7.3 Sesja dzienna FSRS
-- Użytkownik rozpoczyna sesję, ocenia każdą kartę: Again/Hard/Good/Easy, harmonogram się aktualizuje.
+---
 
-#### 7.4 Offline
-- Użytkownik przegląda/uczy się i tworzy/edytuje fiszki offline (IndexedDB).
-- Po odzyskaniu sieci operacje są synchronizowane do backendu.
+## 5) Zakres MVP
 
-### 8) Wymagania funkcjonalne (FR)
+### In-scope
 
-#### FR-1 Auth
-- OAuth Google.
-- Sesja z TTL (konfigurowalne).
-- Brak funkcji “wyloguj wszędzie” (na MVP).
+* OAuth Google
+* CRUD fiszek
+* Rollback 1 poziomu (TTL)
+* Generowanie AI z wklejanego tekstu
+* Markdown (bez HTML, bez Mermaid)
+* Tagi (predefiniowane)
+* Talie (manual + dynamiczne)
+* Wyszukiwanie
+* FSRS
+* Admin panel
+* Delete account + data
 
-#### FR-2 Fiszki
-- Typ: front/back.
-- Treść: Markdown + Mermaid (render client-side).
-- Pola: front, back, tagi, trudność, źródła, pochodzenie (AI/manual), timestamps, deletedAt (soft delete).
-- Wersjonowanie: każda zmiana → nowa wersja.
+### Out-of-scope
 
-#### FR-3 Tagi
-- Lista tagów predefiniowana (admin).
-- AI wybiera wyłącznie z listy.
-- User może dodać nowy tag ręcznie (powinien trafić do globalnej listy tagów).
+* Offline (IndexedDB)
+* Monitoring (Prometheus/Grafana)
+* Pełne wersjonowanie
+* Import PDF/DOCX
+* Share / social
+* Obrazy
 
-#### FR-4 Talie
-- Many-to-many: fiszka może być w wielu taliach.
-- Talie ręczne + dynamiczne (np. filtr po tagach).
+---
 
-#### FR-5 AI generation
-- Limity:
-  - inputText: 500–1000 znaków (konfigurowalne w admin).
-  - max fiszek/batch (konfigurowalne w admin).
-  - limity długości front/back (konfigurowalne w admin).
-- Akceptacja:
-  - batch multi-select (checkboxy).
-  - możliwość edycji przed zapisem.
-  - regenerate per karta i batch.
+## 6) User stories
 
-#### FR-6 Źródła bez halucynacji
-- “Źródło” odnosi się do **wklejonego tekstu** (brak przeglądania internetu).
-- Format źródła per fiszka:
-  - `excerpt` (fragment),
-  - `startOffset`, `endOffset` (pozycje w tekście).
-- Walidacja: excerpt musi istnieć w inputText.
+* Jako użytkownik wklejam tekst i dostaję paczkę fiszek AI.
+* Jako użytkownik akceptuję/odrzucam fiszki i edytuję wybrane.
+* Jako użytkownik uczę się codziennie w krótkiej sesji.
+* Jako użytkownik wyszukuję fiszki po pytaniu i tagach.
+* Jako użytkownik mogę usunąć swoje konto i dane.
 
-#### FR-7 Search
-- Wyszukiwanie po front + tagach.
+---
 
-#### FR-8 FSRS
-- Algorytm: FSRS.
-- UI oceny: Again/Hard/Good/Easy.
-- Sesja dzienna; limit kart/dzień konfigurowalny (admin).
+## 7) Flows
 
-#### FR-9 Offline
-- IndexedDB do nauki i manualnego CRUD.
-- Kolejka synchronizacji po online.
+### 7.1 Generowanie AI
 
-#### FR-10 Admin panel
-- Języki UI: PL/EN.
-- Języki generatora: lista (domyślnie PL/EN).
-- Limity znaków (input/front/back).
-- Limity tokenów/dzień per user.
-- Max fiszek/batch.
-- Lista tagów.
-- Limit sesji dziennej (karty/dzień).
+1. Wklejenie tekstu
+2. Wybór języka generatora
+3. Liczba fiszek (do limitu)
+4. Generacja (front/back + tagi + trudność + źródła)
+5. Multi-select accept/reject + edycja
+6. Zapis zaakceptowanych fiszek
 
-### 9) Wymagania niefunkcjonalne (NFR)
-- Bezpieczeństwo:
-  - sanitizacja Markdown (bez HTML),
-  - ochrona Mermaid (whitelist bloków),
-  - rate limiting endpointów generowania,
-  - brak haseł (OAuth).
-- Wydajność:
-  - obsługa bibliotek **1000+** fiszek na usera.
-- Obserwowalność:
-  - Prometheus + Grafana od startu.
+### 7.2 Sesja FSRS
 
-### 10) Metryki i analityka
+* Start sesji dziennej
+* Snapshot talii (dla dynamicznych)
+* Oceny: Again / Hard / Good / Easy
+* Aktualizacja harmonogramu
 
-#### KPI (produkt)
-- **Acceptance rate**: % wygenerowanych fiszek, które użytkownik zapisze (również po edycji). Cel: **>= 75%**.
-- **AI share**: udział zaakceptowanych fiszek AI w nowych fiszkach. Cel: **>= 75%**.
-- **Modified ratio**: Levenshtein ratio (front+back) względem wersji AI.
-  - “AI accepted (<=50% zmian)” = modifiedRatio <= 0.5 (metryka jakości/zgodności).
+---
 
-#### KPI (operacyjne)
-- input/output tokens (per user/day)
-- liczba generacji/dzień
-- błędy generowania
-- koszty (estymacja) / dzień
+## 8) Wymagania funkcjonalne (FR)
 
-#### KPI (nauka)
-- błędy w powtórkach (np. częstość “Again”)
-- rozkład trudności i ocen
+### FR-1 Auth
 
-### 11) Monitoring (Prometheus + Grafana)
-- Metryki:
-  - request count/latency/error rate,
-  - token usage (in/out) + koszt estymowany,
-  - acceptance rate, avg modifiedRatio,
-  - liczba fiszek AI/manual/modified,
-  - tag count,
-  - FSRS ratings distribution.
-- Alerty (MVP):
-  - koszt/tokens per day przekroczony,
- 
+* OAuth Google
+* Sesja z TTL
+
+---
+
+### FR-2 Fiszki
+
+* Typ: front/back
+* Markdown (bez HTML)
+* Pola: front, back, tagi, trudność, źródła, pochodzenie, timestamps, deletedAt
+
+#### FR-2.1 Rollback (MVP)
+
+* Przechowywana dokładnie **jedna poprzednia wersja fiszki**
+* Rollback trzymany w **bazie danych**
+* **TTL = 24h**, liczony od ostatniej edycji
+* Każda nowa edycja:
+
+  * nadpisuje previous version
+  * resetuje TTL
+
+---
+
+### FR-3 Tagi
+
+* Lista tagów zarządzana przez admina
+* AI używa wyłącznie tagów z listy
+* UI dodawania taga:
+
+  * search-and-match
+  * brak możliwości tworzenia nowego taga przez usera
+
+---
+
+### FR-4 Talie
+
+* Manualne (many-to-many)
+* Dynamiczne (filtry po tagach)
+
+**Doprecyzowanie:**
+
+* Dynamiczne talie są **materializowane na starcie dziennej sesji FSRS**
+* Snapshot obowiązuje przez całą sesję
+
+---
+
+### FR-5 AI Generation
+
+* Limity:
+
+  * inputText
+  * max fiszek/batch
+  * długość front/back
+
+#### FR-5.1 Limity tokenów
+
+* Licznik tokenów per user/day
+* **Fixed daily window**
+* Reset **o 00:00 UTC**
+* Przed wywołaniem AI:
+
+  * estymacja tokenów
+  * blokada requestu przy przekroczeniu limitu
+* UI komunikat:
+
+  > „Limit generowania AI na dziś został wykorzystany. Następny reset: 00:00 UTC.”
+
+---
+
+### FR-6 Źródła (anti-hallucination)
+
+* Źródło = fragment inputText
+* Pola:
+
+  * excerpt
+  * startOffset
+  * endOffset
+* Walidacja: excerpt musi występować w tekście
+
+---
+
+### FR-7 Search
+
+* Wyszukiwanie po front + tagach
+
+---
+
+### FR-8 FSRS
+
+* Algorytm: FSRS
+* Oceny: Again / Hard / Good / Easy
+* Limit kart/dzień (admin)
+
+#### FR-8.1 FSRS correctness (MVP remediation)
+
+* Deterministyczne testy jednostkowe aktualizacji harmonogramu
+* Snapshot stanu karty przed i po sesji
+* Admin-only reset harmonogramu karty (debug)
+
+---
+
+### FR-9 Admin panel
+
+* Języki UI
+* Języki generatora
+* Limity znaków
+* Limity tokenów/dzień
+* Max fiszek/batch
+* Lista tagów
+* Limit kart w sesji dziennej
+
+---
+
+### FR-10 Delete
+
+* Soft delete fiszki
+* Hard delete konta + wszystkich danych usera
+
+---
+
+## 9) NFR
+
+* Sanitizacja Markdown
+* Rate limiting generacji
+* OAuth only
+* Obsługa 1000+ fiszek / user
+
+---
+
+## 10) Metryki (MVP)
+
+### Produkt
+
+* Acceptance rate (AI → saved)
+* AI share
+* Modified ratio (Levenshtein)
+
+### Operacyjne
+
+* Token usage / user / day
+* Liczba generacji / day
