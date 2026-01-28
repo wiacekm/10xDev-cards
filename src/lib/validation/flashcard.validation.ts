@@ -143,3 +143,121 @@ export const UpdateFlashcardSchema = z
  * Used throughout the application for type-safe request handling.
  */
 export type UpdateFlashcardInput = z.infer<typeof UpdateFlashcardSchema>;
+
+// ============================================================================
+// GET /api/flashcards - List Flashcards with Pagination and Filters
+// ============================================================================
+
+/**
+ * Valid sort fields for flashcard listing.
+ */
+const sortFieldSchema = z.enum(["created_at", "updated_at", "due"]);
+
+/**
+ * Valid sort directions.
+ */
+const sortDirectionSchema = z.enum(["asc", "desc"]);
+
+/**
+ * Valid card states from FSRS algorithm.
+ */
+const cardStateSchema = z.enum(["new", "learning", "review", "relearning"]);
+
+/**
+ * Validates and transforms comma-separated UUIDs string.
+ * Returns an array of trimmed UUID strings.
+ *
+ * @example "uuid1,uuid2,uuid3" => ["uuid1", "uuid2", "uuid3"]
+ */
+const commaSeparatedUuidsSchema = z.string().transform((val, ctx) => {
+  const ids = val.split(",").map((id) => id.trim()).filter((id) => id.length > 0);
+
+  if (ids.length === 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "At least one valid UUID is required",
+    });
+    return z.NEVER;
+  }
+
+  for (const id of ids) {
+    const uuidResult = z.string().uuid().safeParse(id);
+    if (!uuidResult.success) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `Invalid UUID format: ${id}`,
+      });
+      return z.NEVER;
+    }
+  }
+
+  return ids;
+});
+
+/**
+ * Schema for GET /api/flashcards query parameters.
+ *
+ * Validates and transforms query parameters for flashcard listing:
+ * - page: Page number (1-indexed), defaults to 1
+ * - limit: Items per page (1-100), defaults to 20
+ * - q: Search query for front field (max 500 chars)
+ * - tags: Comma-separated tag UUIDs for filtering (OR logic)
+ * - deck_id: Filter by specific deck UUID
+ * - state: Filter by FSRS card state
+ * - archived: Include archived cards (defaults to false)
+ * - sort: Sort field and direction (format: field:direction)
+ */
+export const GetFlashcardsQuerySchema = z.object({
+  page: z.coerce
+    .number({ invalid_type_error: "Page must be a number" })
+    .int("Page must be an integer")
+    .min(1, "Page must be at least 1")
+    .default(1),
+
+  limit: z.coerce
+    .number({ invalid_type_error: "Limit must be a number" })
+    .int("Limit must be an integer")
+    .min(1, "Limit must be at least 1")
+    .max(100, "Limit cannot exceed 100")
+    .default(20),
+
+  q: z
+    .string()
+    .max(500, "Search query cannot exceed 500 characters")
+    .optional(),
+
+  tags: commaSeparatedUuidsSchema.optional(),
+
+  deck_id: z
+    .string()
+    .uuid("Invalid deck ID format")
+    .optional(),
+
+  state: cardStateSchema.optional(),
+
+  archived: z
+    .enum(["true", "false"], {
+      errorMap: () => ({ message: "Archived must be 'true' or 'false'" }),
+    })
+    .default("false")
+    .transform((val) => val === "true"),
+
+  sort: z
+    .string()
+    .regex(
+      /^(created_at|updated_at|due):(asc|desc)$/,
+      "Invalid sort format. Expected: field:direction (e.g., created_at:desc)"
+    )
+    .default("created_at:desc"),
+});
+
+/**
+ * Inferred type for GET /api/flashcards query parameters after validation.
+ */
+export type GetFlashcardsQuery = z.infer<typeof GetFlashcardsQuerySchema>;
+
+/**
+ * Internal type for parsed sort parameters.
+ */
+export type SortField = z.infer<typeof sortFieldSchema>;
+export type SortDirection = z.infer<typeof sortDirectionSchema>;

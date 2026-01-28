@@ -1,9 +1,59 @@
 /**
- * Custom error classes for 10xCards API
+ * Custom error classes and utilities for 10xCards API
  *
  * These error classes provide structured error handling for specific
  * business logic scenarios, enabling consistent error responses.
  */
+
+import type { ErrorResponse } from "@/types";
+
+// ============================================================================
+// ERROR RESPONSE HELPERS
+// ============================================================================
+
+/**
+ * Creates a standardized error response object conforming to the API error format.
+ *
+ * @param code - Error code (e.g., "VALIDATION_ERROR", "INTERNAL_ERROR", "UNAUTHORIZED")
+ * @param message - Human-readable error message
+ * @param details - Optional additional details about the error
+ * @returns ErrorResponse object with timestamp
+ *
+ * @example
+ * ```typescript
+ * createErrorResponse("VALIDATION_ERROR", "Invalid query parameters", { page: "Must be positive" })
+ * ```
+ */
+export function createErrorResponse(code: string, message: string, details?: Record<string, unknown>): ErrorResponse {
+  return {
+    error: {
+      code,
+      message,
+      ...(details && { details }),
+    },
+    timestamp: new Date().toISOString(),
+  };
+}
+
+/**
+ * Creates a JSON Response object with proper headers.
+ *
+ * @param body - Response body (will be JSON stringified)
+ * @param status - HTTP status code
+ * @returns Response object with Content-Type: application/json
+ */
+export function jsonResponse(body: unknown, status: number): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+}
+
+// ============================================================================
+// CUSTOM ERROR CLASSES
+// ============================================================================
 
 /**
  * Error thrown when a generation batch is not found or not owned by the user.
