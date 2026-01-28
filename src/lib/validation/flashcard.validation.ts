@@ -82,3 +82,64 @@ export const DeleteFlashcardParamsSchema = z.object({
  * Inferred type for DELETE /api/flashcards/:id path parameters.
  */
 export type DeleteFlashcardParams = z.infer<typeof DeleteFlashcardParamsSchema>;
+
+// ============================================================================
+// PUT /api/flashcards/:id - Update Flashcard
+// ============================================================================
+
+/**
+ * Maximum allowed length for front and back content.
+ */
+const MAX_CONTENT_LENGTH = 5000;
+
+/**
+ * Regex pattern to detect HTML tags in content.
+ * Used for security validation (HTML is not allowed in Markdown content).
+ */
+const HTML_TAG_PATTERN = /<[^>]*>/;
+
+/**
+ * Custom validation to check for HTML tags in content.
+ * Returns false if HTML tags are found, true otherwise.
+ */
+function containsNoHtmlTags(value: string): boolean {
+  return !HTML_TAG_PATTERN.test(value);
+}
+
+/**
+ * Schema for PUT /api/flashcards/:id request body.
+ *
+ * Validates and transforms flashcard update data:
+ * - front: optional, non-empty string (1-5000 chars), no HTML tags
+ * - back: optional, non-empty string (1-5000 chars), no HTML tags
+ * - tag_ids: optional array of valid UUID v4 strings (empty array removes all tags)
+ *
+ * At least one field must be provided.
+ */
+export const UpdateFlashcardSchema = z
+  .object({
+    front: z
+      .string()
+      .trim()
+      .min(1, "Front content cannot be empty")
+      .max(MAX_CONTENT_LENGTH, `Front content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
+      .refine(containsNoHtmlTags, "HTML tags are not allowed in front content")
+      .optional(),
+    back: z
+      .string()
+      .trim()
+      .min(1, "Back content cannot be empty")
+      .max(MAX_CONTENT_LENGTH, `Back content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
+      .refine(containsNoHtmlTags, "HTML tags are not allowed in back content")
+      .optional(),
+    tag_ids: z.array(z.string().uuid("Invalid tag ID format")).optional(),
+  })
+  .refine((data) => data.front !== undefined || data.back !== undefined || data.tag_ids !== undefined, {
+    message: "At least one field (front, back, or tag_ids) must be provided",
+  });
+
+/**
+ * Inferred type for PUT /api/flashcards/:id request body after validation.
+ * Used throughout the application for type-safe request handling.
+ */
+export type UpdateFlashcardInput = z.infer<typeof UpdateFlashcardSchema>;
