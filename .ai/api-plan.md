@@ -332,7 +332,7 @@ Create a new flashcard manually.
   - `400 Bad Request` - Missing required fields
   - `422 Unprocessable Entity` - Validation failed (e.g., invalid tag IDs)
 
-#### PATCH /api/flashcards/:id
+#### PUT /api/flashcards/:id
 Update an existing flashcard.
 
 - **Authentication**: Required

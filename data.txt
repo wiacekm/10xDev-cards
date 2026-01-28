@@ -1,0 +1,30 @@
+{
+  "batch_id": "550e8400-e29b-41d4-a716-446655440000",
+  "cards": [
+    {
+      "front": "What is photosynthesis?",
+      "back": "Photosynthesis is the process by which plants convert light energy into chemical energy.",
+      "tag_ids": ["a1b2c3d4-e5f6-4789-0abc-def123456789"],
+      "deck_ids": ["f1e2d3c4-b5a6-9876-5432-1fedcba09876"],
+      "source_metadata": {
+        "excerpt": "Photosynthesis is the process by which plants convert light energy into chemical energy",
+        "offsets": {
+          "start": 150,
+          "end": 236
+        }
+      }
+    },
+    {
+      "front": "What organelle is responsible for photosynthesis?",
+      "back": "Chloroplasts are the organelles responsible for photosynthesis in plant cells.",
+      "tag_ids": ["a1b2c3d4-e5f6-4789-0abc-def123456789", "b2c3d4e5-f6a7-8901-bcde-f234567890ab"],
+      "source_metadata": {
+        "excerpt": "Chloroplasts are the organelles responsible for photosynthesis",
+        "offsets": {
+          "start": 320,
+          "end": 382
+        }
+      }
+    }
+  ]
+}
