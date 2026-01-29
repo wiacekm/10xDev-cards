@@ -15,7 +15,8 @@ interface ImportMetaEnv {
   readonly SUPABASE_URL: string;
   readonly SUPABASE_KEY: string;
   readonly OPENROUTER_API_KEY: string;
-  // more env variables...
+  /** Optional: AI model for flashcard generation (default: openai/gpt-4o-mini) */
+  readonly AI_MODEL?: string;
 }
 
 interface ImportMeta {

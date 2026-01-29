@@ -261,3 +261,70 @@ export type GetFlashcardsQuery = z.infer<typeof GetFlashcardsQuerySchema>;
  */
 export type SortField = z.infer<typeof sortFieldSchema>;
 export type SortDirection = z.infer<typeof sortDirectionSchema>;
+
+// ============================================================================
+// POST /api/flashcards/generate - AI Flashcard Generation
+// ============================================================================
+
+/**
+ * Supported language codes for flashcard generation.
+ * Uses ISO 639-1 codes.
+ */
+const SUPPORTED_LANGUAGES = ["en", "pl", "de", "es", "fr", "it", "pt", "ru", "uk", "ja", "zh", "ko"] as const;
+
+/**
+ * Minimum and maximum text length constraints for AI generation.
+ */
+const MIN_INPUT_TEXT_LENGTH = 10;
+const MAX_INPUT_TEXT_LENGTH = 50_000;
+
+/**
+ * Minimum and maximum card count constraints.
+ */
+const MIN_CARD_COUNT = 1;
+const MAX_CARD_COUNT = 20;
+
+/**
+ * Schema for POST /api/flashcards/generate request body.
+ *
+ * Validates AI flashcard generation request:
+ * - input_text: Source text for flashcard generation (10-50,000 characters)
+ * - language: Target language code (ISO 639-1)
+ * - count: Number of flashcards to generate (1-20)
+ * - available_tag_ids: Array of tag UUIDs that AI can suggest
+ */
+export const GenerateFlashcardsSchema = z.object({
+  input_text: z
+    .string({ required_error: "Input text is required" })
+    .min(MIN_INPUT_TEXT_LENGTH, `Input text must be at least ${MIN_INPUT_TEXT_LENGTH} characters`)
+    .max(MAX_INPUT_TEXT_LENGTH, `Input text cannot exceed ${MAX_INPUT_TEXT_LENGTH} characters`),
+
+  language: z.enum(SUPPORTED_LANGUAGES, {
+    errorMap: () => ({
+      message: `Language must be one of: ${SUPPORTED_LANGUAGES.join(", ")}`,
+    }),
+  }),
+
+  count: z
+    .number({ required_error: "Count is required", invalid_type_error: "Count must be a number" })
+    .int("Count must be an integer")
+    .min(MIN_CARD_COUNT, `Count must be at least ${MIN_CARD_COUNT}`)
+    .max(MAX_CARD_COUNT, `Count cannot exceed ${MAX_CARD_COUNT}`),
+
+  available_tag_ids: z
+    .array(z.string().uuid("Invalid tag ID format"), {
+      required_error: "Available tag IDs array is required",
+      invalid_type_error: "Available tag IDs must be an array",
+    })
+    .default([]),
+});
+
+/**
+ * Inferred type for POST /api/flashcards/generate request body after validation.
+ */
+export type GenerateFlashcardsInput = z.infer<typeof GenerateFlashcardsSchema>;
+
+/**
+ * Supported language type.
+ */
+export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];

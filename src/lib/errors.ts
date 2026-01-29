@@ -169,3 +169,100 @@ export class TagNotFoundError extends Error {
     this.tagId = tagId;
   }
 }
+
+/**
+ * Error thrown when user exceeds their daily rate limits.
+ * Returns HTTP 429 with details about when limits reset.
+ */
+export class RateLimitExceededError extends Error {
+  resetAt: string;
+  currentUsage: {
+    tokens: number;
+    generations: number;
+  };
+
+  constructor(resetAt: string, currentUsage: { tokens: number; generations: number }) {
+    super("Daily generation limit exceeded");
+    this.name = "RateLimitExceededError";
+    this.resetAt = resetAt;
+    this.currentUsage = currentUsage;
+  }
+}
+
+/**
+ * Error thrown when the AI service is unavailable or returns an error.
+ * Returns HTTP 503 to indicate temporary service unavailability.
+ */
+export class AIServiceError extends Error {
+  originalError?: unknown;
+
+  constructor(message: string, originalError?: unknown) {
+    super(message);
+    this.name = "AIServiceError";
+    this.originalError = originalError;
+  }
+}
+
+/**
+ * Error thrown when the AI service times out.
+ * Returns HTTP 503 with a specific timeout message.
+ */
+export class AIServiceTimeoutError extends AIServiceError {
+  constructor() {
+    super("AI service request timed out");
+    this.name = "AIServiceTimeoutError";
+  }
+}
+
+// ============================================================================
+// SPECIALIZED ERROR RESPONSE CREATORS
+// ============================================================================
+
+/**
+ * Creates a rate limit error response conforming to the API error format.
+ *
+ * @param resetAt - ISO 8601 timestamp when limits reset
+ * @param currentUsage - Object with current tokens and generations used
+ * @returns ErrorResponse object formatted for 429 responses
+ *
+ * @example
+ * ```typescript
+ * const errorBody = createRateLimitErrorResponse(
+ *   "2026-01-28T00:00:00Z",
+ *   { tokens: 100000, generations: 50 }
+ * );
+ * return jsonResponse(errorBody, 429);
+ * ```
+ */
+export function createRateLimitErrorResponse(
+  resetAt: string,
+  currentUsage: { tokens: number; generations: number }
+): ErrorResponse {
+  return {
+    error: {
+      code: "RATE_LIMIT_EXCEEDED",
+      message: "Daily generation limit exceeded",
+      details: {
+        reset_at: resetAt,
+        current_usage: currentUsage,
+      },
+    },
+    timestamp: new Date().toISOString(),
+  };
+}
+
+/**
+ * Creates an AI service unavailable error response.
+ *
+ * @param message - Optional custom message (defaults to generic message)
+ * @returns ErrorResponse object formatted for 503 responses
+ */
+export function createServiceUnavailableResponse(message?: string): ErrorResponse {
+  return {
+    error: {
+      code: "SERVICE_UNAVAILABLE",
+      message: message ?? "AI service temporarily unavailable",
+    },
+    timestamp: new Date().toISOString(),
+  };
+}
