@@ -4,7 +4,7 @@
  * Deletes a tag from the system (admin only).
  * Deleting a tag permanently removes it and all card_tags associations (CASCADE).
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Admin only.
  *
  * @returns 200 - Success with success message
  * @returns 400 - Invalid tag ID format
@@ -16,7 +16,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { DeleteTagParamsSchema } from "@/lib/validation/tags.validation";
 import { isUserAdmin, deleteTag } from "@/lib/services/tags.service";
 import { TagNotFoundError } from "@/lib/errors";
@@ -84,33 +83,26 @@ export const DELETE: APIRoute = async (context) => {
     // ========================================================================
     // Step 2: Authentication Check
     // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    // TODO: Replace with proper authentication when ready:
-    // const { data: { user }, error: authError } = await supabase.auth.getUser();
-    // if (authError || !user) {
-    //   return jsonResponse(
-    //     createErrorResponse("UNAUTHORIZED", "Authentication required"),
-    //     401,
-    //     { "Cache-Control": "no-cache" }
-    //   );
-    // }
-    const userId = DEFAULT_USER_ID;
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(
+        createErrorResponse("UNAUTHORIZED", "Authentication required"),
+        401,
+        { "Cache-Control": "no-cache" }
+      );
+    }
 
     // ========================================================================
     // Step 3: Authorization Check (Admin Only)
     // ========================================================================
-    // NOTE: Admin check is temporarily disabled until authentication is implemented
-    // TODO: Uncomment when auth is ready:
-    // const isAdmin = await isUserAdmin(supabase, userId);
-    // if (!isAdmin) {
-    //   return jsonResponse(
-    //     createErrorResponse("FORBIDDEN", "Admin role required"),
-    //     403,
-    //     { "Cache-Control": "no-cache" }
-    //   );
-    // }
-    void userId; // Suppress unused variable warning
-    void isUserAdmin; // Suppress unused import warning
+    const isAdmin = await isUserAdmin(supabase, user.id);
+    if (!isAdmin) {
+      return jsonResponse(
+        createErrorResponse("FORBIDDEN", "Admin role required"),
+        403,
+        { "Cache-Control": "no-cache" }
+      );
+    }
 
     // ========================================================================
     // Step 4: Delete Tag via Service

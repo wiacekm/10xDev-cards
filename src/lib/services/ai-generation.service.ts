@@ -223,25 +223,104 @@ function handleOpenRouterError(error: unknown): never {
 // ============================================================================
 
 /**
+ * Extracts JSON string from content that may be wrapped in markdown code blocks.
+ * Some models return ```json\n{...}\n``` instead of raw JSON.
+ */
+function extractJsonFromContent(content: string): string {
+  const trimmed = content.trim();
+  // Full block: ```json\n{...}\n```
+  const jsonBlockMatch = trimmed.match(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/);
+  if (jsonBlockMatch) {
+    return jsonBlockMatch[1].trim();
+  }
+  // Truncated block: ```json\n{... (no closing ```)
+  const openBlockMatch = trimmed.match(/^```(?:json)?\s*\n?([\s\S]*)$/);
+  if (openBlockMatch) {
+    return openBlockMatch[1].trim();
+  }
+  return trimmed;
+}
+
+/**
+ * Attempts to repair truncated JSON (e.g. incomplete number, unclosed brackets).
+ * Used when the model hits max_tokens or returns cut-off JSON.
+ */
+function tryRepairTruncatedJson(jsonStr: string): string {
+  let repaired = jsonStr.trim();
+
+  // Complete truncated decimal at end: "estimated_difficulty": 0. -> 0.0
+  if (/\d\.\s*$/.test(repaired)) {
+    repaired = repaired.replace(/(\d)\.\s*$/, "$1.0");
+  }
+
+  // Close unclosed brackets using a stack so we close in correct order (e.g. } ] })
+  const stack: string[] = [];
+  let inString = false;
+  let escape = false;
+  let quote: string | null = null;
+  for (let i = 0; i < repaired.length; i++) {
+    const c = repaired[i];
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (c === "\\" && inString) {
+      escape = true;
+      continue;
+    }
+    if (!inString) {
+      if (c === '"' || c === "'") {
+        inString = true;
+        quote = c;
+        continue;
+      }
+      if (c === "{") stack.push("}");
+      else if (c === "[") stack.push("]");
+      else if (c === "}" || c === "]") stack.pop();
+    } else if (c === quote) {
+      inString = false;
+      quote = null;
+    }
+  }
+  if (stack.length > 0) {
+    repaired = repaired + stack.reverse().join("");
+  }
+
+  return repaired;
+}
+
+/**
  * Parses and validates the AI response.
+ * Handles content wrapped in markdown code blocks and attempts to repair truncated JSON.
  *
- * @param content - Raw JSON content from AI response
+ * @param content - Raw content from AI response (may include ```json wrapper)
  * @param availableTags - List of available tags for validation
  * @returns Array of GeneratedCardDTO
  * @throws AIServiceError if response is invalid
  */
 function parseAIResponse(content: string, availableTags: TagReference[]): GeneratedCardDTO[] {
   let parsed: AIResponse;
+  let jsonStr = extractJsonFromContent(content);
 
-  try {
-    parsed = JSON.parse(content) as AIResponse;
-  } catch {
+  const tryParse = (str: string): AIResponse | null => {
+    try {
+      return JSON.parse(str) as AIResponse;
+    } catch {
+      return null;
+    }
+  };
+
+  const parsedOrNull = tryParse(jsonStr) ?? tryParse(tryRepairTruncatedJson(jsonStr));
+
+  if (!parsedOrNull) {
     console.error("[AIGenerationService.parseAIResponse] Invalid JSON:", {
       content: content.substring(0, 500),
       timestamp: new Date().toISOString(),
     });
     throw new AIServiceError("AI returned invalid JSON response");
   }
+
+  parsed = parsedOrNull;
 
   if (!parsed.cards || !Array.isArray(parsed.cards)) {
     throw new AIServiceError("AI response missing cards array");

@@ -4,7 +4,7 @@
  * Batch creation endpoint for saving multiple AI-generated flashcards.
  * Supports saving cards with tags, decks, and source metadata for anti-hallucination validation.
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Uses locals.user.id.
  *
  * @returns 201 - Created with SaveBatchResponseDTO
  * @returns 400 - Invalid input (Zod validation errors)
@@ -15,7 +15,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { BatchFlashcardService } from "@/lib/services/batch-flashcard.service";
 import { BatchNotFoundError, TagsNotFoundError, DecksNotFoundError, SourceValidationError } from "@/lib/errors";
 
@@ -48,8 +47,8 @@ const BatchCardDataSchema = z.object({
   back: z.string().min(1, "Back text is required").max(10000, "Back text too long (max 10000 characters)"),
   tag_ids: z
     .array(z.string().uuid("Invalid tag ID format"))
-    .min(1, "At least one tag is required")
-    .max(20, "Maximum 20 tags per card"),
+    .max(20, "Maximum 20 tags per card")
+    .default([]),
   deck_ids: z.array(z.string().uuid("Invalid deck ID format")).max(10, "Maximum 10 decks per card").optional(),
   source_metadata: SourceMetadataSchema,
 });
@@ -103,11 +102,12 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    // Get supabase client from locals
+    const user = locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = locals.supabase;
-
-    // NOTE: Using DEFAULT_USER_ID until authentication is implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // 1. Parse and validate request body
     let body: unknown;

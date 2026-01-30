@@ -106,19 +106,19 @@ export function FlashcardPreviewItem({
       value={`card-${index}`}
       className={cn("border rounded-lg px-4", hasErrors && "border-destructive", !isSelected && "opacity-60")}
     >
-      <AccordionTrigger className="hover:no-underline py-4">
-        <div className="flex items-start gap-3 w-full text-left">
-          {/* Selection checkbox */}
-          <div onClick={handleCheckboxClick} className="pt-0.5">
-            <Checkbox
-              checked={isSelected}
-              onCheckedChange={handleCheckboxChange}
-              aria-label={`Select card ${index + 1}`}
-            />
-          </div>
+      <div className="flex items-start gap-3 py-4">
+        {/* Selection checkbox - outside accordion trigger to avoid nested buttons */}
+        <div onClick={handleCheckboxClick} className="pt-0.5">
+          <Checkbox
+            checked={isSelected}
+            onCheckedChange={handleCheckboxChange}
+            aria-label={`Select card ${index + 1}`}
+          />
+        </div>
 
-          {/* Card preview */}
-          <div className="flex-1 min-w-0 space-y-1">
+        {/* Accordion trigger with card preview */}
+        <AccordionTrigger className="hover:no-underline flex-1 py-0">
+          <div className="flex-1 min-w-0 space-y-1 text-left">
             <div className="flex items-center gap-2">
               <span className="text-xs text-muted-foreground font-medium">Card {index + 1}</span>
               <Badge variant={difficultyInfo.variant} className="text-xs">
@@ -139,8 +139,8 @@ export function FlashcardPreviewItem({
               {truncateText(card.editedBack)}
             </p>
           </div>
-        </div>
-      </AccordionTrigger>
+        </AccordionTrigger>
+      </div>
 
       <AccordionContent className="pb-4">
         <div className="space-y-4 pt-2">

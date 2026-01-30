@@ -14,7 +14,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { GetTagsQuerySchema, CreateTagSchema } from "@/lib/validation/tags.validation";
 import { getTags, isUserAdmin, createTag } from "@/lib/services/tags.service";
 import { TagNameExistsError } from "@/lib/errors";
@@ -59,22 +58,12 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Authentication Check
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    // TODO: Replace with proper authentication when ready:
-    // const { data: { user }, error: authError } = await supabase.auth.getUser();
-    // if (authError || !user) {
-    //   return jsonResponse(
-    //     createErrorResponse("UNAUTHORIZED", "Authentication required"),
-    //     401
-    //   );
-    // }
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Query Parameter Validation
@@ -168,7 +157,7 @@ export const GET: APIRoute = async (context) => {
  * Creates a new tag in the system (admin only).
  * Tag names are normalized to lowercase and must be unique (case-insensitive).
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Admin only.
  *
  * @returns 201 - Created with TagDTO
  * @returns 400 - Invalid input (Zod validation errors or invalid JSON)
@@ -178,25 +167,20 @@ export const GET: APIRoute = async (context) => {
  */
 export const POST: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 1: Authorization Check (Admin Only)
     // ========================================================================
-    // NOTE: Admin check is temporarily disabled until authentication is implemented
-    // TODO: Uncomment when auth is ready:
-    // const isAdmin = await isUserAdmin(supabase, userId);
-    // if (!isAdmin) {
-    //   return jsonResponse(
-    //     createErrorResponse("FORBIDDEN", "Admin role required"),
-    //     403
-    //   );
-    // }
-    void userId; // Suppress unused variable warning
+    const isAdmin = await isUserAdmin(supabase, userId);
+    if (!isAdmin) {
+      return jsonResponse(createErrorResponse("FORBIDDEN", "Admin role required"), 403);
+    }
 
     // ========================================================================
     // Step 2: Parse Request Body

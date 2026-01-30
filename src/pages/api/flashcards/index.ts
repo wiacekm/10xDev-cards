@@ -4,7 +4,7 @@
  * GET /api/flashcards
  *   Lists flashcards with pagination, filtering, searching, and sorting.
  *   Supports filtering by tags, deck, state, archived status.
- *   NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ *   Requires authentication (middleware). Uses locals.user.id.
  *
  *   @returns 200 - PaginatedResponse<FlashcardListItemDTO>
  *   @returns 400 - Invalid query parameters (Zod validation errors)
@@ -13,7 +13,7 @@
  * POST /api/flashcards
  *   Creates a new flashcard manually with user-provided content.
  *   Supports optional tag and deck associations.
- *   NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ *   Requires authentication (middleware). Uses locals.user.id.
  *
  *   @returns 201 - Created with CreateFlashcardResponseDTO
  *   @returns 400 - Invalid request body (Zod validation errors or invalid JSON)
@@ -23,7 +23,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { CreateFlashcardSchema, GetFlashcardsQuerySchema } from "@/lib/validation/flashcard.validation";
 import { createFlashcard, listFlashcards } from "@/lib/services/flashcard.service";
 import type { SortField, SortDirection } from "@/lib/validation/flashcard.validation";
@@ -47,14 +46,12 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Get User ID
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Parse Query Parameters
@@ -149,14 +146,12 @@ export const GET: APIRoute = async (context) => {
 
 export const POST: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Get User ID
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Parse Request Body

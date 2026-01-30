@@ -15,7 +15,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import type { DeckDetailDTO, SuccessResponse, ErrorResponse } from "@/types";
 
 // ============================================================================
@@ -70,8 +69,12 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // Validate deck ID
     const deckId = context.params.id;
@@ -143,8 +146,12 @@ export const GET: APIRoute = async (context) => {
 
 export const PATCH: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // Validate deck ID
     const deckId = context.params.id;
@@ -248,8 +255,12 @@ export const PATCH: APIRoute = async (context) => {
 
 export const DELETE: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // Validate deck ID
     const deckId = context.params.id;

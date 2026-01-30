@@ -160,7 +160,7 @@ async function fetchCurrentUsage(
     .from("user_daily_usage")
     .select("token_count, generation_count")
     .eq("user_id", userId)
-    .eq("usage_date", today)
+    .eq("date", today)
     .single();
 
   if (error) {
@@ -261,7 +261,7 @@ export async function incrementUsage(
       .from("user_daily_usage")
       .select("token_count, generation_count")
       .eq("user_id", userId)
-      .eq("usage_date", today)
+      .eq("date", today)
       .single();
 
     const currentTokens = existingUsage?.token_count ?? 0;
@@ -274,12 +274,12 @@ export async function incrementUsage(
     const { error } = await supabase.from("user_daily_usage").upsert(
       {
         user_id: userId,
-        usage_date: today,
+        date: today,
         token_count: newTokenCount,
         generation_count: newGenerationCount,
       },
       {
-        onConflict: "user_id,usage_date",
+        onConflict: "user_id,date",
       }
     );
 

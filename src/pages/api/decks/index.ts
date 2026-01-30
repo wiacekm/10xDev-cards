@@ -3,7 +3,7 @@
  *
  * GET /api/decks
  *   Lists decks with optional filtering by archived status.
- *   NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ *   Requires authentication (middleware). Uses locals.user.id.
  *   NOTE: Currently only manual decks are supported. Dynamic decks will be added later.
  *
  *   @returns 200 - DecksListResponseDTO
@@ -12,7 +12,7 @@
  *
  * POST /api/decks
  *   Creates a new manual deck.
- *   NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ *   Requires authentication (middleware). Uses locals.user.id for RLS.
  *   NOTE: Dynamic decks are not yet supported.
  *
  *   @returns 201 - Created with DeckDetailDTO
@@ -22,7 +22,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import type { DecksListResponseDTO, DeckDetailDTO, DeckListItemDTO, ErrorResponse } from "@/types";
 
 // ============================================================================
@@ -88,8 +87,12 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // Parse query parameters
     const queryParams = Object.fromEntries(context.url.searchParams);
@@ -177,8 +180,12 @@ export const GET: APIRoute = async (context) => {
 
 export const POST: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // Parse request body
     let body: unknown;

@@ -10,7 +10,6 @@
  */
 
 import type { APIRoute } from "astro";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { DeckIdParamsSchema, AddCardsToDeckSchema } from "@/lib/validation/deck.validation";
 import { deckService, DeckServiceError } from "@/lib/services/deck.service";
 import type { AddCardsToDeckResponseDTO, ErrorResponse } from "@/types";
@@ -57,20 +56,12 @@ export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
   try {
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // Step 1: Get user ID (using default for now, will use context.locals.user when auth is implemented)
-    const userId = DEFAULT_USER_ID;
-
-    // TODO: Uncomment when authentication is properly implemented
-    // const user = context.locals.user;
-    // if (!user) {
-    //   return jsonResponse(
-    //     createErrorResponse("UNAUTHORIZED", "Authentication required"),
-    //     401
-    //   );
-    // }
-    // const userId = user.id;
+    const userId = user.id;
 
     // Step 2: Validate deck ID from path parameter
     const deckId = context.params.id;

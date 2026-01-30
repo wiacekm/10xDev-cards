@@ -5,7 +5,7 @@
  * including FSRS learning state, associated tags and decks, source metadata,
  * and backup status.
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Uses locals.user.id.
  *
  * @param id - UUID v4 identifier of the flashcard (path parameter)
  *
@@ -22,7 +22,7 @@
  * back text (answer), and/or associated tags. When front or back fields are
  * updated, the system automatically creates a backup (via database trigger).
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Uses locals.user.id.
  *
  * @param id - UUID v4 identifier of the flashcard (path parameter)
  * @body front - Optional updated question text (1-5000 chars, Markdown)
@@ -45,7 +45,7 @@
  * The flashcard data is preserved for potential recovery.
  * Also removes the flashcard from all deck associations.
  *
- * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ * Requires authentication (middleware). Uses locals.user.id.
  *
  * @param id - UUID v4 identifier of the flashcard (path parameter)
  *
@@ -57,7 +57,6 @@
 
 import type { APIRoute } from "astro";
 import { z } from "zod";
-import { DEFAULT_USER_ID } from "@/db/supabase.client";
 import { getFlashcardById, updateFlashcard, deleteFlashcard } from "@/lib/services/flashcard.service";
 import { GetFlashcardParamsSchema, UpdateFlashcardSchema } from "@/lib/validation/flashcard.validation";
 import { FlashcardNotFoundError, TagsNotFoundError, TransactionError } from "@/lib/errors";
@@ -101,14 +100,12 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Get User ID
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Validate Path Parameters
@@ -178,14 +175,12 @@ export const GET: APIRoute = async (context) => {
 
 export const PUT: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Get User ID
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Validate Path Parameters
@@ -312,14 +307,12 @@ export const PUT: APIRoute = async (context) => {
 
 export const DELETE: APIRoute = async (context) => {
   try {
-    // Get supabase client from context.locals
+    const user = context.locals.user;
+    if (!user) {
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401);
+    }
     const supabase = context.locals.supabase;
-
-    // ========================================================================
-    // Step 1: Get User ID
-    // ========================================================================
-    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
-    const userId = DEFAULT_USER_ID;
+    const userId = user.id;
 
     // ========================================================================
     // Step 2: Validate Path Parameters
