@@ -10,7 +10,7 @@ const supabaseAnonKey = import.meta.env.SUPABASE_KEY;
  * This will be replaced with proper authentication later.
  * Created via Supabase Admin API: test@example.com
  */
-export const DEFAULT_USER_ID = "c867d3c8-9b3d-4a5a-8450-f974c131793d";
+export const DEFAULT_USER_ID = import.meta.env.DEFAULT_USER_ID;
 
 /**
  * Typed Supabase client for the application.
