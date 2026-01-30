@@ -1,0 +1,69 @@
+import { Page } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+/**
+ * Page Object for Login page
+ */
+export class LoginPage extends BasePage {
+  constructor(page: Page) {
+    super(page);
+  }
+
+  /**
+   * Navigate to login page
+   */
+  async goto() {
+    await super.goto('/login');
+  }
+
+  /**
+   * Get email input field
+   */
+  get emailInput() {
+    return this.getByLabel(/email/i);
+  }
+
+  /**
+   * Get password input field
+   */
+  get passwordInput() {
+    return this.getByLabel(/password/i);
+  }
+
+  /**
+   * Get login button
+   */
+  get loginButton() {
+    return this.getByRole('button', { name: /log in|sign in/i });
+  }
+
+  /**
+   * Get register link
+   */
+  get registerLink() {
+    return this.getByRole('link', { name: /register|sign up/i });
+  }
+
+  /**
+   * Perform login
+   */
+  async login(email: string, password: string) {
+    await this.emailInput.fill(email);
+    await this.passwordInput.fill(password);
+    await this.loginButton.click();
+  }
+
+  /**
+   * Check if error message is displayed
+   */
+  async hasErrorMessage() {
+    return await this.page.getByRole('alert').isVisible();
+  }
+
+  /**
+   * Get error message text
+   */
+  async getErrorMessage() {
+    return await this.page.getByRole('alert').textContent();
+  }
+}

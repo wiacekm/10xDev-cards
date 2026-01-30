@@ -26,3 +26,15 @@ pnpm-debug.log*
 prompts/
 
 .cursorignore
+
+# test coverage
+coverage/
+.nyc_output/
+
+# test reports
+playwright-report/
+test-results/
+e2e/screenshots/
+
+# vitest
+.vitest/
