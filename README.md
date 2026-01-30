@@ -100,14 +100,28 @@ npm run preview
 
 ## Available scripts
 
+### Development
 - **`npm run dev`**: start Astro dev server
 - **`npm run build`**: create a production build
 - **`npm run preview`**: preview the production build
 - **`npm run astro`**: run the Astro CLI
+
+### Code Quality
 - **`npm run lint`**: run ESLint across the repo
 - **`npm run lint:fix`**: run ESLint with auto-fixes
 - **`npm run format`**: format files with Prettier
-- **Testing** (see `.ai/test-plan.md`): `npm run test` (all), `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run test:coverage` (when configured)
+
+### Testing
+- **`npm run test`**: run unit tests in watch mode
+- **`npm run test:run`**: run unit tests once
+- **`npm run test:ui`**: run unit tests with UI
+- **`npm run test:coverage`**: run unit tests with coverage report
+- **`npm run test:e2e`**: run E2E tests with Playwright
+- **`npm run test:e2e:ui`**: run E2E tests with Playwright UI
+- **`npm run test:e2e:debug`**: debug E2E tests
+- **`npm run test:e2e:codegen`**: generate E2E tests with Playwright codegen
+
+See [TESTING.md](./TESTING.md) for comprehensive testing guide and [TESTING-CHEATSHEET.md](./TESTING-CHEATSHEET.md) for quick reference.
 
 ## Project scope
 
