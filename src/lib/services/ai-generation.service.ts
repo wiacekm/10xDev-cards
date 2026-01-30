@@ -300,7 +300,7 @@ function tryRepairTruncatedJson(jsonStr: string): string {
  */
 function parseAIResponse(content: string, availableTags: TagReference[]): GeneratedCardDTO[] {
   let parsed: AIResponse;
-  let jsonStr = extractJsonFromContent(content);
+  const jsonStr = extractJsonFromContent(content);
 
   const tryParse = (str: string): AIResponse | null => {
     try {

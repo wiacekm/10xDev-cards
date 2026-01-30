@@ -43,20 +43,11 @@ export function DeckStatsCards({ totalCards, dueCards }: DeckStatsCardsProps) {
 
       {/* Due Cards */}
       <Card
-        className={cn(
-          hasDueCards && "border-orange-200 bg-orange-50/50 dark:border-orange-900 dark:bg-orange-950/20"
-        )}
+        className={cn(hasDueCards && "border-orange-200 bg-orange-50/50 dark:border-orange-900 dark:bg-orange-950/20")}
       >
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
-            <div
-              className={cn(
-                "rounded-full p-3",
-                hasDueCards
-                  ? "bg-orange-100 dark:bg-orange-900/30"
-                  : "bg-muted"
-              )}
-            >
+            <div className={cn("rounded-full p-3", hasDueCards ? "bg-orange-100 dark:bg-orange-900/30" : "bg-muted")}>
               <Clock
                 className={cn(
                   "h-5 w-5",
@@ -67,12 +58,7 @@ export function DeckStatsCards({ totalCards, dueCards }: DeckStatsCardsProps) {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Do nauki</p>
-              <p
-                className={cn(
-                  "text-2xl font-bold",
-                  hasDueCards && "text-orange-600 dark:text-orange-400"
-                )}
-              >
+              <p className={cn("text-2xl font-bold", hasDueCards && "text-orange-600 dark:text-orange-400")}>
                 {dueCards}
               </p>
             </div>

@@ -43,9 +43,7 @@ export function useRemoveCard(deckId: string): UseRemoveCardReturn {
       toast.success("Fiszka usunięta z talii");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Nie udało się usunąć fiszki z talii"
-      );
+      toast.error(error instanceof Error ? error.message : "Nie udało się usunąć fiszki z talii");
     },
     onSettled: () => {
       // Clear removing state regardless of success/failure

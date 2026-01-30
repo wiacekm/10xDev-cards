@@ -13,12 +13,7 @@ import { FiltersEditorSection } from "./FiltersEditorSection";
 /**
  * Content container for dynamic deck filter management
  */
-export function DynamicDeckContent({
-  deckId,
-  currentFilter,
-  availableTags,
-  onFiltersSaved,
-}: DynamicDeckContentProps) {
+export function DynamicDeckContent({ deckId, currentFilter, availableTags, onFiltersSaved }: DynamicDeckContentProps) {
   // Initialize selected tags from current filter
   const initialTagIds = currentFilter?.tag_ids ?? [];
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialTagIds);
@@ -45,9 +40,7 @@ export function DynamicDeckContent({
     // Check if changed from initial
     const initialSet = new Set(initialTagIds);
     const newSet = new Set(tagIds);
-    const hasChanged =
-      initialSet.size !== newSet.size ||
-      [...initialSet].some((id) => !newSet.has(id));
+    const hasChanged = initialSet.size !== newSet.size || [...initialSet].some((id) => !newSet.has(id));
 
     setIsDirty(hasChanged);
   };

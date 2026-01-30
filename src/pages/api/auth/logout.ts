@@ -41,7 +41,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     headers: request.headers,
   });
 
-  const { data: { user }, error: getUserError } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error: getUserError,
+  } = await supabase.auth.getUser();
 
   if (getUserError || !user) {
     return errorResponse("UNAUTHORIZED", "Not authenticated", 401);

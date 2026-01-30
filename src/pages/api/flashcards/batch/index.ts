@@ -45,10 +45,7 @@ const SourceMetadataSchema = z.object({
 const BatchCardDataSchema = z.object({
   front: z.string().min(1, "Front text is required").max(10000, "Front text too long (max 10000 characters)"),
   back: z.string().min(1, "Back text is required").max(10000, "Back text too long (max 10000 characters)"),
-  tag_ids: z
-    .array(z.string().uuid("Invalid tag ID format"))
-    .max(20, "Maximum 20 tags per card")
-    .default([]),
+  tag_ids: z.array(z.string().uuid("Invalid tag ID format")).max(20, "Maximum 20 tags per card").default([]),
   deck_ids: z.array(z.string().uuid("Invalid deck ID format")).max(10, "Maximum 10 decks per card").optional(),
   source_metadata: SourceMetadataSchema,
 });

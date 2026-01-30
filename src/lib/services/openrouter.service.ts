@@ -466,10 +466,7 @@ export class OpenRouterService {
         timestamp: new Date().toISOString(),
       });
 
-      throw new OpenRouterError(
-        "Network error while communicating with AI service",
-        error
-      );
+      throw new OpenRouterError("Network error while communicating with AI service", error);
     }
   }
 

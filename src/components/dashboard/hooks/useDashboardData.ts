@@ -44,8 +44,7 @@ export function useDashboardData(): {
     refetchOnWindowFocus: false,
   });
 
-  const isLoading =
-    flashcardsTotalQuery.isLoading || decksQuery.isLoading;
+  const isLoading = flashcardsTotalQuery.isLoading || decksQuery.isLoading;
   const error = flashcardsTotalQuery.error ?? decksQuery.error;
   const err = error instanceof Error ? error : error ? new Error(String(error)) : null;
 

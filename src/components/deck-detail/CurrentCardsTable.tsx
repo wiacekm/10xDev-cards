@@ -6,14 +6,7 @@
  */
 
 import { Loader2, Trash2 } from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -82,12 +75,7 @@ function getDueDateClassName(due: string | null): string {
 /**
  * Table displaying flashcards in the deck
  */
-export function CurrentCardsTable({
-  cards,
-  onRowClick,
-  onRemoveClick,
-  removingCardId,
-}: CurrentCardsTableProps) {
+export function CurrentCardsTable({ cards, onRowClick, onRemoveClick, removingCardId }: CurrentCardsTableProps) {
   return (
     <div className="rounded-md border">
       <Table>
@@ -108,10 +96,7 @@ export function CurrentCardsTable({
             return (
               <TableRow
                 key={card.id}
-                className={cn(
-                  "cursor-pointer hover:bg-muted/50 transition-colors",
-                  isRemoving && "opacity-50"
-                )}
+                className={cn("cursor-pointer hover:bg-muted/50 transition-colors", isRemoving && "opacity-50")}
                 onClick={() => !isRemoving && onRowClick(card.id)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !isRemoving) {
@@ -153,9 +138,7 @@ export function CurrentCardsTable({
 
                 {/* Due date - hidden on smallest screens */}
                 <TableCell className="hidden sm:table-cell">
-                  <span className={cn("text-sm", getDueDateClassName(card.due))}>
-                    {formatDueDate(card.due)}
-                  </span>
+                  <span className={cn("text-sm", getDueDateClassName(card.due))}>{formatDueDate(card.due)}</span>
                 </TableCell>
 
                 {/* Actions */}
@@ -171,11 +154,7 @@ export function CurrentCardsTable({
                     aria-label={`Usuń fiszkę z talii: ${truncatedFront}`}
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   >
-                    {isRemoving ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Trash2 className="h-4 w-4" />
-                    )}
+                    {isRemoving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                   </Button>
                 </TableCell>
               </TableRow>

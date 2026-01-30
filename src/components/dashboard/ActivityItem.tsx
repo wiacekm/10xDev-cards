@@ -30,9 +30,7 @@ export function ActivityItem({ item }: ActivityItemProps) {
   return (
     <li className="flex items-center justify-between gap-4 py-2 border-b border-border last:border-0">
       <span className="text-sm">{item.label}</span>
-      <span className="text-muted-foreground text-xs shrink-0">
-        {formatTimestamp(item.timestamp)}
-      </span>
+      <span className="text-muted-foreground text-xs shrink-0">{formatTimestamp(item.timestamp)}</span>
     </li>
   );
 }

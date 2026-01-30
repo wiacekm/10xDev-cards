@@ -72,9 +72,7 @@ export function AddCardsSection({ deckId, currentCardIds, onCardsAdded }: AddCar
     <Card>
       <CardHeader>
         <CardTitle className="text-lg">Dodaj fiszki</CardTitle>
-        <CardDescription>
-          Wyszukaj fiszki w bibliotece i dodaj je do tej talii
-        </CardDescription>
+        <CardDescription>Wyszukaj fiszki w bibliotece i dodaj je do tej talii</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search Input */}
@@ -118,14 +116,14 @@ export function AddCardsSection({ deckId, currentCardIds, onCardsAdded }: AddCar
             <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>
                 Znaleziono {searchResults.length}{" "}
-                {searchResults.length === 1 ? "fiszkę" : searchResults.length >= 2 && searchResults.length <= 4 ? "fiszki" : "fiszek"}
+                {searchResults.length === 1
+                  ? "fiszkę"
+                  : searchResults.length >= 2 && searchResults.length <= 4
+                    ? "fiszki"
+                    : "fiszek"}
               </span>
               {selectedCount > 0 && (
-                <button
-                  type="button"
-                  onClick={clearSelection}
-                  className="text-primary hover:underline"
-                >
+                <button type="button" onClick={clearSelection} className="text-primary hover:underline">
                   Odznacz wszystkie
                 </button>
               )}

@@ -69,11 +69,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     );
   } catch (err) {
     if (err instanceof ZodError) {
-      return errorResponse(
-        "VALIDATION_ERROR",
-        err.errors[0]?.message ?? "Validation failed",
-        422
-      );
+      return errorResponse("VALIDATION_ERROR", err.errors[0]?.message ?? "Validation failed", 422);
     }
     return errorResponse("SERVER_ERROR", "Failed to register", 500);
   }

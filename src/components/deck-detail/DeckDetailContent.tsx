@@ -100,29 +100,17 @@ export function DeckDetailContent({ deckId, initialTags }: DeckDetailProps) {
   return (
     <div className="space-y-8">
       {/* Header with breadcrumb, title, and type badge */}
-      <DeckDetailHeader
-        deck={deck}
-        onEditClick={() => setIsEditDialogOpen(true)}
-      />
+      <DeckDetailHeader deck={deck} onEditClick={() => setIsEditDialogOpen(true)} />
 
       {/* Statistics cards */}
-      <DeckStatsCards
-        totalCards={deck.card_count}
-        dueCards={deck.due_count}
-      />
+      <DeckStatsCards totalCards={deck.card_count} dueCards={deck.due_count} />
 
       {/* Start learning button */}
-      <StartLearningButton
-        deckId={deck.id}
-        dueCount={deck.due_count}
-      />
+      <StartLearningButton deckId={deck.id} dueCount={deck.due_count} />
 
       {/* Content based on deck type */}
       {deck.type === "manual" ? (
-        <ManualDeckContent
-          deckId={deck.id}
-          onCardsUpdated={handleCardsUpdated}
-        />
+        <ManualDeckContent deckId={deck.id} onCardsUpdated={handleCardsUpdated} />
       ) : (
         <DynamicDeckContent
           deckId={deck.id}

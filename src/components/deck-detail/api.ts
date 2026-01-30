@@ -124,10 +124,7 @@ export async function updateDeck(id: string, data: UpdateDeckCommand): Promise<D
  * @param limit - Maximum number of cards to fetch
  * @returns Promise with paginated flashcards
  */
-export async function fetchDeckCards(
-  deckId: string,
-  limit = 100
-): Promise<PaginatedResponse<FlashcardListItemDTO>> {
+export async function fetchDeckCards(deckId: string, limit = 100): Promise<PaginatedResponse<FlashcardListItemDTO>> {
   const params = new URLSearchParams({
     deck_id: deckId,
     limit: limit.toString(),
@@ -156,10 +153,7 @@ export async function fetchDeckCards(
  * @param limit - Maximum number of results
  * @returns Promise with paginated flashcards
  */
-export async function searchFlashcards(
-  query: string,
-  limit = 20
-): Promise<PaginatedResponse<FlashcardListItemDTO>> {
+export async function searchFlashcards(query: string, limit = 20): Promise<PaginatedResponse<FlashcardListItemDTO>> {
   const params = new URLSearchParams({
     q: query,
     limit: limit.toString(),
@@ -188,10 +182,7 @@ export async function searchFlashcards(
  * @param cardIds - Array of card UUIDs to add
  * @returns Promise with add response
  */
-export async function addCardsToDeck(
-  deckId: string,
-  cardIds: string[]
-): Promise<AddCardsToDeckResponseDTO> {
+export async function addCardsToDeck(deckId: string, cardIds: string[]): Promise<AddCardsToDeckResponseDTO> {
   const command: AddCardsToDeckCommand = { card_ids: cardIds };
 
   const response = await fetch(`/api/decks/${deckId}/cards`, {
@@ -218,10 +209,7 @@ export async function addCardsToDeck(
  * @param cardId - Card UUID to remove
  * @returns Promise with remove response
  */
-export async function removeCardFromDeck(
-  deckId: string,
-  cardId: string
-): Promise<RemoveCardFromDeckResponseDTO> {
+export async function removeCardFromDeck(deckId: string, cardId: string): Promise<RemoveCardFromDeckResponseDTO> {
   const response = await fetch(`/api/decks/${deckId}/cards/${cardId}`, {
     method: "DELETE",
     headers: {

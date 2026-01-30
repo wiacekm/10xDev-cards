@@ -45,10 +45,7 @@ function parseCookieHeader(cookieHeader: string): { name: string; value: string 
  * @param context - Request cookies (AstroCookies) and headers (for Cookie header)
  * @returns Supabase client bound to the request's session cookies
  */
-export function createSupabaseServerInstance(context: {
-  headers: Headers;
-  cookies: AstroCookies;
-}): SupabaseClient {
+export function createSupabaseServerInstance(context: { headers: Headers; cookies: AstroCookies }): SupabaseClient {
   return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookieOptions,
     cookies: {
@@ -56,9 +53,7 @@ export function createSupabaseServerInstance(context: {
         return parseCookieHeader(context.headers.get("Cookie") ?? "");
       },
       setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value, options }) =>
-          context.cookies.set(name, value, options ?? {}),
-        );
+        cookiesToSet.forEach(({ name, value, options }) => context.cookies.set(name, value, options ?? {}));
       },
     },
   });

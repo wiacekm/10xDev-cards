@@ -14,10 +14,7 @@ if (!id || !UUID_REGEX.test(id)) {
   return Astro.redirect("/app/library?error=invalid_id");
 }
 
-const breadcrumbs = [
-  { label: "Biblioteka", href: "/app/library" },
-  { label: "Szczegóły fiszki" },
-];
+const breadcrumbs = [{ label: "Biblioteka", href: "/app/library" }, { label: "Szczegóły fiszki" }];
 ---
 
 <AppLayout title="Szczegóły fiszki" breadcrumbs={breadcrumbs}>

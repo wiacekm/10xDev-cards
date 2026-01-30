@@ -33,19 +33,10 @@ export function ManualDeckContent({ deckId, onCardsUpdated }: ManualDeckContentP
   return (
     <div className="space-y-8">
       {/* Add Cards Section */}
-      <AddCardsSection
-        deckId={deckId}
-        currentCardIds={currentCardIds}
-        onCardsAdded={handleCardsAdded}
-      />
+      <AddCardsSection deckId={deckId} currentCardIds={currentCardIds} onCardsAdded={handleCardsAdded} />
 
       {/* Current Cards Section */}
-      <CurrentCardsSection
-        deckId={deckId}
-        cards={cards}
-        isLoading={isLoading}
-        onCardRemoved={handleCardRemoved}
-      />
+      <CurrentCardsSection deckId={deckId} cards={cards} isLoading={isLoading} onCardRemoved={handleCardRemoved} />
     </div>
   );
 }

@@ -14,10 +14,7 @@ if (!id || !UUID_REGEX.test(id)) {
   return Astro.redirect("/app/decks?error=invalid_id");
 }
 
-const breadcrumbs = [
-  { label: "Talie", href: "/app/decks" },
-  { label: "Szczegóły talii" },
-];
+const breadcrumbs = [{ label: "Talie", href: "/app/decks" }, { label: "Szczegóły talii" }];
 ---
 
 <AppLayout title="Szczegóły talii" breadcrumbs={breadcrumbs}>

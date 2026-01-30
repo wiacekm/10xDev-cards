@@ -51,12 +51,7 @@ type FormData = z.infer<typeof UpdateDeckFormSchema>;
 /**
  * Dialog for editing deck name and description
  */
-export function EditDeckDialog({
-  open,
-  onOpenChange,
-  deck,
-  onSuccess,
-}: EditDeckDialogProps) {
+export function EditDeckDialog({ open, onOpenChange, deck, onSuccess }: EditDeckDialogProps) {
   // Update deck hook
   const { updateDeck, isUpdating } = useUpdateDeck(deck.id);
 
@@ -187,18 +182,10 @@ export function EditDeckDialog({
           </div>
 
           <DialogFooter className="pt-4">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => onOpenChange(false)}
-              disabled={isUpdating}
-            >
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)} disabled={isUpdating}>
               Anuluj
             </Button>
-            <Button
-              type="submit"
-              disabled={!isFormValid || !isDirty || isUpdating}
-            >
+            <Button type="submit" disabled={!isFormValid || !isDirty || isUpdating}>
               {isUpdating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Zapisz zmiany
             </Button>

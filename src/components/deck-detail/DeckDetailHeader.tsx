@@ -17,10 +17,7 @@ export function DeckDetailHeader({ deck, onEditClick }: DeckDetailHeaderProps) {
     <header className="border-b pb-6">
       {/* Breadcrumb navigation */}
       <nav className="flex items-center text-sm text-muted-foreground mb-4" aria-label="Breadcrumb">
-        <a
-          href="/app/decks"
-          className="hover:text-foreground hover:underline transition-colors"
-        >
+        <a href="/app/decks" className="hover:text-foreground hover:underline transition-colors">
           Talie
         </a>
         <ChevronRight className="h-4 w-4 mx-2 flex-shrink-0" aria-hidden="true" />
@@ -49,9 +46,7 @@ export function DeckDetailHeader({ deck, onEditClick }: DeckDetailHeaderProps) {
       </div>
 
       {/* Description */}
-      {deck.description && (
-        <p className="text-muted-foreground mt-3 max-w-2xl">{deck.description}</p>
-      )}
+      {deck.description && <p className="text-muted-foreground mt-3 max-w-2xl">{deck.description}</p>}
     </header>
   );
 }

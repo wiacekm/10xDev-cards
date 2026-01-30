@@ -64,9 +64,7 @@ export function FiltersEditorSection({
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="text-lg">Filtry talii</CardTitle>
-            <CardDescription>
-              Wybierz tagi, które określają jakie fiszki należą do tej talii
-            </CardDescription>
+            <CardDescription>Wybierz tagi, które określają jakie fiszki należą do tej talii</CardDescription>
           </div>
           <LiveCountBadge count={count} isLoading={isCountLoading} />
         </div>
@@ -93,23 +91,18 @@ export function FiltersEditorSection({
           <div className="rounded-md bg-muted/50 p-4">
             <p className="text-sm">
               {count === 0 ? (
-                <span className="text-muted-foreground">
-                  Brak fiszek pasujących do wybranych tagów
-                </span>
+                <span className="text-muted-foreground">Brak fiszek pasujących do wybranych tagów</span>
               ) : count === 1 ? (
                 <>
-                  <span className="font-medium text-primary">1</span> fiszka pasuje do
-                  wybranych tagów
+                  <span className="font-medium text-primary">1</span> fiszka pasuje do wybranych tagów
                 </>
               ) : count >= 2 && count <= 4 ? (
                 <>
-                  <span className="font-medium text-primary">{count}</span> fiszki pasują
-                  do wybranych tagów
+                  <span className="font-medium text-primary">{count}</span> fiszki pasują do wybranych tagów
                 </>
               ) : (
                 <>
-                  <span className="font-medium text-primary">{count}</span> fiszek pasuje
-                  do wybranych tagów
+                  <span className="font-medium text-primary">{count}</span> fiszek pasuje do wybranych tagów
                 </>
               )}
             </p>

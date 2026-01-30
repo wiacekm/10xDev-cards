@@ -42,9 +42,7 @@ const isDecks = pathname.startsWith("/app/decks");
         aria-label="Główna nawigacja"
       >
         <div class="flex h-14 items-center border-b border-border px-4">
-          <a href="/app/dashboard" class="font-semibold text-foreground hover:text-primary">
-            10xCards
-          </a>
+          <a href="/app/dashboard" class="font-semibold text-foreground hover:text-primary"> 10xCards </a>
         </div>
         <nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Nawigacja aplikacji">
           <a
@@ -90,24 +88,26 @@ const isDecks = pathname.startsWith("/app/decks");
         <!-- TopBar: breadcrumbs (optional) + user area -->
         <header class="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4">
           <div class="flex items-center gap-2 text-sm text-muted-foreground">
-            {breadcrumbs.length > 0 ? (
-              <nav aria-label="Breadcrumb" class="flex items-center gap-2">
-                {breadcrumbs.map((item, i) => (
-                  <span class="flex items-center gap-2">
-                    {i > 0 ? <span aria-hidden="true">/</span> : null}
-                    {item.href ? (
-                      <a href={item.href} class="hover:text-foreground">
-                        {item.label}
-                      </a>
-                    ) : (
-                      <span class="font-medium text-foreground">{item.label}</span>
-                    )}
-                  </span>
-                ))}
-              </nav>
-            ) : (
-              <span class="text-muted-foreground">{title}</span>
-            )}
+            {
+              breadcrumbs.length > 0 ? (
+                <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+                  {breadcrumbs.map((item, i) => (
+                    <span class="flex items-center gap-2">
+                      {i > 0 ? <span aria-hidden="true">/</span> : null}
+                      {item.href ? (
+                        <a href={item.href} class="hover:text-foreground">
+                          {item.label}
+                        </a>
+                      ) : (
+                        <span class="font-medium text-foreground">{item.label}</span>
+                      )}
+                    </span>
+                  ))}
+                </nav>
+              ) : (
+                <span class="text-muted-foreground">{title}</span>
+              )
+            }
           </div>
           <div class="flex items-center gap-2">
             <a

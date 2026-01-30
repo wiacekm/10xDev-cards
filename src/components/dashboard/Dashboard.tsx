@@ -28,14 +28,7 @@ const queryClient = new QueryClient({
 });
 
 function DashboardContent() {
-  const {
-    data,
-    isLoading,
-    error,
-    refetch,
-    startSession,
-    startLearningDisabled,
-  } = useDashboardData();
+  const { data, isLoading, error, refetch, startSession, startLearningDisabled } = useDashboardData();
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -73,11 +66,7 @@ function DashboardContent() {
   return (
     <div className="space-y-8">
       <DashboardHero dueCount={data.dueCount} />
-      <QuickActions
-        decks={data.decks}
-        startLearningDisabled={startLearningDisabled}
-        onStartSession={startSession}
-      />
+      <QuickActions decks={data.decks} startLearningDisabled={startLearningDisabled} onStartSession={startSession} />
       <StatisticsCards
         totalCards={data.totalCards}
         dueCount={data.dueCount}

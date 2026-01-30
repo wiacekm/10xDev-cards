@@ -15,12 +15,7 @@ import { RemoveCardConfirmDialog } from "./RemoveCardConfirmDialog";
 /**
  * Section displaying current cards in the deck
  */
-export function CurrentCardsSection({
-  deckId,
-  cards,
-  isLoading,
-  onCardRemoved,
-}: CurrentCardsSectionProps) {
+export function CurrentCardsSection({ deckId, cards, isLoading, onCardRemoved }: CurrentCardsSectionProps) {
   // Remove card hook
   const { removeCard, isRemoving, removingCardId } = useRemoveCard(deckId);
 
@@ -68,9 +63,7 @@ export function CurrentCardsSection({
     <>
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">
-            Fiszki w talii {!isLoading && `(${cards.length})`}
-          </CardTitle>
+          <CardTitle className="text-lg">Fiszki w talii {!isLoading && `(${cards.length})`}</CardTitle>
           <CardDescription>
             Fiszki przypisane do tej talii. Kliknij wiersz, aby przejść do szczegółów fiszki.
           </CardDescription>

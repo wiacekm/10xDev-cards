@@ -44,11 +44,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     );
   } catch (err) {
     if (err instanceof ZodError) {
-      return errorResponse(
-        "INVALID_EMAIL",
-        err.errors[0]?.message ?? "Invalid email format",
-        400
-      );
+      return errorResponse("INVALID_EMAIL", err.errors[0]?.message ?? "Invalid email format", 400);
     }
     return errorResponse("SERVER_ERROR", "Failed to send reset email", 500);
   }

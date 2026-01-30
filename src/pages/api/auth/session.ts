@@ -9,11 +9,7 @@
 import type { APIRoute } from "astro";
 
 import { createSupabaseServerInstance } from "../../../db/supabase.client.ts";
-import type {
-  SessionResponseDTO,
-  SessionUserDTO,
-  UserRole,
-} from "../../../types.ts";
+import type { SessionResponseDTO, SessionUserDTO, UserRole } from "../../../types.ts";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
@@ -23,7 +19,10 @@ export const GET: APIRoute = async ({ request, cookies }) => {
     headers: request.headers,
   });
 
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
   if (error || !user) {
     const body: SessionResponseDTO = {
@@ -36,11 +35,7 @@ export const GET: APIRoute = async ({ request, cookies }) => {
     });
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
 
   const role = (profile?.role ?? "user") as UserRole;
   const sessionUser: SessionUserDTO = {

@@ -18,48 +18,42 @@ function isAdminPath(pathname: string): boolean {
   return pathname.startsWith("/admin") || pathname.startsWith("/api/admin");
 }
 
-export const onRequest = defineMiddleware(
-  async ({ locals, cookies, url, request, redirect }, next) => {
-    const pathname = url.pathname;
+export const onRequest = defineMiddleware(async ({ locals, cookies, url, request, redirect }, next) => {
+  const pathname = url.pathname;
 
-    if (isPublicPath(pathname)) {
-      return next();
-    }
-
-    const supabase = createSupabaseServerInstance({
-      cookies,
-      headers: request.headers,
-    });
-
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser();
-
-    if (error || !user) {
-      const loginUrl = `/login?redirect=${encodeURIComponent(pathname)}`;
-      return redirect(loginUrl);
-    }
-
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    const role = (profile?.role ?? "user") as "user" | "admin";
-
-    if (isAdminPath(pathname) && role !== "admin") {
-      return new Response("Forbidden", { status: 403 });
-    }
-
-    locals.supabase = supabase;
-    locals.user = {
-      id: user.id,
-      email: user.email ?? "",
-      role,
-    };
-
+  if (isPublicPath(pathname)) {
     return next();
   }
-);
+
+  const supabase = createSupabaseServerInstance({
+    cookies,
+    headers: request.headers,
+  });
+
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    const loginUrl = `/login?redirect=${encodeURIComponent(pathname)}`;
+    return redirect(loginUrl);
+  }
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+
+  const role = (profile?.role ?? "user") as "user" | "admin";
+
+  if (isAdminPath(pathname) && role !== "admin") {
+    return new Response("Forbidden", { status: 403 });
+  }
+
+  locals.supabase = supabase;
+  locals.user = {
+    id: user.id,
+    email: user.email ?? "",
+    role,
+  };
+
+  return next();
+});

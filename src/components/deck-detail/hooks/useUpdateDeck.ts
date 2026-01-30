@@ -39,9 +39,7 @@ export function useUpdateDeck(deckId: string): UseUpdateDeckReturn {
       toast.success("Talia została zaktualizowana");
     },
     onError: (error) => {
-      toast.error(
-        error instanceof Error ? error.message : "Nie udało się zaktualizować talii"
-      );
+      toast.error(error instanceof Error ? error.message : "Nie udało się zaktualizować talii");
     },
   });
 

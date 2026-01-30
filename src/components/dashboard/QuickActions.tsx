@@ -5,26 +5,15 @@
 import { useState } from "react";
 import { Sparkles, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { QuickActionsProps } from "./types";
 
-export function QuickActions({
-  decks,
-  startLearningDisabled = true,
-  onStartSession,
-}: QuickActionsProps) {
+export function QuickActions({ decks, startLearningDisabled = true, onStartSession }: QuickActionsProps) {
   const [selectedDeckId, setSelectedDeckId] = useState<string>("");
   const [isStarting, setIsStarting] = useState(false);
 
   const selectedDeck = decks.find((d) => d.id === selectedDeckId);
-  const canStart =
-    !startLearningDisabled && !!selectedDeckId && !!selectedDeck;
+  const canStart = !startLearningDisabled && !!selectedDeckId && !!selectedDeck;
 
   const handleStart = async () => {
     if (!selectedDeckId || !onStartSession || startLearningDisabled) return;
@@ -49,11 +38,7 @@ export function QuickActions({
           </a>
         </Button>
         <div className="flex flex-wrap items-center gap-2">
-          <Select
-            value={selectedDeckId}
-            onValueChange={setSelectedDeckId}
-            disabled={startLearningDisabled}
-          >
+          <Select value={selectedDeckId} onValueChange={setSelectedDeckId} disabled={startLearningDisabled}>
             <SelectTrigger
               className="w-[220px]"
               title={startLearningDisabled ? "Dostępne po wdrożeniu API sesji" : undefined}

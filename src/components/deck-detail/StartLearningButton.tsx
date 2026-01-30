@@ -40,7 +40,7 @@ export function StartLearningButton({ deckId, dueCount, disabled }: StartLearnin
 
     try {
       const response = await createSession(deckId);
-      
+
       // Navigate to session page
       window.location.href = `/app/session/${response.session_id}`;
     } catch (error) {

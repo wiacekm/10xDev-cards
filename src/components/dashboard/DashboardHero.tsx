@@ -18,11 +18,7 @@ export function DashboardHero({ dueCount, userName }: DashboardHeroProps) {
       <h1 id="dashboard-heading" className="text-2xl font-bold tracking-tight">
         {greeting}
       </h1>
-      <p
-        className={`mt-2 text-lg ${dueCount > 0 ? "text-primary font-medium" : "text-muted-foreground"}`}
-      >
-        {dueText}
-      </p>
+      <p className={`mt-2 text-lg ${dueCount > 0 ? "text-primary font-medium" : "text-muted-foreground"}`}>{dueText}</p>
     </section>
   );
 }

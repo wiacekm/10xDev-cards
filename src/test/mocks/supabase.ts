@@ -1,4 +1,4 @@
-import { vi } from 'vitest';
+import { vi } from "vitest";
 
 /**
  * Mock Supabase client for testing
@@ -64,23 +64,23 @@ export const createMockSupabaseClient = () => {
  * Mock authenticated user
  */
 export const mockUser = {
-  id: 'test-user-id',
-  email: 'test@example.com',
-  created_at: '2024-01-01T00:00:00.000Z',
+  id: "test-user-id",
+  email: "test@example.com",
+  created_at: "2024-01-01T00:00:00.000Z",
   app_metadata: {},
   user_metadata: {},
-  aud: 'authenticated',
-  role: 'authenticated',
+  aud: "authenticated",
+  role: "authenticated",
 };
 
 /**
  * Mock session
  */
 export const mockSession = {
-  access_token: 'mock-access-token',
-  refresh_token: 'mock-refresh-token',
+  access_token: "mock-access-token",
+  refresh_token: "mock-refresh-token",
   expires_in: 3600,
   expires_at: Date.now() / 1000 + 3600,
-  token_type: 'bearer',
+  token_type: "bearer",
   user: mockUser,
 };

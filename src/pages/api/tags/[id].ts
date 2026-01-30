@@ -85,11 +85,9 @@ export const DELETE: APIRoute = async (context) => {
     // ========================================================================
     const user = context.locals.user;
     if (!user) {
-      return jsonResponse(
-        createErrorResponse("UNAUTHORIZED", "Authentication required"),
-        401,
-        { "Cache-Control": "no-cache" }
-      );
+      return jsonResponse(createErrorResponse("UNAUTHORIZED", "Authentication required"), 401, {
+        "Cache-Control": "no-cache",
+      });
     }
 
     // ========================================================================
@@ -97,11 +95,9 @@ export const DELETE: APIRoute = async (context) => {
     // ========================================================================
     const isAdmin = await isUserAdmin(supabase, user.id);
     if (!isAdmin) {
-      return jsonResponse(
-        createErrorResponse("FORBIDDEN", "Admin role required"),
-        403,
-        { "Cache-Control": "no-cache" }
-      );
+      return jsonResponse(createErrorResponse("FORBIDDEN", "Admin role required"), 403, {
+        "Cache-Control": "no-cache",
+      });
     }
 
     // ========================================================================
