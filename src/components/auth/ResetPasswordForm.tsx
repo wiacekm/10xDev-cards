@@ -6,7 +6,7 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+import { toast, Toaster } from "sonner";
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
