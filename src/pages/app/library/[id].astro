@@ -1,0 +1,24 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { FlashcardDetail } from '../../../components/flashcard-detail';
+
+export const prerender = false;
+
+// Get the flashcard ID from the URL parameters
+const { id } = Astro.params;
+
+// Validate UUID format
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+if (!id || !UUID_REGEX.test(id)) {
+  return Astro.redirect('/app/library?error=invalid_id');
+}
+---
+
+<Layout title="Szczegóły Fiszki | 10xCards">
+  <main class="min-h-screen bg-background">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+      <FlashcardDetail client:load flashcardId={id} />
+    </div>
+  </main>
+</Layout>
