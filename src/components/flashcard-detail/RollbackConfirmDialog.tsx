@@ -4,7 +4,7 @@
  * Used to confirm flashcard rollback operation in the flashcard detail view.
  */
 
-import { Loader2, RotateCcw } from 'lucide-react';
+import { Loader2, RotateCcw } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,18 +14,13 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import type { RollbackConfirmDialogProps } from './types';
+} from "@/components/ui/alert-dialog";
+import type { RollbackConfirmDialogProps } from "./types";
 
 /**
  * RollbackConfirmDialog component
  */
-export function RollbackConfirmDialog({
-  open,
-  onOpenChange,
-  onConfirm,
-  isLoading,
-}: RollbackConfirmDialogProps) {
+export function RollbackConfirmDialog({ open, onOpenChange, onConfirm, isLoading }: RollbackConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
@@ -35,8 +30,8 @@ export function RollbackConfirmDialog({
             Przywróć poprzednią wersję
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Czy na pewno chcesz przywrócić poprzednią wersję tej fiszki? Obecna treść zostanie
-            zastąpiona wersją sprzed ostatniej edycji. Ta operacja nie może być cofnięta.
+            Czy na pewno chcesz przywrócić poprzednią wersję tej fiszki? Obecna treść zostanie zastąpiona wersją sprzed
+            ostatniej edycji. Ta operacja nie może być cofnięta.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -48,7 +43,7 @@ export function RollbackConfirmDialog({
                 Przywracanie...
               </>
             ) : (
-              'Przywróć'
+              "Przywróć"
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -5,10 +5,10 @@
  * Renders the DecksListContent component.
  */
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from 'sonner';
-import type { DecksListProps } from './types';
-import { DecksListContent } from './DecksListContent';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "sonner";
+import type { DecksListProps } from "./types";
+import { DecksListContent } from "./DecksListContent";
 
 // Create a client outside of component to avoid recreation on re-renders
 const queryClient = new QueryClient({

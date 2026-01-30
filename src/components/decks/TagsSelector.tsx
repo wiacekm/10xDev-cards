@@ -2,35 +2,19 @@
  * TagsSelector - Multi-select component for tags using Command + Popover
  */
 
-import { useState } from 'react';
-import { Check, ChevronsUpDown, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import type { TagsSelectorProps } from './types';
+import { useState } from "react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import type { TagsSelectorProps } from "./types";
 
 /**
  * Multi-select tags component with search functionality
  */
-export function TagsSelector({
-  availableTags,
-  selectedTagIds,
-  onChange,
-  error,
-}: TagsSelectorProps) {
+export function TagsSelector({ availableTags, selectedTagIds, onChange, error }: TagsSelectorProps) {
   const [open, setOpen] = useState(false);
 
   // Get selected tag objects
@@ -65,8 +49,8 @@ export function TagsSelector({
             aria-expanded={open}
             aria-label="Wybierz tagi"
             className={cn(
-              'w-full justify-between min-h-[40px] h-auto py-2',
-              error && 'border-destructive focus-visible:ring-destructive'
+              "w-full justify-between min-h-[40px] h-auto py-2",
+              error && "border-destructive focus-visible:ring-destructive"
             )}
           >
             <div className="flex flex-wrap gap-1">
@@ -74,11 +58,7 @@ export function TagsSelector({
                 <span className="text-muted-foreground">Wybierz tagi...</span>
               ) : (
                 selectedTags.map((tag) => (
-                  <Badge
-                    key={tag.id}
-                    variant="secondary"
-                    className="mr-1 mb-1"
-                  >
+                  <Badge key={tag.id} variant="secondary" className="mr-1 mb-1">
                     {tag.name}
                     <button
                       type="button"
@@ -104,17 +84,8 @@ export function TagsSelector({
                 {availableTags.map((tag) => {
                   const isSelected = selectedTagIds.includes(tag.id);
                   return (
-                    <CommandItem
-                      key={tag.id}
-                      value={tag.name}
-                      onSelect={() => handleToggle(tag.id)}
-                    >
-                      <Check
-                        className={cn(
-                          'mr-2 h-4 w-4',
-                          isSelected ? 'opacity-100' : 'opacity-0'
-                        )}
-                      />
+                    <CommandItem key={tag.id} value={tag.name} onSelect={() => handleToggle(tag.id)}>
+                      <Check className={cn("mr-2 h-4 w-4", isSelected ? "opacity-100" : "opacity-0")} />
                       {tag.name}
                     </CommandItem>
                   );

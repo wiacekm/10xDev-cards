@@ -4,7 +4,7 @@
  * Used for both single and bulk delete operations.
  */
 
-import { Loader2 } from 'lucide-react';
+import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,22 +14,16 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import type { DeleteConfirmDialogProps } from './types';
+} from "@/components/ui/alert-dialog";
+import type { DeleteConfirmDialogProps } from "./types";
 
-export function DeleteConfirmDialog({
-  open,
-  onOpenChange,
-  onConfirm,
-  count,
-  isLoading,
-}: DeleteConfirmDialogProps) {
+export function DeleteConfirmDialog({ open, onOpenChange, onConfirm, count, isLoading }: DeleteConfirmDialogProps) {
   /**
    * Format description based on count
    */
   const getDescription = () => {
     if (count === 1) {
-      return 'Czy na pewno chcesz usunąć tę fiszkę? Ta operacja jest nieodwracalna.';
+      return "Czy na pewno chcesz usunąć tę fiszkę? Ta operacja jest nieodwracalna.";
     }
     return `Czy na pewno chcesz usunąć ${count} fiszek? Ta operacja jest nieodwracalna.`;
   };
@@ -39,7 +33,7 @@ export function DeleteConfirmDialog({
    */
   const getTitle = () => {
     if (count === 1) {
-      return 'Usuń fiszkę';
+      return "Usuń fiszkę";
     }
     return `Usuń ${count} fiszek`;
   };
@@ -64,7 +58,7 @@ export function DeleteConfirmDialog({
                 Usuwanie...
               </>
             ) : (
-              'Usuń'
+              "Usuń"
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

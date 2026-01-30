@@ -6,8 +6,8 @@
  * dialog state management for in-app navigation.
  */
 
-import { useState, useEffect, useCallback } from 'react';
-import type { UseUnsavedChangesWarningReturn } from '../types';
+import { useState, useEffect, useCallback } from "react";
+import type { UseUnsavedChangesWarningReturn } from "../types";
 
 /**
  * Hook for managing unsaved changes warning
@@ -29,15 +29,15 @@ export function useUnsavedChangesWarning(isDirty: boolean): UseUnsavedChangesWar
         // Standard way to trigger browser's native confirmation dialog
         e.preventDefault();
         // Chrome requires returnValue to be set
-        e.returnValue = '';
-        return '';
+        e.returnValue = "";
+        return "";
       }
     };
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, [isDirty]);
 
@@ -89,25 +89,25 @@ export function useUnsavedChangesWarning(isDirty: boolean): UseUnsavedChangesWar
 
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const anchor = target.closest('a');
+      const anchor = target.closest("a");
 
       if (!anchor) return;
 
-      const href = anchor.getAttribute('href');
+      const href = anchor.getAttribute("href");
 
       // Ignore external links, hash links, and javascript: links
       if (
         !href ||
-        href.startsWith('http://') ||
-        href.startsWith('https://') ||
-        href.startsWith('#') ||
-        href.startsWith('javascript:')
+        href.startsWith("http://") ||
+        href.startsWith("https://") ||
+        href.startsWith("#") ||
+        href.startsWith("javascript:")
       ) {
         return;
       }
 
       // Check if this is an internal navigation
-      if (href.startsWith('/')) {
+      if (href.startsWith("/")) {
         e.preventDefault();
         if (!checkBeforeNavigation(href)) {
           // Navigation was blocked, dialog is shown
@@ -118,10 +118,10 @@ export function useUnsavedChangesWarning(isDirty: boolean): UseUnsavedChangesWar
       }
     };
 
-    document.addEventListener('click', handleClick, true);
+    document.addEventListener("click", handleClick, true);
 
     return () => {
-      document.removeEventListener('click', handleClick, true);
+      document.removeEventListener("click", handleClick, true);
     };
   }, [isDirty, checkBeforeNavigation]);
 

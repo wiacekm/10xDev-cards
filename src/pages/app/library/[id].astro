@@ -1,6 +1,6 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import { FlashcardDetail } from '../../../components/flashcard-detail';
+import Layout from "../../../layouts/Layout.astro";
+import { FlashcardDetail } from "../../../components/flashcard-detail";
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ const { id } = Astro.params;
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 if (!id || !UUID_REGEX.test(id)) {
-  return Astro.redirect('/app/library?error=invalid_id');
+  return Astro.redirect("/app/library?error=invalid_id");
 }
 ---
 

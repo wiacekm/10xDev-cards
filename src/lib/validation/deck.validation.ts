@@ -47,9 +47,7 @@ const deckDescriptionSchema = z
  * Schema for deck filter (dynamic decks)
  */
 const deckFilterSchema = z.object({
-  tag_ids: z
-    .array(z.string().uuid("Nieprawidłowy format ID tagu"))
-    .min(1, "Wybierz co najmniej jeden tag"),
+  tag_ids: z.array(z.string().uuid("Nieprawidłowy format ID tagu")).min(1, "Wybierz co najmniej jeden tag"),
 });
 
 // ============================================================================
@@ -79,10 +77,7 @@ const createDynamicDeckSchema = z.object({
  * Discriminated union schema for deck creation form
  * Validates based on deck type (manual or dynamic)
  */
-export const CreateDeckFormSchema = z.discriminatedUnion("type", [
-  createManualDeckSchema,
-  createDynamicDeckSchema,
-]);
+export const CreateDeckFormSchema = z.discriminatedUnion("type", [createManualDeckSchema, createDynamicDeckSchema]);
 
 /**
  * Inferred type for deck creation form data
@@ -103,13 +98,9 @@ export const UpdateDeckFormSchema = z
     description: deckDescriptionSchema,
     filter: deckFilterSchema.optional(),
   })
-  .refine(
-    (data) =>
-      data.name !== undefined || data.description !== undefined || data.filter !== undefined,
-    {
-      message: "At least one field must be provided",
-    }
-  );
+  .refine((data) => data.name !== undefined || data.description !== undefined || data.filter !== undefined, {
+    message: "At least one field must be provided",
+  });
 
 /**
  * Inferred type for deck update form data
@@ -177,10 +168,7 @@ export const AddCardsToDeckSchema = z.object({
     .array(z.string().uuid("Każde ID karty musi być prawidłowym UUID"))
     .min(1, "Wymagane jest co najmniej jedno ID karty")
     .max(MAX_CARDS_PER_REQUEST, `Maksymalnie ${MAX_CARDS_PER_REQUEST} kart można dodać jednocześnie`)
-    .refine(
-      (ids) => new Set(ids).size === ids.length,
-      { message: "Duplikaty ID kart nie są dozwolone" }
-    ),
+    .refine((ids) => new Set(ids).size === ids.length, { message: "Duplikaty ID kart nie są dozwolone" }),
 });
 
 /**

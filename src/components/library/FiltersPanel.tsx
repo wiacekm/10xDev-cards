@@ -6,13 +6,13 @@
  * - Mobile: Stacked filters
  */
 
-import { X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { TagsFilter } from './TagsFilter';
-import { DeckFilter } from './DeckFilter';
-import { StateFilter } from './StateFilter';
-import { ArchivedToggle } from './ArchivedToggle';
-import type { FiltersPanelProps } from './types';
+import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { TagsFilter } from "./TagsFilter";
+import { DeckFilter } from "./DeckFilter";
+import { StateFilter } from "./StateFilter";
+import { ArchivedToggle } from "./ArchivedToggle";
+import type { FiltersPanelProps } from "./types";
 
 export function FiltersPanel({
   filters,
@@ -25,17 +25,10 @@ export function FiltersPanel({
    * Check if any filter is active (non-default)
    */
   const hasActiveFilters =
-    filters.tags.length > 0 ||
-    filters.deck_id !== null ||
-    filters.state !== 'all' ||
-    filters.archived !== false;
+    filters.tags.length > 0 || filters.deck_id !== null || filters.state !== "all" || filters.archived !== false;
 
   return (
-    <div 
-      className="flex flex-col gap-4"
-      role="search"
-      aria-label="Filtry fiszek"
-    >
+    <div className="flex flex-col gap-4" role="search" aria-label="Filtry fiszek">
       {/* Filters row - responsive grid on larger screens */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-start gap-3">
         {/* Tags filter */}
@@ -58,18 +51,12 @@ export function FiltersPanel({
 
         {/* State filter */}
         <div className="w-full sm:w-auto">
-          <StateFilter
-            value={filters.state}
-            onChange={(state) => onFiltersChange({ state })}
-          />
+          <StateFilter value={filters.state} onChange={(state) => onFiltersChange({ state })} />
         </div>
 
         {/* Archived toggle */}
         <div className="flex items-center h-10 px-1">
-          <ArchivedToggle
-            checked={filters.archived}
-            onCheckedChange={(archived) => onFiltersChange({ archived })}
-          />
+          <ArchivedToggle checked={filters.archived} onCheckedChange={(archived) => onFiltersChange({ archived })} />
         </div>
 
         {/* Clear filters button */}

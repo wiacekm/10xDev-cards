@@ -10,35 +10,35 @@
  * - Actions dropdown menu
  */
 
-import { memo, useCallback } from 'react';
-import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
-import { TableCell, TableRow } from '@/components/ui/table';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { memo, useCallback } from "react";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { TableCell, TableRow } from "@/components/ui/table";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { cn } from '@/lib/utils';
-import type { FlashcardTableRowProps } from './types';
-import { STATE_BADGE_CONFIG } from './types';
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import type { FlashcardTableRowProps } from "./types";
+import { STATE_BADGE_CONFIG } from "./types";
 
 /**
  * Truncate text to specified length
  */
-function truncateText(text: string, maxLength: number = 100): string {
+function truncateText(text: string, maxLength = 100): string {
   if (text.length <= maxLength) return text;
-  return text.slice(0, maxLength).trim() + '...';
+  return text.slice(0, maxLength).trim() + "...";
 }
 
 /**
  * Format due date for display
  */
 function formatDueDate(dueDate: string | null): string {
-  if (!dueDate) return '—';
+  if (!dueDate) return "—";
 
   const date = new Date(dueDate);
   const now = new Date();
@@ -48,15 +48,15 @@ function formatDueDate(dueDate: string | null): string {
   if (diffDays < 0) {
     return `${Math.abs(diffDays)} dni temu`;
   } else if (diffDays === 0) {
-    return 'Dzisiaj';
+    return "Dzisiaj";
   } else if (diffDays === 1) {
-    return 'Jutro';
+    return "Jutro";
   } else if (diffDays <= 7) {
     return `Za ${diffDays} dni`;
   } else {
-    return date.toLocaleDateString('pl-PL', {
-      day: 'numeric',
-      month: 'short',
+    return date.toLocaleDateString("pl-PL", {
+      day: "numeric",
+      month: "short",
     });
   }
 }
@@ -65,17 +65,17 @@ function formatDueDate(dueDate: string | null): string {
  * Get due date styling based on urgency
  */
 function getDueDateClassName(dueDate: string | null): string {
-  if (!dueDate) return 'text-muted-foreground';
+  if (!dueDate) return "text-muted-foreground";
 
   const date = new Date(dueDate);
   const now = new Date();
   const diffTime = date.getTime() - now.getTime();
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-  if (diffDays < 0) return 'text-destructive font-medium';
-  if (diffDays === 0) return 'text-orange-600 font-medium';
-  if (diffDays <= 2) return 'text-yellow-600';
-  return 'text-muted-foreground';
+  if (diffDays < 0) return "text-destructive font-medium";
+  if (diffDays === 0) return "text-orange-600 font-medium";
+  if (diffDays <= 2) return "text-yellow-600";
+  return "text-muted-foreground";
 }
 
 function FlashcardTableRowComponent({
@@ -91,12 +91,9 @@ function FlashcardTableRowComponent({
   /**
    * Handle checkbox click - prevent row click
    */
-  const handleCheckboxClick = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-    },
-    []
-  );
+  const handleCheckboxClick = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+  }, []);
 
   /**
    * Handle checkbox change
@@ -139,10 +136,7 @@ function FlashcardTableRowComponent({
 
   return (
     <TableRow
-      className={cn(
-        'cursor-pointer hover:bg-muted/50 transition-colors',
-        isSelected && 'bg-muted/30'
-      )}
+      className={cn("cursor-pointer hover:bg-muted/50 transition-colors", isSelected && "bg-muted/30")}
       onClick={onRowClick}
       data-testid={`flashcard-row-${flashcard.id}`}
     >
@@ -180,28 +174,19 @@ function FlashcardTableRowComponent({
 
       {/* State cell */}
       <TableCell className="hidden sm:table-cell">
-        <Badge className={cn('text-xs', stateConfig.className)}>
-          {stateConfig.label}
-        </Badge>
+        <Badge className={cn("text-xs", stateConfig.className)}>{stateConfig.label}</Badge>
       </TableCell>
 
       {/* Due date cell */}
       <TableCell className="hidden lg:table-cell">
-        <span className={cn('text-sm', getDueDateClassName(flashcard.due))}>
-          {formatDueDate(flashcard.due)}
-        </span>
+        <span className={cn("text-sm", getDueDateClassName(flashcard.due))}>{formatDueDate(flashcard.due)}</span>
       </TableCell>
 
       {/* Actions cell */}
       <TableCell className="w-[50px]" onClick={handleActionsClick}>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 w-8 p-0"
-              aria-label="Otwórz menu akcji"
-            >
+            <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label="Otwórz menu akcji">
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -210,10 +195,7 @@ function FlashcardTableRowComponent({
               <Pencil className="mr-2 h-4 w-4" />
               Edytuj
             </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={handleDelete}
-              className="text-destructive focus:text-destructive"
-            >
+            <DropdownMenuItem onClick={handleDelete} className="text-destructive focus:text-destructive">
               <Trash2 className="mr-2 h-4 w-4" />
               Usuń
             </DropdownMenuItem>

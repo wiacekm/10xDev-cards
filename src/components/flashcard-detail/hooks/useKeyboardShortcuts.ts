@@ -5,8 +5,8 @@
  * Supports Ctrl+S for save and Ctrl+E for toggle mode.
  */
 
-import { useEffect, useCallback } from 'react';
-import type { UseKeyboardShortcutsOptions } from '../types';
+import { useEffect, useCallback } from "react";
+import type { UseKeyboardShortcutsOptions } from "../types";
 
 /**
  * Hook for handling keyboard shortcuts in the flashcard detail view
@@ -17,11 +17,7 @@ import type { UseKeyboardShortcutsOptions } from '../types';
  *
  * @param options - Configuration options for the shortcuts
  */
-export function useKeyboardShortcuts({
-  onSave,
-  onToggleMode,
-  disabled = false,
-}: UseKeyboardShortcutsOptions): void {
+export function useKeyboardShortcuts({ onSave, onToggleMode, disabled = false }: UseKeyboardShortcutsOptions): void {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (disabled) return;
@@ -32,14 +28,14 @@ export function useKeyboardShortcuts({
       if (!isCtrlOrCmd) return;
 
       // Ctrl+S / Cmd+S - Save
-      if (e.key === 's' || e.key === 'S') {
+      if (e.key === "s" || e.key === "S") {
         e.preventDefault();
         onSave();
         return;
       }
 
       // Ctrl+E / Cmd+E - Toggle mode
-      if ((e.key === 'e' || e.key === 'E') && onToggleMode) {
+      if ((e.key === "e" || e.key === "E") && onToggleMode) {
         e.preventDefault();
         onToggleMode();
         return;
@@ -49,10 +45,10 @@ export function useKeyboardShortcuts({
   );
 
   useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [handleKeyDown]);
 }

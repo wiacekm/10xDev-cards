@@ -1,22 +1,22 @@
 /**
  * LoadingOverlay - Full-screen overlay during AI generation
- * 
+ *
  * Displays a spinner with informational message and blocks
  * user interaction while generation is in progress.
  */
 
-import * as React from 'react';
-import { Loader2 } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import type { LoadingOverlayProps } from './types';
+import * as React from "react";
+import { Loader2 } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import type { LoadingOverlayProps } from "./types";
 
 /**
  * LoadingOverlay component
- * 
+ *
  * @param message - Optional custom message to display
  */
 export function LoadingOverlay({
-  message = 'Generating flashcards... This usually takes 10-30 seconds.',
+  message = "Generating flashcards... This usually takes 10-30 seconds.",
 }: LoadingOverlayProps) {
   return (
     <div
@@ -45,9 +45,7 @@ export function LoadingOverlay({
         </Alert>
 
         {/* Helpful tips */}
-        <p className="text-xs text-muted-foreground">
-          Please don't close this page while generation is in progress.
-        </p>
+        <p className="text-xs text-muted-foreground">Please don't close this page while generation is in progress.</p>
       </div>
     </div>
   );

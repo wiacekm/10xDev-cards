@@ -55,13 +55,13 @@
  * @returns 500 Internal Server Error - Unexpected error occurred
  */
 
-import type { APIRoute } from 'astro';
-import { z } from 'zod';
-import { DEFAULT_USER_ID } from '@/db/supabase.client';
-import { getFlashcardById, updateFlashcard, deleteFlashcard } from '@/lib/services/flashcard.service';
-import { GetFlashcardParamsSchema, UpdateFlashcardSchema } from '@/lib/validation/flashcard.validation';
-import { FlashcardNotFoundError, TagsNotFoundError, TransactionError } from '@/lib/errors';
-import type { ErrorResponse } from '@/types';
+import type { APIRoute } from "astro";
+import { z } from "zod";
+import { DEFAULT_USER_ID } from "@/db/supabase.client";
+import { getFlashcardById, updateFlashcard, deleteFlashcard } from "@/lib/services/flashcard.service";
+import { GetFlashcardParamsSchema, UpdateFlashcardSchema } from "@/lib/validation/flashcard.validation";
+import { FlashcardNotFoundError, TagsNotFoundError, TransactionError } from "@/lib/errors";
+import type { ErrorResponse } from "@/types";
 
 // ============================================================================
 // HELPER FUNCTIONS
@@ -70,11 +70,7 @@ import type { ErrorResponse } from '@/types';
 /**
  * Creates a standardized error response object.
  */
-function createErrorResponse(
-  code: string,
-  message: string,
-  details?: Record<string, unknown>
-): ErrorResponse {
+function createErrorResponse(code: string, message: string, details?: Record<string, unknown>): ErrorResponse {
   return {
     error: {
       code,
@@ -133,17 +129,12 @@ export const GET: APIRoute = async (context) => {
     // ========================================================================
     // Step 3: Retrieve Flashcard via Service
     // ========================================================================
-    const flashcard = await getFlashcardById(
-      supabase,
-      userId,
-      parseResult.data.id
-    );
+    const flashcard = await getFlashcardById(supabase, userId, parseResult.data.id);
 
     // ========================================================================
     // Step 4: Return Success Response (200 OK)
     // ========================================================================
     return jsonResponse(flashcard, 200);
-
   } catch (error) {
     // ========================================================================
     // Error Handling
@@ -152,10 +143,7 @@ export const GET: APIRoute = async (context) => {
     // Handle flashcard not found (404 Not Found)
     if (error instanceof FlashcardNotFoundError) {
       return jsonResponse(
-        createErrorResponse(
-          "FLASHCARD_NOT_FOUND",
-          "Flashcard not found or you do not have permission to access it"
-        ),
+        createErrorResponse("FLASHCARD_NOT_FOUND", "Flashcard not found or you do not have permission to access it"),
         404
       );
     }
@@ -178,10 +166,7 @@ export const GET: APIRoute = async (context) => {
     });
 
     return jsonResponse(
-      createErrorResponse(
-        "INTERNAL_SERVER_ERROR",
-        "An unexpected error occurred. Please try again later."
-      ),
+      createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred. Please try again later."),
       500
     );
   }
@@ -226,10 +211,7 @@ export const PUT: APIRoute = async (context) => {
     try {
       body = await context.request.json();
     } catch {
-      return jsonResponse(
-        createErrorResponse("BAD_REQUEST", "Invalid JSON in request body"),
-        400
-      );
+      return jsonResponse(createErrorResponse("BAD_REQUEST", "Invalid JSON in request body"), 400);
     }
 
     const bodyResult = UpdateFlashcardSchema.safeParse(body);
@@ -238,20 +220,14 @@ export const PUT: APIRoute = async (context) => {
       // Determine if this is a validation error (422) or bad request (400)
       const errors = bodyResult.error.flatten();
       const hasFieldErrors = Object.keys(errors.fieldErrors).length > 0;
-      const isContentTooLong = bodyResult.error.issues.some(
-        (issue) => issue.code === "too_big"
-      );
-      const hasHtmlError = bodyResult.error.issues.some(
-        (issue) => issue.message.includes("HTML tags are not allowed")
-      );
+      const isContentTooLong = bodyResult.error.issues.some((issue) => issue.code === "too_big");
+      const hasHtmlError = bodyResult.error.issues.some((issue) => issue.message.includes("HTML tags are not allowed"));
 
       // Return 422 for validation errors (content too long, HTML tags)
       if (isContentTooLong || hasHtmlError) {
         return jsonResponse(
           createErrorResponse("VALIDATION_ERROR", "Validation failed", {
-            validation_errors: hasFieldErrors
-              ? errors.fieldErrors
-              : errors.formErrors,
+            validation_errors: hasFieldErrors ? errors.fieldErrors : errors.formErrors,
           }),
           422
         );
@@ -260,9 +236,7 @@ export const PUT: APIRoute = async (context) => {
       // Return 400 for bad request format
       return jsonResponse(
         createErrorResponse("BAD_REQUEST", "Invalid request body", {
-          validation_errors: hasFieldErrors
-            ? errors.fieldErrors
-            : errors.formErrors,
+          validation_errors: hasFieldErrors ? errors.fieldErrors : errors.formErrors,
         }),
         400
       );
@@ -271,18 +245,12 @@ export const PUT: APIRoute = async (context) => {
     // ========================================================================
     // Step 4: Update Flashcard via Service
     // ========================================================================
-    const updatedFlashcard = await updateFlashcard(
-      supabase,
-      userId,
-      paramsResult.data.id,
-      bodyResult.data
-    );
+    const updatedFlashcard = await updateFlashcard(supabase, userId, paramsResult.data.id, bodyResult.data);
 
     // ========================================================================
     // Step 5: Return Success Response (200 OK)
     // ========================================================================
     return jsonResponse(updatedFlashcard, 200);
-
   } catch (error) {
     // ========================================================================
     // Error Handling
@@ -290,13 +258,7 @@ export const PUT: APIRoute = async (context) => {
 
     // Handle flashcard not found (404 Not Found)
     if (error instanceof FlashcardNotFoundError) {
-      return jsonResponse(
-        createErrorResponse(
-          "NOT_FOUND",
-          "Flashcard not found"
-        ),
-        404
-      );
+      return jsonResponse(createErrorResponse("NOT_FOUND", "Flashcard not found"), 404);
     }
 
     // Handle invalid tags (422 Unprocessable Entity)
@@ -317,13 +279,7 @@ export const PUT: APIRoute = async (context) => {
         timestamp: new Date().toISOString(),
       });
 
-      return jsonResponse(
-        createErrorResponse(
-          "INTERNAL_ERROR",
-          "Failed to update flashcard"
-        ),
-        500
-      );
+      return jsonResponse(createErrorResponse("INTERNAL_ERROR", "Failed to update flashcard"), 500);
     }
 
     // Handle Zod validation errors (safety net)
@@ -344,10 +300,7 @@ export const PUT: APIRoute = async (context) => {
     });
 
     return jsonResponse(
-      createErrorResponse(
-        "INTERNAL_ERROR",
-        "An unexpected error occurred. Please try again later."
-      ),
+      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred. Please try again later."),
       500
     );
   }
@@ -387,17 +340,12 @@ export const DELETE: APIRoute = async (context) => {
     // ========================================================================
     // Step 3: Delete Flashcard via Service
     // ========================================================================
-    const result = await deleteFlashcard(
-      supabase,
-      userId,
-      paramsResult.data.id
-    );
+    const result = await deleteFlashcard(supabase, userId, paramsResult.data.id);
 
     // ========================================================================
     // Step 4: Return Success Response (200 OK)
     // ========================================================================
     return jsonResponse(result, 200);
-
   } catch (error) {
     // ========================================================================
     // Error Handling
@@ -405,13 +353,7 @@ export const DELETE: APIRoute = async (context) => {
 
     // Handle flashcard not found (404 Not Found)
     if (error instanceof FlashcardNotFoundError) {
-      return jsonResponse(
-        createErrorResponse(
-          "NOT_FOUND",
-          "Flashcard not found"
-        ),
-        404
-      );
+      return jsonResponse(createErrorResponse("NOT_FOUND", "Flashcard not found"), 404);
     }
 
     // Handle transaction errors (500 Internal Server Error)
@@ -422,13 +364,7 @@ export const DELETE: APIRoute = async (context) => {
         timestamp: new Date().toISOString(),
       });
 
-      return jsonResponse(
-        createErrorResponse(
-          "INTERNAL_ERROR",
-          "Failed to delete flashcard"
-        ),
-        500
-      );
+      return jsonResponse(createErrorResponse("INTERNAL_ERROR", "Failed to delete flashcard"), 500);
     }
 
     // Handle Zod validation errors (safety net)
@@ -449,10 +385,7 @@ export const DELETE: APIRoute = async (context) => {
     });
 
     return jsonResponse(
-      createErrorResponse(
-        "INTERNAL_ERROR",
-        "An unexpected error occurred. Please try again later."
-      ),
+      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred. Please try again later."),
       500
     );
   }

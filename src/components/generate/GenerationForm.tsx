@@ -1,6 +1,6 @@
 /**
  * GenerationForm - Form for flashcard generation input
- * 
+ *
  * Contains:
  * - Textarea for source text input
  * - Language selector
@@ -9,23 +9,17 @@
  * - Token estimation display
  */
 
-import * as React from 'react';
-import { Loader2, Sparkles, Zap } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Slider } from '@/components/ui/slider';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { cn } from '@/lib/utils';
-import type { GenerationFormProps, GenerationFormData } from './types';
-import { FORM_CONSTRAINTS, SUPPORTED_LANGUAGES } from './types';
-import { validateFormField } from './validation';
+import * as React from "react";
+import { Loader2, Sparkles, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import type { GenerationFormProps, GenerationFormData } from "./types";
+import { FORM_CONSTRAINTS, SUPPORTED_LANGUAGES } from "./types";
+import { validateFormField } from "./validation";
 
 /**
  * Estimate tokens from text (rough approximation)
@@ -56,20 +50,16 @@ function useDebounce<T>(value: T, delay: number): T {
 
 /**
  * GenerationForm component
- * 
+ *
  * @param onSubmit - Callback when form is submitted
  * @param isGenerating - Whether generation is in progress
  * @param isDisabled - Whether form should be disabled (e.g., limits exceeded)
  * @param availableTags - List of available tags (for future use)
  * @param estimatedTokens - Optional estimated token count
  */
-export function GenerationForm({
-  onSubmit,
-  isGenerating,
-  isDisabled,
-}: GenerationFormProps) {
+export function GenerationForm({ onSubmit, isGenerating, isDisabled }: GenerationFormProps) {
   // Form state
-  const [inputText, setInputText] = React.useState('');
+  const [inputText, setInputText] = React.useState("");
   const [language, setLanguage] = React.useState(FORM_CONSTRAINTS.LANGUAGE_DEFAULT);
   const [count, setCount] = React.useState(FORM_CONSTRAINTS.COUNT_DEFAULT);
 
@@ -78,10 +68,7 @@ export function GenerationForm({
 
   // Debounced text for token estimation (500ms delay)
   const debouncedText = useDebounce(inputText, 500);
-  const estimatedTokenCount = React.useMemo(
-    () => estimateTokens(debouncedText),
-    [debouncedText]
-  );
+  const estimatedTokenCount = React.useMemo(() => estimateTokens(debouncedText), [debouncedText]);
 
   // Character count
   const charCount = inputText.length;
@@ -91,20 +78,17 @@ export function GenerationForm({
   /**
    * Validate a field and update errors
    */
-  const validateField = React.useCallback(
-    (field: keyof GenerationFormData, value: unknown) => {
-      const error = validateFormField(field, value);
-      setErrors((prev) => {
-        if (error) {
-          return { ...prev, [field]: error };
-        }
-        const { [field]: _, ...rest } = prev;
-        return rest;
-      });
-      return error === null;
-    },
-    []
-  );
+  const validateField = React.useCallback((field: keyof GenerationFormData, value: unknown) => {
+    const error = validateFormField(field, value);
+    setErrors((prev) => {
+      if (error) {
+        return { ...prev, [field]: error };
+      }
+      const { [field]: _, ...rest } = prev;
+      return rest;
+    });
+    return error === null;
+  }, []);
 
   /**
    * Handle text input change
@@ -114,8 +98,11 @@ export function GenerationForm({
       const value = e.target.value;
       setInputText(value);
       // Only validate if user has typed enough or is over limit
-      if (value.length >= FORM_CONSTRAINTS.INPUT_TEXT_MIN_LENGTH || value.length > FORM_CONSTRAINTS.INPUT_TEXT_MAX_LENGTH) {
-        validateField('inputText', value);
+      if (
+        value.length >= FORM_CONSTRAINTS.INPUT_TEXT_MIN_LENGTH ||
+        value.length > FORM_CONSTRAINTS.INPUT_TEXT_MAX_LENGTH
+      ) {
+        validateField("inputText", value);
       } else {
         setErrors((prev) => {
           const { inputText: _, ...rest } = prev;
@@ -132,7 +119,7 @@ export function GenerationForm({
   const handleLanguageChange = React.useCallback(
     (value: string) => {
       setLanguage(value);
-      validateField('language', value);
+      validateField("language", value);
     },
     [validateField]
   );
@@ -144,7 +131,7 @@ export function GenerationForm({
     (value: number[]) => {
       const newCount = value[0];
       setCount(newCount);
-      validateField('count', newCount);
+      validateField("count", newCount);
     },
     [validateField]
   );
@@ -171,9 +158,9 @@ export function GenerationForm({
       e.preventDefault();
 
       // Final validation
-      const isInputValid = validateField('inputText', inputText);
-      const isLangValid = validateField('language', language);
-      const isCountValid = validateField('count', count);
+      const isInputValid = validateField("inputText", inputText);
+      const isLangValid = validateField("language", language);
+      const isCountValid = validateField("count", count);
 
       if (!isInputValid || !isLangValid || !isCountValid) {
         return;
@@ -196,15 +183,15 @@ export function GenerationForm({
       {/* Input text */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label htmlFor="input-text" className={cn(errors.inputText && 'text-destructive')}>
+          <Label htmlFor="input-text" className={cn(errors.inputText && "text-destructive")}>
             Source Text
           </Label>
           <span
             className={cn(
-              'text-xs',
-              isTextTooShort && 'text-muted-foreground',
-              isTextTooLong && 'text-destructive',
-              !isTextTooShort && !isTextTooLong && 'text-muted-foreground'
+              "text-xs",
+              isTextTooShort && "text-muted-foreground",
+              isTextTooLong && "text-destructive",
+              !isTextTooShort && !isTextTooLong && "text-muted-foreground"
             )}
           >
             {charCount.toLocaleString()} / {FORM_CONSTRAINTS.INPUT_TEXT_MAX_LENGTH.toLocaleString()} characters
@@ -216,12 +203,12 @@ export function GenerationForm({
           onChange={handleTextChange}
           placeholder="Paste the text you want to create flashcards from... (minimum 100 characters)"
           className={cn(
-            'min-h-[200px] resize-y',
-            errors.inputText && 'border-destructive focus-visible:ring-destructive'
+            "min-h-[200px] resize-y",
+            errors.inputText && "border-destructive focus-visible:ring-destructive"
           )}
           disabled={isGenerating || isDisabled}
           aria-invalid={!!errors.inputText}
-          aria-describedby={errors.inputText ? 'input-text-error' : 'input-text-hint'}
+          aria-describedby={errors.inputText ? "input-text-error" : "input-text-hint"}
         />
         {errors.inputText ? (
           <p id="input-text-error" className="text-xs text-destructive">
@@ -240,11 +227,7 @@ export function GenerationForm({
         {/* Language selector */}
         <div className="space-y-2">
           <Label htmlFor="language">Language</Label>
-          <Select
-            value={language}
-            onValueChange={handleLanguageChange}
-            disabled={isGenerating || isDisabled}
-          >
+          <Select value={language} onValueChange={handleLanguageChange} disabled={isGenerating || isDisabled}>
             <SelectTrigger id="language">
               <SelectValue placeholder="Select language" />
             </SelectTrigger>
@@ -256,9 +239,7 @@ export function GenerationForm({
               ))}
             </SelectContent>
           </Select>
-          <p className="text-xs text-muted-foreground">
-            Language for the generated flashcards.
-          </p>
+          <p className="text-xs text-muted-foreground">Language for the generated flashcards.</p>
         </div>
 
         {/* Card count slider */}
@@ -289,19 +270,14 @@ export function GenerationForm({
         <div className="flex items-center justify-center gap-2 p-3 bg-muted/50 rounded-lg">
           <Zap className="h-4 w-4 text-muted-foreground" />
           <span className="text-sm text-muted-foreground">
-            Estimated tokens: <span className="font-medium text-foreground">{estimatedTokenCount.toLocaleString()}</span>
+            Estimated tokens:{" "}
+            <span className="font-medium text-foreground">{estimatedTokenCount.toLocaleString()}</span>
           </span>
         </div>
       )}
 
       {/* Submit button */}
-      <Button
-        type="submit"
-        size="lg"
-        className="w-full"
-        disabled={!canSubmit}
-        aria-describedby="submit-hint"
-      >
+      <Button type="submit" size="lg" className="w-full" disabled={!canSubmit} aria-describedby="submit-hint">
         {isGenerating ? (
           <>
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -310,7 +286,7 @@ export function GenerationForm({
         ) : (
           <>
             <Sparkles className="mr-2 h-5 w-5" />
-            Generate {count} Flashcard{count !== 1 ? 's' : ''}
+            Generate {count} Flashcard{count !== 1 ? "s" : ""}
           </>
         )}
       </Button>

@@ -121,9 +121,7 @@ const LANGUAGE_NAMES: Record<SupportedLanguage, string> = {
 function buildSystemPrompt(language: SupportedLanguage, availableTags: TagReference[]): string {
   const languageName = LANGUAGE_NAMES[language];
   const tagList =
-    availableTags.length > 0
-      ? availableTags.map((t) => `- "${t.name}" (id: ${t.id})`).join("\n")
-      : "No tags available";
+    availableTags.length > 0 ? availableTags.map((t) => `- "${t.name}" (id: ${t.id})`).join("\n") : "No tags available";
 
   return `You are an expert educator and flashcard creator. Your task is to create high-quality flashcards from the provided text.
 
@@ -268,10 +266,7 @@ async function callOpenRouterAPI(
       timestamp: new Date().toISOString(),
     });
 
-    throw new AIServiceError(
-      "Failed to communicate with AI service",
-      error
-    );
+    throw new AIServiceError("Failed to communicate with AI service", error);
   }
 }
 
@@ -387,9 +382,7 @@ function parseAIResponse(content: string, availableTags: TagReference[]): Genera
  * });
  * ```
  */
-export async function generateFlashcards(
-  params: GenerateFlashcardsParams
-): Promise<GenerateFlashcardsResult> {
+export async function generateFlashcards(params: GenerateFlashcardsParams): Promise<GenerateFlashcardsResult> {
   const { inputText, language, count, availableTags } = params;
 
   // Get API key from environment

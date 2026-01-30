@@ -161,7 +161,7 @@ export class BatchFlashcardService {
    */
   private validateSourceExcerpts(inputText: string, cards: BatchCardData[]): void {
     const normalizedInput = this.normalizeText(inputText);
-    const failedCards: Array<{ index: number; front: string; reason: string }> = [];
+    const failedCards: { index: number; front: string; reason: string }[] = [];
 
     cards.forEach((card, index) => {
       const { excerpt, offsets } = card.source_metadata;

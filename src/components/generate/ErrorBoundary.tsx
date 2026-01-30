@@ -1,13 +1,13 @@
 /**
  * ErrorBoundary - Error boundary for the generate flashcards view
- * 
+ *
  * Catches React errors and displays a fallback UI with retry option.
  */
 
-import * as React from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import * as React from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -22,13 +22,7 @@ interface ErrorBoundaryState {
 /**
  * Default error fallback component
  */
-function DefaultErrorFallback({
-  error,
-  onReset,
-}: {
-  error: Error | null;
-  onReset: () => void;
-}) {
+function DefaultErrorFallback({ error, onReset }: { error: Error | null; onReset: () => void }) {
   return (
     <div className="flex items-center justify-center min-h-[400px] p-4">
       <Card className="w-full max-w-md">
@@ -42,11 +36,9 @@ function DefaultErrorFallback({
           <p className="text-sm text-muted-foreground">
             An unexpected error occurred while loading this page. Please try again.
           </p>
-          {error && process.env.NODE_ENV === 'development' && (
+          {error && process.env.NODE_ENV === "development" && (
             <details className="text-xs">
-              <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
-                Error details
-              </summary>
+              <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Error details</summary>
               <pre className="mt-2 p-2 bg-muted rounded-md overflow-auto max-h-32">
                 {error.message}
                 {error.stack && `\n\n${error.stack}`}
@@ -67,13 +59,10 @@ function DefaultErrorFallback({
 
 /**
  * ErrorBoundary class component
- * 
+ *
  * React error boundaries must be class components.
  */
-export class ErrorBoundary extends React.Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -85,8 +74,8 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log error to console in development
-    console.error('ErrorBoundary caught an error:', error, errorInfo);
-    
+    console.error("ErrorBoundary caught an error:", error, errorInfo);
+
     // In production, you could send this to an error tracking service
     // e.g., Sentry, LogRocket, etc.
   }
@@ -101,12 +90,7 @@ export class ErrorBoundary extends React.Component<
         return this.props.fallback;
       }
 
-      return (
-        <DefaultErrorFallback
-          error={this.state.error}
-          onReset={this.handleReset}
-        />
-      );
+      return <DefaultErrorFallback error={this.state.error} onReset={this.handleReset} />;
     }
 
     return this.props.children;
@@ -116,10 +100,7 @@ export class ErrorBoundary extends React.Component<
 /**
  * Higher-order component to wrap a component with error boundary
  */
-export function withErrorBoundary<P extends object>(
-  Component: React.ComponentType<P>,
-  fallback?: React.ReactNode
-) {
+export function withErrorBoundary<P extends object>(Component: React.ComponentType<P>, fallback?: React.ReactNode) {
   return function WrappedComponent(props: P) {
     return (
       <ErrorBoundary fallback={fallback}>

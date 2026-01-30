@@ -5,9 +5,9 @@
  * Simple state management without URL synchronization (decks list is simpler than library).
  */
 
-import { useState, useCallback, useMemo } from 'react';
-import type { DecksFilterState, UseDecksFiltersReturn } from '../types';
-import { DEFAULT_DECKS_FILTERS } from '../types';
+import { useState, useCallback, useMemo } from "react";
+import type { DecksFilterState, UseDecksFiltersReturn } from "../types";
+import { DEFAULT_DECKS_FILTERS } from "../types";
 
 /**
  * Hook for managing deck filters
@@ -35,7 +35,7 @@ export function useDecksFilters(): UseDecksFiltersReturn {
    * Check if any filters are active (non-default)
    */
   const hasActiveFilters = useMemo(() => {
-    return filters.type !== 'all' || filters.include_archived !== false;
+    return filters.type !== "all" || filters.include_archived !== false;
   }, [filters.type, filters.include_archived]);
 
   return {

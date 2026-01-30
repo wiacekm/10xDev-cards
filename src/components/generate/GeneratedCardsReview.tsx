@@ -1,6 +1,6 @@
 /**
  * GeneratedCardsReview - Container for reviewing generated flashcards
- * 
+ *
  * Displays the list of generated cards in an accordion with:
  * - BatchActionBar for bulk actions
  * - FlashcardPreviewItem for each card
@@ -8,15 +8,15 @@
  * - Keyboard navigation support
  */
 
-import * as React from 'react';
-import { Accordion } from '@/components/ui/accordion';
-import { BatchActionBar } from './BatchActionBar';
-import { FlashcardPreviewItem } from './FlashcardPreviewItem';
-import type { GeneratedCardsReviewProps, EditableGeneratedCard } from './types';
+import * as React from "react";
+import { Accordion } from "@/components/ui/accordion";
+import { BatchActionBar } from "./BatchActionBar";
+import { FlashcardPreviewItem } from "./FlashcardPreviewItem";
+import type { GeneratedCardsReviewProps, EditableGeneratedCard } from "./types";
 
 /**
  * GeneratedCardsReview component
- * 
+ *
  * @param batchId - ID of the current batch
  * @param cards - List of editable generated cards
  * @param onCardsChange - Callback when cards are modified
@@ -37,15 +37,9 @@ export function GeneratedCardsReview({
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   // Calculate selection state
-  const selectedCount = React.useMemo(
-    () => cards.filter((card) => card.isSelected).length,
-    [cards]
-  );
+  const selectedCount = React.useMemo(() => cards.filter((card) => card.isSelected).length, [cards]);
 
-  const allSelected = React.useMemo(
-    () => cards.length > 0 && cards.every((card) => card.isSelected),
-    [cards]
-  );
+  const allSelected = React.useMemo(() => cards.length > 0 && cards.every((card) => card.isSelected), [cards]);
 
   // Count of cards with validation errors
   const cardsWithErrors = React.useMemo(
@@ -86,9 +80,7 @@ export function GeneratedCardsReview({
    */
   const handleSelectionChange = React.useCallback(
     (index: number, selected: boolean) => {
-      const updatedCards = cards.map((card) =>
-        card.index === index ? { ...card, isSelected: selected } : card
-      );
+      const updatedCards = cards.map((card) => (card.index === index ? { ...card, isSelected: selected } : card));
       onCardsChange(updatedCards);
     },
     [cards, onCardsChange]
@@ -113,10 +105,10 @@ export function GeneratedCardsReview({
         // Validate content
         const validationErrors: { front?: string; back?: string } = {};
         if (updatedCard.editedFront.trim().length === 0) {
-          validationErrors.front = 'Front cannot be empty';
+          validationErrors.front = "Front cannot be empty";
         }
         if (updatedCard.editedBack.trim().length === 0) {
-          validationErrors.back = 'Back cannot be empty';
+          validationErrors.back = "Back cannot be empty";
         }
 
         return {
@@ -140,13 +132,7 @@ export function GeneratedCardsReview({
   }, [cards, onSave]);
 
   return (
-    <div
-      ref={containerRef}
-      className="space-y-4"
-      tabIndex={-1}
-      role="region"
-      aria-label="Review generated flashcards"
-    >
+    <div ref={containerRef} className="space-y-4" tabIndex={-1} role="region" aria-label="Review generated flashcards">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -155,7 +141,7 @@ export function GeneratedCardsReview({
             Review, edit, and select the flashcards you want to save.
             {cardsWithErrors > 0 && (
               <span className="text-destructive ml-1">
-                ({cardsWithErrors} card{cardsWithErrors !== 1 ? 's' : ''} with errors)
+                ({cardsWithErrors} card{cardsWithErrors !== 1 ? "s" : ""} with errors)
               </span>
             )}
           </p>
@@ -174,12 +160,7 @@ export function GeneratedCardsReview({
       />
 
       {/* Cards accordion */}
-      <Accordion
-        type="multiple"
-        value={expandedCards}
-        onValueChange={setExpandedCards}
-        className="space-y-2"
-      >
+      <Accordion type="multiple" value={expandedCards} onValueChange={setExpandedCards} className="space-y-2">
         {cards.map((card) => (
           <FlashcardPreviewItem
             key={card.index}
@@ -202,8 +183,8 @@ export function GeneratedCardsReview({
 
       {/* Keyboard hints (screen reader only) */}
       <div className="sr-only" aria-live="polite">
-        Use Tab to navigate between cards. Press Space or Enter to expand a card.
-        Use checkboxes to select cards for saving.
+        Use Tab to navigate between cards. Press Space or Enter to expand a card. Use checkboxes to select cards for
+        saving.
       </div>
     </div>
   );

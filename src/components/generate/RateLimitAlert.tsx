@@ -1,38 +1,38 @@
 /**
  * RateLimitAlert - Alert component for rate limit exceeded state
- * 
+ *
  * Displays when user has exceeded their daily limits with countdown to reset.
  */
 
-import * as React from 'react';
-import { AlertCircle } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CountdownTimer } from './CountdownTimer';
+import * as React from "react";
+import { AlertCircle } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CountdownTimer } from "./CountdownTimer";
 
 interface RateLimitAlertProps {
   resetAt: string;
-  type: 'tokens' | 'generations' | 'both';
+  type: "tokens" | "generations" | "both";
 }
 
 /**
  * Get appropriate message based on limit type
  */
-function getLimitMessage(type: RateLimitAlertProps['type']): string {
+function getLimitMessage(type: RateLimitAlertProps["type"]): string {
   switch (type) {
-    case 'tokens':
-      return 'You have used all your daily tokens.';
-    case 'generations':
-      return 'You have reached your daily generation limit.';
-    case 'both':
-      return 'You have reached your daily usage limits.';
+    case "tokens":
+      return "You have used all your daily tokens.";
+    case "generations":
+      return "You have reached your daily generation limit.";
+    case "both":
+      return "You have reached your daily usage limits.";
     default:
-      return 'You have reached your daily limit.';
+      return "You have reached your daily limit.";
   }
 }
 
 /**
  * RateLimitAlert component
- * 
+ *
  * @param resetAt - ISO date string when limits reset
  * @param type - Which limit was exceeded
  */

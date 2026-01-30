@@ -11,8 +11,8 @@ import type {
   UpdateDeckCommand,
   SuccessResponse,
   TagDTO,
-} from '../../types';
-import type { DecksFilterState } from './types';
+} from "../../types";
+import type { DecksFilterState } from "./types";
 
 // ============================================================================
 // API ERROR HANDLING
@@ -29,7 +29,7 @@ export class ApiError extends Error {
     public details?: Record<string, unknown>
   ) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
   }
 }
 
@@ -40,16 +40,13 @@ async function parseErrorResponse(response: Response): Promise<ApiError> {
   try {
     const data = await response.json();
     return new ApiError(
-      data.error?.message || 'An unexpected error occurred',
+      data.error?.message || "An unexpected error occurred",
       response.status,
       data.error?.code,
       data.error?.details
     );
   } catch {
-    return new ApiError(
-      `HTTP ${response.status}: ${response.statusText}`,
-      response.status
-    );
+    return new ApiError(`HTTP ${response.status}: ${response.statusText}`, response.status);
   }
 }
 
@@ -67,20 +64,20 @@ export async function fetchDecks(filters: DecksFilterState): Promise<DecksListRe
   const params = new URLSearchParams();
 
   if (filters.include_archived) {
-    params.set('include_archived', 'true');
+    params.set("include_archived", "true");
   }
 
-  if (filters.type !== 'all') {
-    params.set('type', filters.type);
+  if (filters.type !== "all") {
+    params.set("type", filters.type);
   }
 
   const queryString = params.toString();
-  const url = queryString ? `/api/decks?${queryString}` : '/api/decks';
+  const url = queryString ? `/api/decks?${queryString}` : "/api/decks";
 
   const response = await fetch(url, {
-    method: 'GET',
+    method: "GET",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -99,9 +96,9 @@ export async function fetchDecks(filters: DecksFilterState): Promise<DecksListRe
  */
 export async function fetchDeck(id: string): Promise<DeckDetailDTO> {
   const response = await fetch(`/api/decks/${id}`, {
-    method: 'GET',
+    method: "GET",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -119,10 +116,10 @@ export async function fetchDeck(id: string): Promise<DeckDetailDTO> {
  * @returns Promise with created deck detail
  */
 export async function createDeck(data: CreateDeckCommand): Promise<DeckDetailDTO> {
-  const response = await fetch('/api/decks', {
-    method: 'POST',
+  const response = await fetch("/api/decks", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
   });
@@ -143,9 +140,9 @@ export async function createDeck(data: CreateDeckCommand): Promise<DeckDetailDTO
  */
 export async function updateDeck(id: string, data: UpdateDeckCommand): Promise<DeckDetailDTO> {
   const response = await fetch(`/api/decks/${id}`, {
-    method: 'PATCH',
+    method: "PATCH",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
   });
@@ -165,9 +162,9 @@ export async function updateDeck(id: string, data: UpdateDeckCommand): Promise<D
  */
 export async function deleteDeck(id: string): Promise<SuccessResponse> {
   const response = await fetch(`/api/decks/${id}`, {
-    method: 'DELETE',
+    method: "DELETE",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -188,10 +185,10 @@ export async function deleteDeck(id: string): Promise<SuccessResponse> {
  * @returns Promise with tags list
  */
 export async function fetchTags(): Promise<TagDTO[]> {
-  const response = await fetch('/api/tags', {
-    method: 'GET',
+  const response = await fetch("/api/tags", {
+    method: "GET",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 
@@ -220,14 +217,14 @@ export async function fetchDynamicDeckCount(tagIds: string[]): Promise<number> {
   }
 
   const params = new URLSearchParams({
-    tags: tagIds.join(','),
-    limit: '1', // We only need the count, not the data
+    tags: tagIds.join(","),
+    limit: "1", // We only need the count, not the data
   });
 
   const response = await fetch(`/api/flashcards?${params}`, {
-    method: 'GET',
+    method: "GET",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
 

@@ -2,20 +2,15 @@
  * DecksHeader - Header section for decks list with title, filters and create button
  */
 
-import { Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { FiltersBar } from './FiltersBar';
-import type { DecksHeaderProps } from './types';
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FiltersBar } from "./FiltersBar";
+import type { DecksHeaderProps } from "./types";
 
 /**
  * Header section with title, filters and create deck button
  */
-export function DecksHeader({
-  onCreateClick,
-  filters,
-  onFiltersChange,
-  totalCount,
-}: DecksHeaderProps) {
+export function DecksHeader({ onCreateClick, filters, onFiltersChange, totalCount }: DecksHeaderProps) {
   return (
     <header className="flex flex-col gap-4">
       {/* Title and Create Button */}
@@ -38,10 +33,10 @@ export function DecksHeader({
         {totalCount !== undefined && (
           <p className="text-sm text-muted-foreground">
             {totalCount === 1
-              ? '1 talia'
+              ? "1 talia"
               : totalCount >= 2 && totalCount <= 4
-              ? `${totalCount} talie`
-              : `${totalCount} talii`}
+                ? `${totalCount} talie`
+                : `${totalCount} talii`}
           </p>
         )}
       </div>

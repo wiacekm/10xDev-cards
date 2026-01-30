@@ -4,12 +4,12 @@
  * NOTE: Currently only manual decks are supported.
  */
 
-import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
-import { z } from 'zod';
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
 import {
   Dialog,
   DialogContent,
@@ -17,25 +17,22 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { useDeckMutations } from './hooks';
-import {
-  MAX_DECK_NAME_LENGTH,
-  MAX_DECK_DESCRIPTION_LENGTH,
-} from '@/lib/validation/deck.validation';
-import type { EditDeckDialogProps, UpdateDeckCommand } from './types';
-import { DECK_TYPE_BADGE_CONFIG } from './types';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { useDeckMutations } from "./hooks";
+import { MAX_DECK_NAME_LENGTH, MAX_DECK_DESCRIPTION_LENGTH } from "@/lib/validation/deck.validation";
+import type { EditDeckDialogProps, UpdateDeckCommand } from "./types";
+import { DECK_TYPE_BADGE_CONFIG } from "./types";
 
 // Form validation schema
 const UpdateDeckFormSchema = z.object({
   name: z
     .string()
-    .min(1, 'Nazwa jest wymagana')
+    .min(1, "Nazwa jest wymagana")
     .max(MAX_DECK_NAME_LENGTH, `Nazwa może mieć maksymalnie ${MAX_DECK_NAME_LENGTH} znaków`),
   description: z
     .string()
@@ -67,20 +64,20 @@ export function EditDeckDialog({
   } = useForm<FormData>({
     resolver: zodResolver(UpdateDeckFormSchema),
     defaultValues: {
-      name: '',
-      description: '',
+      name: "",
+      description: "",
     },
   });
 
-  const nameValue = watch('name');
-  const descriptionValue = watch('description');
+  const nameValue = watch("name");
+  const descriptionValue = watch("description");
 
   // Initialize form when deck changes
   useEffect(() => {
     if (deck && open) {
       reset({
         name: deck.name,
-        description: deck.description || '',
+        description: deck.description || "",
       });
     }
   }, [deck, open, reset]);
@@ -102,30 +99,30 @@ export function EditDeckDialog({
       const command: UpdateDeckCommand = {};
 
       const trimmedName = data.name.trim();
-      const trimmedDescription = data.description?.trim() || '';
+      const trimmedDescription = data.description?.trim() || "";
 
       // Only include changed fields
       if (trimmedName !== deck.name) {
         command.name = trimmedName;
       }
-      if (trimmedDescription !== (deck.description || '')) {
+      if (trimmedDescription !== (deck.description || "")) {
         command.description = trimmedDescription || undefined;
       }
 
       // Check if anything changed
       if (Object.keys(command).length === 0) {
-        toast.info('Brak zmian do zapisania');
+        toast.info("Brak zmian do zapisania");
         onOpenChange(false);
         return;
       }
 
       await updateDeck.mutateAsync({ id: deck.id, data: command });
-      toast.success('Talia została zaktualizowana');
+      toast.success("Talia została zaktualizowana");
       onOpenChange(false);
       onSuccess();
     } catch (error) {
-      toast.error('Nie udało się zaktualizować talii');
-      console.error('Update deck error:', error);
+      toast.error("Nie udało się zaktualizować talii");
+      console.error("Update deck error:", error);
     }
   };
 
@@ -156,9 +153,9 @@ export function EditDeckDialog({
             <Input
               id="edit-name"
               placeholder="Nazwa talii"
-              {...register('name')}
+              {...register("name")}
               aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'edit-name-error' : undefined}
+              aria-describedby={errors.name ? "edit-name-error" : undefined}
             />
             <div className="flex justify-between text-xs">
               {errors.name ? (
@@ -177,12 +174,7 @@ export function EditDeckDialog({
           {/* Description field */}
           <div className="space-y-2">
             <Label htmlFor="edit-description">Opis</Label>
-            <Textarea
-              id="edit-description"
-              placeholder="Opcjonalny opis talii"
-              {...register('description')}
-              rows={3}
-            />
+            <Textarea id="edit-description" placeholder="Opcjonalny opis talii" {...register("description")} rows={3} />
             <div className="flex justify-end text-xs">
               <span className="text-muted-foreground">
                 {descriptionValue?.length || 0}/{MAX_DECK_DESCRIPTION_LENGTH}
@@ -199,13 +191,8 @@ export function EditDeckDialog({
             >
               Anuluj
             </Button>
-            <Button
-              type="submit"
-              disabled={!isFormValid || !isDirty || isSubmitting || updateDeck.isPending}
-            >
-              {(isSubmitting || updateDeck.isPending) && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              )}
+            <Button type="submit" disabled={!isFormValid || !isDirty || isSubmitting || updateDeck.isPending}>
+              {(isSubmitting || updateDeck.isPending) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Zapisz zmiany
             </Button>
           </DialogFooter>

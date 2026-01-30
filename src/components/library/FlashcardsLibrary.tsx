@@ -5,11 +5,11 @@
  * Integrates React Query for data fetching and provides the QueryClientProvider.
  */
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useMemo } from 'react';
-import { Toaster } from 'sonner';
-import type { FlashcardsLibraryProps } from './types';
-import { FlashcardsLibraryContent } from './FlashcardsLibraryContent';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { Toaster } from "sonner";
+import type { FlashcardsLibraryProps } from "./types";
+import { FlashcardsLibraryContent } from "./FlashcardsLibraryContent";
 
 // Create a client outside of component to avoid recreation on re-renders
 const queryClient = new QueryClient({

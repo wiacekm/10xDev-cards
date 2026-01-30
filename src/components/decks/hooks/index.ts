@@ -2,7 +2,7 @@
  * Export all hooks for the decks feature
  */
 
-export { useDecksFilters } from './useDecksFilters';
+export { useDecksFilters } from "./useDecksFilters";
 export {
   useDecksQuery,
   useAvailableTagsQuery,
@@ -10,5 +10,5 @@ export {
   useDynamicDeckCount,
   decksQueryKeys,
   tagsQueryKeys,
-} from './useDecksQuery';
-export { useDebounce } from './useDebounce';
+} from "./useDecksQuery";
+export { useDebounce } from "./useDebounce";

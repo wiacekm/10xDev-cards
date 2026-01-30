@@ -1,20 +1,20 @@
 /**
  * CountdownTimer - Displays time remaining until limits reset
- * 
+ *
  * Formats the countdown as:
  * - "Xh Ym" when more than 1 hour remaining
  * - "Ym Zs" when less than 1 hour remaining
  */
 
-import * as React from 'react';
-import { Clock } from 'lucide-react';
-import type { CountdownTimerProps } from './types';
+import * as React from "react";
+import { Clock } from "lucide-react";
+import type { CountdownTimerProps } from "./types";
 
 /**
  * Format milliseconds into human-readable countdown string
  */
 function formatCountdown(ms: number): string {
-  if (ms <= 0) return 'Now';
+  if (ms <= 0) return "Now";
 
   const seconds = Math.floor(ms / 1000);
   const minutes = Math.floor(seconds / 60);
@@ -36,7 +36,7 @@ function formatCountdown(ms: number): string {
 
 /**
  * CountdownTimer component
- * 
+ *
  * @param resetAt - ISO date string for when the countdown ends
  */
 export function CountdownTimer({ resetAt }: CountdownTimerProps) {

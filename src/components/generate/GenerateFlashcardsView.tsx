@@ -1,6 +1,6 @@
 /**
  * GenerateFlashcardsView - Main container component for flashcard generation
- * 
+ *
  * Orchestrates the entire generation flow:
  * - Form for input text and generation settings
  * - Limits widget showing user quotas
@@ -8,17 +8,17 @@
  * - Review section for generated cards
  */
 
-import * as React from 'react';
-import { Toaster } from '../ui/sonner';
-import { Card, CardContent } from '../ui/card';
-import { useGenerateFlashcards, useUserLimits, useAvailableTags } from './hooks';
-import { GenerationForm } from './GenerationForm';
-import { LimitsWidget } from './LimitsWidget';
-import { LoadingOverlay } from './LoadingOverlay';
-import { GeneratedCardsReview } from './GeneratedCardsReview';
-import { ErrorBoundary } from './ErrorBoundary';
-import { RateLimitAlert } from './RateLimitAlert';
-import type { GenerationFormData } from './types';
+import * as React from "react";
+import { Toaster } from "../ui/sonner";
+import { Card, CardContent } from "../ui/card";
+import { useGenerateFlashcards, useUserLimits, useAvailableTags } from "./hooks";
+import { GenerationForm } from "./GenerationForm";
+import { LimitsWidget } from "./LimitsWidget";
+import { LoadingOverlay } from "./LoadingOverlay";
+import { GeneratedCardsReview } from "./GeneratedCardsReview";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { RateLimitAlert } from "./RateLimitAlert";
+import type { GenerationFormData } from "./types";
 
 /**
  * Inner component containing the main logic
@@ -28,7 +28,7 @@ function GenerateFlashcardsViewInner() {
   // Initialize hooks
   const { tags, isLoading: isTagsLoading } = useAvailableTags();
   const { limits, isLoading: isLimitsLoading, refetch: refetchLimits, isWithinLimits } = useUserLimits();
-  
+
   const {
     viewState,
     setFormData,
@@ -89,14 +89,14 @@ function GenerateFlashcardsViewInner() {
   const isFormDisabled = !isWithinLimits || isTagsLoading;
 
   // Determine rate limit type for alert
-  const getRateLimitType = (): 'tokens' | 'generations' | 'both' | null => {
+  const getRateLimitType = (): "tokens" | "generations" | "both" | null => {
     if (!limits) return null;
     const tokensExceeded = limits.tokens.remaining <= 0;
     const generationsExceeded = limits.generations.remaining <= 0;
-    
-    if (tokensExceeded && generationsExceeded) return 'both';
-    if (tokensExceeded) return 'tokens';
-    if (generationsExceeded) return 'generations';
+
+    if (tokensExceeded && generationsExceeded) return "both";
+    if (tokensExceeded) return "tokens";
+    if (generationsExceeded) return "generations";
     return null;
   };
 
@@ -107,25 +107,23 @@ function GenerateFlashcardsViewInner() {
       {/* Header */}
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight">Generate Flashcards</h1>
-        <p className="text-muted-foreground">
-          Paste your study material and let AI create flashcards for you.
-        </p>
+        <p className="text-muted-foreground">Paste your study material and let AI create flashcards for you.</p>
       </div>
 
       {/* Rate limit alert */}
-      {rateLimitType && limits && viewState === 'idle' && (
+      {rateLimitType && limits && viewState === "idle" && (
         <RateLimitAlert resetAt={limits.reset_at} type={rateLimitType} />
       )}
 
       {/* Error display */}
-      {error && viewState === 'idle' && !rateLimitType && (
+      {error && viewState === "idle" && !rateLimitType && (
         <div className="rounded-lg border border-destructive bg-destructive/10 p-4 text-sm text-destructive">
           {error}
         </div>
       )}
 
       {/* Main content - conditional rendering based on viewState */}
-      {viewState === 'idle' || viewState === 'generating' ? (
+      {viewState === "idle" || viewState === "generating" ? (
         <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
           {/* Form section */}
           <Card>
@@ -142,11 +140,7 @@ function GenerateFlashcardsViewInner() {
           {/* Sidebar section */}
           <div className="space-y-6">
             {/* Limits widget */}
-            <LimitsWidget
-              limits={limits}
-              isLoading={isLimitsLoading}
-              onRefresh={refetchLimits}
-            />
+            <LimitsWidget limits={limits} isLoading={isLimitsLoading} onRefresh={refetchLimits} />
 
             {/* Quick tips */}
             <Card>
@@ -165,7 +159,7 @@ function GenerateFlashcardsViewInner() {
       ) : (
         /* Review section - shown when reviewing or saving */
         <GeneratedCardsReview
-          batchId={batchId || ''}
+          batchId={batchId || ""}
           cards={cards}
           onCardsChange={handleCardsChange}
           onSave={handleSave}

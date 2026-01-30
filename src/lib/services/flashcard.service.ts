@@ -813,10 +813,7 @@ export async function deleteFlashcard(
   }
 
   // Step 4: Remove from all decks (optional cleanup)
-  const { error: deckRemoveError } = await supabase
-    .from("card_decks")
-    .delete()
-    .eq("card_id", flashcardId);
+  const { error: deckRemoveError } = await supabase.from("card_decks").delete().eq("card_id", flashcardId);
 
   if (deckRemoveError) {
     // Log but don't throw - the main operation succeeded

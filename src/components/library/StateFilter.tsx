@@ -4,15 +4,9 @@
  * Options: All, New, Learning, Review, Relearning
  */
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import type { StateFilterProps, StateFilterOption } from './types';
-import { STATE_OPTIONS } from './types';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { StateFilterProps, StateFilterOption } from "./types";
+import { STATE_OPTIONS } from "./types";
 
 export function StateFilter({ value, onChange }: StateFilterProps) {
   return (

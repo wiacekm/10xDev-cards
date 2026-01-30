@@ -5,12 +5,12 @@
  * but disabled until the backend schema is updated.
  */
 
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, Info } from 'lucide-react';
-import { toast } from 'sonner';
-import { z } from 'zod';
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2, Info } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
 import {
   Dialog,
   DialogContent,
@@ -18,24 +18,21 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { useDeckMutations } from './hooks';
-import {
-  MAX_DECK_NAME_LENGTH,
-  MAX_DECK_DESCRIPTION_LENGTH,
-} from '@/lib/validation/deck.validation';
-import type { CreateDeckDialogProps, CreateDeckCommand } from './types';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useDeckMutations } from "./hooks";
+import { MAX_DECK_NAME_LENGTH, MAX_DECK_DESCRIPTION_LENGTH } from "@/lib/validation/deck.validation";
+import type { CreateDeckDialogProps, CreateDeckCommand } from "./types";
 
 // Form validation schema (simplified for manual decks only)
 const CreateDeckFormSchema = z.object({
   name: z
     .string()
-    .min(1, 'Nazwa jest wymagana')
+    .min(1, "Nazwa jest wymagana")
     .max(MAX_DECK_NAME_LENGTH, `Nazwa może mieć maksymalnie ${MAX_DECK_NAME_LENGTH} znaków`),
   description: z
     .string()
@@ -66,13 +63,13 @@ export function CreateDeckDialog({
   } = useForm<FormData>({
     resolver: zodResolver(CreateDeckFormSchema),
     defaultValues: {
-      name: '',
-      description: '',
+      name: "",
+      description: "",
     },
   });
 
-  const nameValue = watch('name');
-  const descriptionValue = watch('description');
+  const nameValue = watch("name");
+  const descriptionValue = watch("description");
 
   // Reset form when dialog closes
   useEffect(() => {
@@ -89,16 +86,16 @@ export function CreateDeckDialog({
       const command: CreateDeckCommand = {
         name: data.name.trim(),
         description: data.description?.trim() || undefined,
-        type: 'manual',
+        type: "manual",
       };
 
       await createDeck.mutateAsync(command);
-      toast.success('Talia została utworzona');
+      toast.success("Talia została utworzona");
       onOpenChange(false);
       onSuccess();
     } catch (error) {
-      toast.error('Nie udało się utworzyć talii');
-      console.error('Create deck error:', error);
+      toast.error("Nie udało się utworzyć talii");
+      console.error("Create deck error:", error);
     }
   };
 
@@ -123,9 +120,9 @@ export function CreateDeckDialog({
             <Input
               id="name"
               placeholder="Nazwa talii"
-              {...register('name')}
+              {...register("name")}
               aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
+              aria-describedby={errors.name ? "name-error" : undefined}
             />
             <div className="flex justify-between text-xs">
               {errors.name ? (
@@ -144,12 +141,7 @@ export function CreateDeckDialog({
           {/* Description field */}
           <div className="space-y-2">
             <Label htmlFor="description">Opis</Label>
-            <Textarea
-              id="description"
-              placeholder="Opcjonalny opis talii"
-              {...register('description')}
-              rows={3}
-            />
+            <Textarea id="description" placeholder="Opcjonalny opis talii" {...register("description")} rows={3} />
             <div className="flex justify-end text-xs">
               <span className="text-muted-foreground">
                 {descriptionValue?.length || 0}/{MAX_DECK_DESCRIPTION_LENGTH}
@@ -161,8 +153,8 @@ export function CreateDeckDialog({
           <Alert>
             <Info className="h-4 w-4" />
             <AlertDescription>
-              Talie dynamiczne (automatycznie zawierające karty z wybranymi tagami) będą
-              dostępne w przyszłej aktualizacji.
+              Talie dynamiczne (automatycznie zawierające karty z wybranymi tagami) będą dostępne w przyszłej
+              aktualizacji.
             </AlertDescription>
           </Alert>
 
@@ -175,13 +167,8 @@ export function CreateDeckDialog({
             >
               Anuluj
             </Button>
-            <Button
-              type="submit"
-              disabled={!isFormValid || isSubmitting || createDeck.isPending}
-            >
-              {(isSubmitting || createDeck.isPending) && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              )}
+            <Button type="submit" disabled={!isFormValid || isSubmitting || createDeck.isPending}>
+              {(isSubmitting || createDeck.isPending) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Utwórz talię
             </Button>
           </DialogFooter>

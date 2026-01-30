@@ -4,14 +4,14 @@
  * Supports live preview with debounce and character counting.
  */
 
-import { useState, useCallback, useMemo, useId } from 'react';
-import { Eye, Pencil } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
-import type { MarkdownEditorProps, MarkdownEditorMode } from './types';
-import { FLASHCARD_DETAIL_CONFIG } from './types';
+import { useState, useCallback, useMemo, useId } from "react";
+import { Eye, Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
+import type { MarkdownEditorProps, MarkdownEditorMode } from "./types";
+import { FLASHCARD_DETAIL_CONFIG } from "./types";
 
 /**
  * Simple Markdown renderer
@@ -19,24 +19,21 @@ import { FLASHCARD_DETAIL_CONFIG } from './types';
  */
 function renderMarkdown(content: string): string {
   // Basic escaping for safety
-  let html = content
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  let html = content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   // Bold: **text** or __text__
-  html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/__(.*?)__/g, '<strong>$1</strong>');
+  html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/__(.*?)__/g, "<strong>$1</strong>");
 
   // Italic: *text* or _text_
-  html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-  html = html.replace(/_(.*?)_/g, '<em>$1</em>');
+  html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
+  html = html.replace(/_(.*?)_/g, "<em>$1</em>");
 
   // Code: `code`
   html = html.replace(/`(.*?)`/g, '<code class="bg-muted px-1 rounded text-sm">$1</code>');
 
   // Line breaks
-  html = html.replace(/\n/g, '<br />');
+  html = html.replace(/\n/g, "<br />");
 
   return html;
 }
@@ -53,12 +50,12 @@ export function MarkdownEditor({
   ariaLabel,
   maxLength = FLASHCARD_DETAIL_CONFIG.MAX_CONTENT_LENGTH,
 }: MarkdownEditorProps) {
-  const [mode, setMode] = useState<MarkdownEditorMode>('edit');
+  const [mode, setMode] = useState<MarkdownEditorMode>("edit");
   const inputId = useId();
   const errorId = useId();
 
   const toggleMode = useCallback(() => {
-    setMode((prev) => (prev === 'edit' ? 'preview' : 'edit'));
+    setMode((prev) => (prev === "edit" ? "preview" : "edit"));
   }, []);
 
   const handleChange = useCallback(
@@ -72,10 +69,10 @@ export function MarkdownEditor({
   const isOverLimit = characterCount > maxLength;
 
   const renderedContent = useMemo(() => {
-    if (mode === 'preview' && value) {
+    if (mode === "preview" && value) {
       return renderMarkdown(value);
     }
-    return '';
+    return "";
   }, [mode, value]);
 
   return (
@@ -91,9 +88,9 @@ export function MarkdownEditor({
           size="sm"
           onClick={toggleMode}
           className="h-8 px-2 text-xs"
-          aria-label={mode === 'edit' ? 'Przełącz na podgląd' : 'Przełącz na edycję'}
+          aria-label={mode === "edit" ? "Przełącz na podgląd" : "Przełącz na edycję"}
         >
-          {mode === 'edit' ? (
+          {mode === "edit" ? (
             <>
               <Eye className="h-3.5 w-3.5 mr-1" />
               Podgląd
@@ -108,7 +105,7 @@ export function MarkdownEditor({
       </div>
 
       {/* Editor or Preview */}
-      {mode === 'edit' ? (
+      {mode === "edit" ? (
         <Textarea
           id={inputId}
           value={value}
@@ -117,10 +114,7 @@ export function MarkdownEditor({
           aria-label={ariaLabel}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
-          className={cn(
-            'min-h-[120px] resize-y',
-            error && 'border-destructive focus-visible:ring-destructive/50'
-          )}
+          className={cn("min-h-[120px] resize-y", error && "border-destructive focus-visible:ring-destructive/50")}
         />
       ) : (
         <div
@@ -144,12 +138,7 @@ export function MarkdownEditor({
         ) : (
           <span />
         )}
-        <span
-          className={cn(
-            'text-muted-foreground',
-            isOverLimit && 'text-destructive font-medium'
-          )}
-        >
+        <span className={cn("text-muted-foreground", isOverLimit && "text-destructive font-medium")}>
           {characterCount}/{maxLength}
         </span>
       </div>

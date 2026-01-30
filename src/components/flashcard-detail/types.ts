@@ -2,7 +2,7 @@
  * Types and configuration for Flashcard Detail View
  */
 
-import type { CardState } from '@/types';
+import type { CardState } from "@/types";
 
 /**
  * Stan formularza edycji fiszki
@@ -43,7 +43,7 @@ export interface FlashcardDetailViewModel {
 /**
  * Tryb edytora Markdown
  */
-export type MarkdownEditorMode = 'edit' | 'preview';
+export type MarkdownEditorMode = "edit" | "preview";
 
 /**
  * Props głównego komponentu
@@ -83,7 +83,7 @@ export interface MarkdownEditorProps {
  * Props dla TagSelector
  */
 export interface TagSelectorProps {
-  availableTags: Array<{ id: string; name: string; is_active: boolean; created_at: string }>;
+  availableTags: { id: string; name: string; is_active: boolean; created_at: string }[];
   selectedTagIds: string[];
   onChange: (tagIds: string[]) => void;
   isLoading?: boolean;
@@ -93,12 +93,12 @@ export interface TagSelectorProps {
  * Props dla DeckSelector
  */
 export interface DeckSelectorProps {
-  availableDecks: Array<{
+  availableDecks: {
     id: string;
     name: string;
-    type: 'manual' | 'dynamic';
+    type: "manual" | "dynamic";
     card_count: number;
-  }>;
+  }[];
   selectedDeckIds: string[];
   onChange: (deckIds: string[]) => void;
   isLoading?: boolean;
@@ -183,7 +183,7 @@ export const FLASHCARD_DETAIL_CONFIG = {
   MAX_CONTENT_LENGTH: 5000,
   MIN_CONTENT_LENGTH: 1,
   DEBOUNCE_PREVIEW_MS: 300,
-  DRAFT_STORAGE_KEY_PREFIX: 'flashcard_draft_',
+  DRAFT_STORAGE_KEY_PREFIX: "flashcard_draft_",
   FRONT_TRUNCATE_LENGTH: 50,
   AUTO_SAVE_DRAFT_MS: 5000,
 } as const;
@@ -199,20 +199,20 @@ export const FSRS_STATE_CONFIG: Record<
   }
 > = {
   new: {
-    label: 'Nowa',
-    className: 'bg-blue-500 text-white',
+    label: "Nowa",
+    className: "bg-blue-500 text-white",
   },
   learning: {
-    label: 'W nauce',
-    className: 'bg-yellow-500 text-white',
+    label: "W nauce",
+    className: "bg-yellow-500 text-white",
   },
   review: {
-    label: 'Do powtórki',
-    className: 'bg-green-500 text-white',
+    label: "Do powtórki",
+    className: "bg-green-500 text-white",
   },
   relearning: {
-    label: 'Powtórna nauka',
-    className: 'bg-orange-500 text-white',
+    label: "Powtórna nauka",
+    className: "bg-orange-500 text-white",
   },
 };
 
@@ -221,10 +221,10 @@ export const FSRS_STATE_CONFIG: Record<
  */
 export interface UseFlashcardDetailReturn {
   // Dane
-  flashcard: import('@/types').FlashcardDetailDTO | null;
+  flashcard: import("@/types").FlashcardDetailDTO | null;
   formState: FlashcardFormState;
   errors: FlashcardFormErrors;
-  availableTags: import('@/types').TagDTO[];
+  availableTags: import("@/types").TagDTO[];
 
   // Stan UI
   isLoading: boolean;

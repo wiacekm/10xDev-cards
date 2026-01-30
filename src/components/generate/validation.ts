@@ -2,8 +2,8 @@
  * Zod validation schemas for the Generate Flashcards view
  */
 
-import { z } from 'zod';
-import { FORM_CONSTRAINTS } from './types';
+import { z } from "zod";
+import { FORM_CONSTRAINTS } from "./types";
 
 /**
  * Schema for generation form data validation
@@ -19,7 +19,7 @@ export const GenerationFormSchema = z.object({
       FORM_CONSTRAINTS.INPUT_TEXT_MAX_LENGTH,
       `Maximum ${FORM_CONSTRAINTS.INPUT_TEXT_MAX_LENGTH.toLocaleString()} characters allowed`
     ),
-  language: z.string().min(1, 'Language is required'),
+  language: z.string().min(1, "Language is required"),
   count: z
     .number()
     .int()
@@ -32,8 +32,8 @@ export const GenerationFormSchema = z.object({
  * Schema for validating edited card content
  */
 export const EditedCardSchema = z.object({
-  editedFront: z.string().min(1, 'Front cannot be empty'),
-  editedBack: z.string().min(1, 'Back cannot be empty'),
+  editedFront: z.string().min(1, "Front cannot be empty"),
+  editedBack: z.string().min(1, "Back cannot be empty"),
 });
 
 /**
@@ -50,41 +50,36 @@ export type EditedCardSchemaType = z.infer<typeof EditedCardSchema>;
  * Validates a single field from the generation form
  * Returns error message or null if valid
  */
-export function validateFormField(
-  field: keyof GenerationFormSchemaType,
-  value: unknown
-): string | null {
+export function validateFormField(field: keyof GenerationFormSchemaType, value: unknown): string | null {
   const partialSchema = GenerationFormSchema.shape[field];
   const result = partialSchema.safeParse(value);
-  
+
   if (result.success) {
     return null;
   }
-  
-  return result.error.errors[0]?.message ?? 'Invalid value';
+
+  return result.error.errors[0]?.message ?? "Invalid value";
 }
 
 /**
  * Validates the entire generation form
  * Returns object with field errors or null if all valid
  */
-export function validateGenerationForm(
-  data: unknown
-): Record<string, string> | null {
+export function validateGenerationForm(data: unknown): Record<string, string> | null {
   const result = GenerationFormSchema.safeParse(data);
-  
+
   if (result.success) {
     return null;
   }
-  
+
   const errors: Record<string, string> = {};
   for (const error of result.error.errors) {
     const path = error.path[0];
-    if (typeof path === 'string') {
+    if (typeof path === "string") {
       errors[path] = error.message;
     }
   }
-  
+
   return Object.keys(errors).length > 0 ? errors : null;
 }
 
@@ -92,22 +87,25 @@ export function validateGenerationForm(
  * Validates edited card content
  * Returns validation errors object
  */
-export function validateEditedCard(front: string, back: string): {
+export function validateEditedCard(
+  front: string,
+  back: string
+): {
   front?: string;
   back?: string;
 } {
   const errors: { front?: string; back?: string } = {};
-  
+
   const trimmedFront = front.trim();
   const trimmedBack = back.trim();
-  
+
   if (trimmedFront.length === 0) {
-    errors.front = 'Front cannot be empty';
+    errors.front = "Front cannot be empty";
   }
-  
+
   if (trimmedBack.length === 0) {
-    errors.back = 'Back cannot be empty';
+    errors.back = "Back cannot be empty";
   }
-  
+
   return errors;
 }

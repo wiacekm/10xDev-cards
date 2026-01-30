@@ -82,10 +82,7 @@ export const GET: APIRoute = async (context) => {
         details[path] = error.message;
       }
 
-      return jsonResponse(
-        createErrorResponse("VALIDATION_ERROR", "Invalid query parameters", details),
-        400
-      );
+      return jsonResponse(createErrorResponse("VALIDATION_ERROR", "Invalid query parameters", details), 400);
     }
 
     const validatedParams = parseResult.data;
@@ -132,10 +129,7 @@ export const GET: APIRoute = async (context) => {
         details[err.path.join(".")] = err.message;
       }
 
-      return jsonResponse(
-        createErrorResponse("VALIDATION_ERROR", "Invalid query parameters", details),
-        400
-      );
+      return jsonResponse(createErrorResponse("VALIDATION_ERROR", "Invalid query parameters", details), 400);
     }
 
     // Log and return unexpected errors
@@ -145,10 +139,7 @@ export const GET: APIRoute = async (context) => {
       timestamp: new Date().toISOString(),
     });
 
-    return jsonResponse(
-      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"),
-      500
-    );
+    return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
 
@@ -174,10 +165,7 @@ export const POST: APIRoute = async (context) => {
     try {
       body = await context.request.json();
     } catch {
-      return jsonResponse(
-        createErrorResponse("BAD_REQUEST", "Invalid JSON in request body"),
-        400
-      );
+      return jsonResponse(createErrorResponse("BAD_REQUEST", "Invalid JSON in request body"), 400);
     }
 
     // ========================================================================

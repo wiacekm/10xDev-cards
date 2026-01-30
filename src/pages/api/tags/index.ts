@@ -27,11 +27,7 @@ import type { TagsListResponseDTO, ErrorResponse, TagDTO } from "@/types";
 /**
  * Creates a standardized error response object.
  */
-function createErrorResponse(
-  code: string,
-  message: string,
-  details?: Record<string, unknown>
-): ErrorResponse {
+function createErrorResponse(code: string, message: string, details?: Record<string, unknown>): ErrorResponse {
   return {
     error: {
       code,
@@ -104,10 +100,7 @@ export const GET: APIRoute = async (context) => {
       const isAdmin = await isUserAdmin(supabase, userId);
 
       if (!isAdmin) {
-        return jsonResponse(
-          createErrorResponse("FORBIDDEN", "Admin access required to view inactive tags"),
-          403
-        );
+        return jsonResponse(createErrorResponse("FORBIDDEN", "Admin access required to view inactive tags"), 403);
       }
     }
 
@@ -126,10 +119,7 @@ export const GET: APIRoute = async (context) => {
         timestamp: new Date().toISOString(),
       });
 
-      return jsonResponse(
-        createErrorResponse("DATABASE_ERROR", "Failed to fetch tags"),
-        500
-      );
+      return jsonResponse(createErrorResponse("DATABASE_ERROR", "Failed to fetch tags"), 500);
     }
 
     // ========================================================================
@@ -164,10 +154,7 @@ export const GET: APIRoute = async (context) => {
       timestamp: new Date().toISOString(),
     });
 
-    return jsonResponse(
-      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"),
-      500
-    );
+    return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
 
@@ -218,10 +205,7 @@ export const POST: APIRoute = async (context) => {
     try {
       body = await context.request.json();
     } catch {
-      return jsonResponse(
-        createErrorResponse("INVALID_JSON", "Invalid JSON in request body"),
-        400
-      );
+      return jsonResponse(createErrorResponse("INVALID_JSON", "Invalid JSON in request body"), 400);
     }
 
     // ========================================================================
@@ -281,9 +265,6 @@ export const POST: APIRoute = async (context) => {
       timestamp: new Date().toISOString(),
     });
 
-    return jsonResponse(
-      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"),
-      500
-    );
+    return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };

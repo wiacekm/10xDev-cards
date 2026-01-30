@@ -1,54 +1,35 @@
 /**
  * TagSelector - Multi-select combobox for tags
- * 
+ *
  * Uses Shadcn Command component with Popover for searchable
  * multi-select tag selection.
  */
 
-import * as React from 'react';
-import { Check, ChevronsUpDown, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import type { TagSelectorProps } from './types';
-import type { TagReference } from '../../types';
+import * as React from "react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import type { TagSelectorProps } from "./types";
+import type { TagReference } from "../../types";
 
 /**
  * TagSelector component
- * 
+ *
  * @param selectedTags - Currently selected tags
  * @param availableTags - All available tags to choose from
  * @param onTagsChange - Callback when tags selection changes
  * @param disabled - Whether the selector is disabled
  */
-export function TagSelector({
-  selectedTags,
-  availableTags,
-  onTagsChange,
-  disabled = false,
-}: TagSelectorProps) {
+export function TagSelector({ selectedTags, availableTags, onTagsChange, disabled = false }: TagSelectorProps) {
   const [open, setOpen] = React.useState(false);
 
   /**
    * Check if a tag is selected
    */
-  const isSelected = React.useCallback(
-    (tagId: string) => selectedTags.some((t) => t.id === tagId),
-    [selectedTags]
-  );
+  const isSelected = React.useCallback((tagId: string) => selectedTags.some((t) => t.id === tagId), [selectedTags]);
 
   /**
    * Toggle tag selection
@@ -103,11 +84,7 @@ export function TagSelector({
               <span className="text-muted-foreground">Select tags...</span>
             ) : (
               selectedTags.map((tag) => (
-                <Badge
-                  key={tag.id}
-                  variant="secondary"
-                  className="mr-1 mb-0.5"
-                >
+                <Badge key={tag.id} variant="secondary" className="mr-1 mb-0.5">
                   {tag.name}
                   <button
                     type="button"
@@ -143,17 +120,8 @@ export function TagSelector({
             <CommandEmpty>No tags found.</CommandEmpty>
             <CommandGroup>
               {availableTags.map((tag) => (
-                <CommandItem
-                  key={tag.id}
-                  value={tag.name}
-                  onSelect={() => toggleTag(tag.id, tag.name)}
-                >
-                  <Check
-                    className={cn(
-                      'mr-2 h-4 w-4',
-                      isSelected(tag.id) ? 'opacity-100' : 'opacity-0'
-                    )}
-                  />
+                <CommandItem key={tag.id} value={tag.name} onSelect={() => toggleTag(tag.id, tag.name)}>
+                  <Check className={cn("mr-2 h-4 w-4", isSelected(tag.id) ? "opacity-100" : "opacity-0")} />
                   {tag.name}
                 </CommandItem>
               ))}

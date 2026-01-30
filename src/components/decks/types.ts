@@ -13,7 +13,7 @@ import type {
   CreateDeckCommand,
   UpdateDeckCommand,
   SuccessResponse,
-} from '../../types';
+} from "../../types";
 
 // ============================================================================
 // VIEW STATE TYPES
@@ -24,7 +24,7 @@ import type {
  */
 export interface DecksFilterState {
   /** Filter by deck type */
-  type: DeckType | 'all';
+  type: DeckType | "all";
   /** Include archived decks */
   include_archived: boolean;
 }
@@ -33,7 +33,7 @@ export interface DecksFilterState {
  * Default filter values
  */
 export const DEFAULT_DECKS_FILTERS: DecksFilterState = {
-  type: 'all',
+  type: "all",
   include_archived: false,
 };
 
@@ -62,14 +62,14 @@ export interface DynamicDeckCountState {
 // ============================================================================
 
 export interface TypeFilterOption {
-  value: DeckType | 'all';
+  value: DeckType | "all";
   label: string;
 }
 
 export const TYPE_FILTER_OPTIONS: TypeFilterOption[] = [
-  { value: 'all', label: 'Wszystkie' },
-  { value: 'manual', label: 'Ręczne' },
-  { value: 'dynamic', label: 'Dynamiczne' },
+  { value: "all", label: "Wszystkie" },
+  { value: "manual", label: "Ręczne" },
+  { value: "dynamic", label: "Dynamiczne" },
 ];
 
 // ============================================================================
@@ -78,20 +78,20 @@ export const TYPE_FILTER_OPTIONS: TypeFilterOption[] = [
 
 export interface DeckTypeBadgeConfig {
   label: string;
-  variant: 'default' | 'secondary' | 'outline';
+  variant: "default" | "secondary" | "outline";
   className: string;
 }
 
 export const DECK_TYPE_BADGE_CONFIG: Record<DeckType, DeckTypeBadgeConfig> = {
   manual: {
-    label: 'Ręczna',
-    variant: 'secondary',
-    className: 'bg-blue-100 text-blue-800 hover:bg-blue-100',
+    label: "Ręczna",
+    variant: "secondary",
+    className: "bg-blue-100 text-blue-800 hover:bg-blue-100",
   },
   dynamic: {
-    label: 'Dynamiczna',
-    variant: 'secondary',
-    className: 'bg-purple-100 text-purple-800 hover:bg-purple-100',
+    label: "Dynamiczna",
+    variant: "secondary",
+    className: "bg-purple-100 text-purple-800 hover:bg-purple-100",
   },
 };
 
@@ -136,9 +136,9 @@ export interface FiltersBarProps {
  */
 export interface TypeFilterProps {
   /** Selected type value */
-  value: DeckType | 'all';
+  value: DeckType | "all";
   /** Callback for type change */
-  onChange: (type: DeckType | 'all') => void;
+  onChange: (type: DeckType | "all") => void;
 }
 
 /**
@@ -278,7 +278,7 @@ export interface DeleteConfirmDialogProps {
  */
 export interface EmptyStateProps {
   /** Empty state variant */
-  variant: 'no-decks' | 'no-results';
+  variant: "no-decks" | "no-results";
   /** Callback for create deck button click */
   onCreateClick?: () => void;
 }

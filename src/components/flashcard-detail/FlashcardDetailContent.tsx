@@ -5,22 +5,22 @@
  * Uses React Query for data fetching and mutations.
  */
 
-import { useCallback, useState } from 'react';
-import type { FlashcardDetailContentProps } from './types';
-import { useFlashcardDetail } from './hooks/useFlashcardDetail';
-import { useUnsavedChangesWarning } from './hooks/useUnsavedChangesWarning';
-import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
-import { Breadcrumbs } from './Breadcrumbs';
-import { FlashcardDetailHeader } from './FlashcardDetailHeader';
-import { FlashcardForm } from './FlashcardForm';
-import { SourceSection } from './SourceSection';
-import { FSRSInfoSection } from './FSRSInfoSection';
-import { ActionButtons } from './ActionButtons';
-import { DeleteConfirmDialog } from './DeleteConfirmDialog';
-import { RollbackConfirmDialog } from './RollbackConfirmDialog';
-import { UnsavedChangesDialog } from './UnsavedChangesDialog';
-import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useCallback, useState } from "react";
+import type { FlashcardDetailContentProps } from "./types";
+import { useFlashcardDetail } from "./hooks/useFlashcardDetail";
+import { useUnsavedChangesWarning } from "./hooks/useUnsavedChangesWarning";
+import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { FlashcardDetailHeader } from "./FlashcardDetailHeader";
+import { FlashcardForm } from "./FlashcardForm";
+import { SourceSection } from "./SourceSection";
+import { FSRSInfoSection } from "./FSRSInfoSection";
+import { ActionButtons } from "./ActionButtons";
+import { DeleteConfirmDialog } from "./DeleteConfirmDialog";
+import { RollbackConfirmDialog } from "./RollbackConfirmDialog";
+import { UnsavedChangesDialog } from "./UnsavedChangesDialog";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 /**
  * Main content component for flashcard detail view
@@ -159,11 +159,7 @@ export function FlashcardDetailContent({ flashcardId }: FlashcardDetailContentPr
         isLoading={isRollingBack}
       />
 
-      <UnsavedChangesDialog
-        open={showDialog}
-        onOpenChange={setShowDialog}
-        onConfirmLeave={confirmLeave}
-      />
+      <UnsavedChangesDialog open={showDialog} onOpenChange={setShowDialog} onConfirmLeave={confirmLeave} />
     </div>
   );
 }

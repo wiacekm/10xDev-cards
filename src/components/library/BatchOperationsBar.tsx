@@ -5,9 +5,9 @@
  * Provides buttons for bulk delete and add to deck operations.
  */
 
-import { Trash2, FolderPlus, X, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type { BatchOperationsBarProps } from './types';
+import { Trash2, FolderPlus, X, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { BatchOperationsBarProps } from "./types";
 
 export function BatchOperationsBar({
   selectedCount,
@@ -22,13 +22,13 @@ export function BatchOperationsBar({
    */
   const selectedText =
     selectedCount === 1
-      ? '1 fiszka zaznaczona'
+      ? "1 fiszka zaznaczona"
       : selectedCount < 5
         ? `${selectedCount} fiszki zaznaczone`
         : `${selectedCount} fiszek zaznaczonych`;
 
   return (
-    <div 
+    <div
       className="sticky top-0 z-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 p-4 bg-muted/95 backdrop-blur-sm rounded-lg border shadow-sm"
       role="toolbar"
       aria-label="Operacje na zaznaczonych fiszkach"

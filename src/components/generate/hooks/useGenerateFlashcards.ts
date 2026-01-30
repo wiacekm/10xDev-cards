@@ -1,6 +1,6 @@
 /**
  * useGenerateFlashcards - Central hook for flashcard generation flow
- * 
+ *
  * Manages the entire state machine for:
  * - Form data handling
  * - AI generation API calls
@@ -8,8 +8,8 @@
  * - Batch save operations
  */
 
-import { useState, useCallback, useMemo } from 'react';
-import { toast } from 'sonner';
+import { useState, useCallback, useMemo } from "react";
+import { toast } from "sonner";
 import type {
   GenerateFlashcardsCommand,
   GenerateFlashcardsResponseDTO,
@@ -17,21 +17,21 @@ import type {
   SaveBatchResponseDTO,
   TagDTO,
   BatchCardData,
-} from '../../../types';
+} from "../../../types";
 import type {
   GenerationViewState,
   GenerationFormData,
   EditableGeneratedCard,
   UseGenerateFlashcardsReturn,
-} from '../types';
-import { FORM_CONSTRAINTS } from '../types';
-import { validateEditedCard } from '../validation';
+} from "../types";
+import { FORM_CONSTRAINTS } from "../types";
+import { validateEditedCard } from "../validation";
 
 /**
  * Transform GeneratedCardDTO to EditableGeneratedCard
  */
 function transformToEditableCard(
-  card: GenerateFlashcardsResponseDTO['cards'][number],
+  card: GenerateFlashcardsResponseDTO["cards"][number],
   index: number
 ): EditableGeneratedCard {
   return {
@@ -51,7 +51,7 @@ function transformToEditableCard(
  */
 function createInitialFormData(): GenerationFormData {
   return {
-    inputText: '',
+    inputText: "",
     language: FORM_CONSTRAINTS.LANGUAGE_DEFAULT,
     count: FORM_CONSTRAINTS.COUNT_DEFAULT,
     selectedTagIds: [],
@@ -60,23 +60,21 @@ function createInitialFormData(): GenerationFormData {
 
 /**
  * Hook for managing the entire flashcard generation flow
- * 
+ *
  * @param initialTags - Initial list of available tags
  * @returns Complete state and actions for generation flow
  */
-export function useGenerateFlashcards(
-  initialTags: TagDTO[] = []
-): UseGenerateFlashcardsReturn {
+export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFlashcardsReturn {
   // View state
-  const [viewState, setViewState] = useState<GenerationViewState>('idle');
-  
+  const [viewState, setViewState] = useState<GenerationViewState>("idle");
+
   // Form data
   const [formData, setFormDataState] = useState<GenerationFormData>(createInitialFormData);
-  
+
   // Generated cards
   const [batchId, setBatchId] = useState<string | null>(null);
   const [cards, setCards] = useState<EditableGeneratedCard[]>([]);
-  
+
   // Operation states
   const [error, setError] = useState<string | null>(null);
 
@@ -95,46 +93,36 @@ export function useGenerateFlashcards(
   /**
    * Update a single card's properties
    */
-  const updateCard = useCallback(
-    (index: number, updates: Partial<EditableGeneratedCard>) => {
-      setCards((prev) =>
-        prev.map((card) => {
-          if (card.index !== index) return card;
+  const updateCard = useCallback((index: number, updates: Partial<EditableGeneratedCard>) => {
+    setCards((prev) =>
+      prev.map((card) => {
+        if (card.index !== index) return card;
 
-          const updatedCard = { ...card, ...updates };
+        const updatedCard = { ...card, ...updates };
 
-          // Check if card was actually edited
-          const isDirty =
-            updatedCard.editedFront !== card.front ||
-            updatedCard.editedBack !== card.back ||
-            JSON.stringify(updatedCard.editedTags) !== JSON.stringify(card.suggested_tags);
+        // Check if card was actually edited
+        const isDirty =
+          updatedCard.editedFront !== card.front ||
+          updatedCard.editedBack !== card.back ||
+          JSON.stringify(updatedCard.editedTags) !== JSON.stringify(card.suggested_tags);
 
-          // Validate the edited content
-          const validationErrors = validateEditedCard(
-            updatedCard.editedFront,
-            updatedCard.editedBack
-          );
+        // Validate the edited content
+        const validationErrors = validateEditedCard(updatedCard.editedFront, updatedCard.editedBack);
 
-          return {
-            ...updatedCard,
-            isDirty,
-            validationErrors,
-          };
-        })
-      );
-    },
-    []
-  );
+        return {
+          ...updatedCard,
+          isDirty,
+          validationErrors,
+        };
+      })
+    );
+  }, []);
 
   /**
    * Toggle selection state of a single card
    */
   const toggleCardSelection = useCallback((index: number) => {
-    setCards((prev) =>
-      prev.map((card) =>
-        card.index === index ? { ...card, isSelected: !card.isSelected } : card
-      )
-    );
+    setCards((prev) => prev.map((card) => (card.index === index ? { ...card, isSelected: !card.isSelected } : card)));
   }, []);
 
   /**
@@ -151,10 +139,7 @@ export function useGenerateFlashcards(
   /**
    * Get only selected cards
    */
-  const selectedCards = useMemo(
-    () => cards.filter((card) => card.isSelected),
-    [cards]
-  );
+  const selectedCards = useMemo(() => cards.filter((card) => card.isSelected), [cards]);
 
   /**
    * Count of selected cards
@@ -167,9 +152,7 @@ export function useGenerateFlashcards(
   const hasValidationErrors = useMemo(
     () =>
       selectedCards.some(
-        (card) =>
-          card.validationErrors.front !== undefined ||
-          card.validationErrors.back !== undefined
+        (card) => card.validationErrors.front !== undefined || card.validationErrors.back !== undefined
       ),
     [selectedCards]
   );
@@ -177,12 +160,12 @@ export function useGenerateFlashcards(
   /**
    * Check if currently generating
    */
-  const isGenerating = viewState === 'generating';
+  const isGenerating = viewState === "generating";
 
   /**
    * Check if currently saving
    */
-  const isSaving = viewState === 'saving';
+  const isSaving = viewState === "saving";
 
   // ============================================================================
   // API ACTIONS
@@ -192,108 +175,111 @@ export function useGenerateFlashcards(
    * Generate flashcards from input text
    * @param overrideFormData - Optional form data to use (avoids state timing issues)
    */
-  const generate = useCallback(async (overrideFormData?: GenerationFormData) => {
-    try {
-      setViewState('generating');
-      setError(null);
+  const generate = useCallback(
+    async (overrideFormData?: GenerationFormData) => {
+      try {
+        setViewState("generating");
+        setError(null);
 
-      // Use override data if provided, otherwise use current state
-      const dataToUse = overrideFormData || formData;
+        // Use override data if provided, otherwise use current state
+        const dataToUse = overrideFormData || formData;
 
-      const command: GenerateFlashcardsCommand = {
-        input_text: dataToUse.inputText,
-        language: dataToUse.language,
-        count: dataToUse.count,
-        available_tag_ids: dataToUse.selectedTagIds,
-      };
+        const command: GenerateFlashcardsCommand = {
+          input_text: dataToUse.inputText,
+          language: dataToUse.language,
+          count: dataToUse.count,
+          available_tag_ids: dataToUse.selectedTagIds,
+        };
 
-      const response = await fetch('/api/flashcards/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(command),
-      });
+        const response = await fetch("/api/flashcards/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(command),
+        });
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        
-        if (response.status === 401) {
-          window.location.href = '/login';
-          return;
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+
+          if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+          }
+
+          if (response.status === 429) {
+            const resetAt = errorData?.error?.details?.reset_at;
+            setError(
+              `Rate limit exceeded. ${resetAt ? `Resets at ${new Date(resetAt).toLocaleTimeString()}` : "Please try again later."}`
+            );
+            toast.error("Rate limit exceeded", {
+              description: "You have reached your daily generation limit.",
+            });
+            setViewState("idle");
+            return;
+          }
+
+          if (response.status === 503) {
+            setError("AI service temporarily unavailable. Please try again in a moment.");
+            toast.error("AI Service Unavailable", {
+              description: "Please try again in a moment.",
+            });
+            setViewState("idle");
+            return;
+          }
+
+          throw new Error(errorData?.error?.message || "Failed to generate flashcards");
         }
-        
-        if (response.status === 429) {
-          const resetAt = errorData?.error?.details?.reset_at;
-          setError(`Rate limit exceeded. ${resetAt ? `Resets at ${new Date(resetAt).toLocaleTimeString()}` : 'Please try again later.'}`);
-          toast.error('Rate limit exceeded', {
-            description: 'You have reached your daily generation limit.',
-          });
-          setViewState('idle');
-          return;
-        }
 
-        if (response.status === 503) {
-          setError('AI service temporarily unavailable. Please try again in a moment.');
-          toast.error('AI Service Unavailable', {
-            description: 'Please try again in a moment.',
-          });
-          setViewState('idle');
-          return;
-        }
+        const data: GenerateFlashcardsResponseDTO = await response.json();
 
-        throw new Error(errorData?.error?.message || 'Failed to generate flashcards');
+        // Transform cards to editable format
+        const editableCards = data.cards.map((card, index) => transformToEditableCard(card, index));
+
+        setBatchId(data.batch_id);
+        setCards(editableCards);
+        setViewState("reviewing");
+
+        toast.success(`Generated ${data.cards.length} flashcards`, {
+          description: `Used ${data.tokens_used.toLocaleString()} tokens.`,
+        });
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Failed to generate flashcards";
+        setError(message);
+        toast.error("Generation failed", { description: message });
+        setViewState("idle");
+        console.error("Error generating flashcards:", err);
       }
-
-      const data: GenerateFlashcardsResponseDTO = await response.json();
-
-      // Transform cards to editable format
-      const editableCards = data.cards.map((card, index) =>
-        transformToEditableCard(card, index)
-      );
-
-      setBatchId(data.batch_id);
-      setCards(editableCards);
-      setViewState('reviewing');
-
-      toast.success(`Generated ${data.cards.length} flashcards`, {
-        description: `Used ${data.tokens_used.toLocaleString()} tokens.`,
-      });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to generate flashcards';
-      setError(message);
-      toast.error('Generation failed', { description: message });
-      setViewState('idle');
-      console.error('Error generating flashcards:', err);
-    }
-  }, [formData]);
+    },
+    [formData]
+  );
 
   /**
    * Save selected flashcards
    */
   const saveSelected = useCallback(async () => {
     if (selectedCount === 0) {
-      toast.error('No cards selected', {
-        description: 'Please select at least one card to save.',
+      toast.error("No cards selected", {
+        description: "Please select at least one card to save.",
       });
       return;
     }
 
     if (hasValidationErrors) {
-      toast.error('Validation errors', {
-        description: 'Please fix all validation errors before saving.',
+      toast.error("Validation errors", {
+        description: "Please fix all validation errors before saving.",
       });
       return;
     }
 
     if (!batchId) {
-      toast.error('Session expired', {
-        description: 'Please generate flashcards again.',
+      toast.error("Session expired", {
+        description: "Please generate flashcards again.",
       });
-      setViewState('idle');
+      setViewState("idle");
       return;
     }
 
     try {
-      setViewState('saving');
+      setViewState("saving");
       setError(null);
 
       const cardsToSave: BatchCardData[] = selectedCards.map((card) => ({
@@ -308,9 +294,9 @@ export function useGenerateFlashcards(
         cards: cardsToSave,
       };
 
-      const response = await fetch('/api/flashcards/batch', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/flashcards/batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(command),
       });
 
@@ -318,30 +304,30 @@ export function useGenerateFlashcards(
         const errorData = await response.json().catch(() => ({}));
 
         if (response.status === 401) {
-          window.location.href = '/login';
+          window.location.href = "/login";
           return;
         }
 
         if (response.status === 404) {
-          setError('Session expired. Please generate flashcards again.');
-          toast.error('Session expired', {
-            description: 'Please generate flashcards again.',
+          setError("Session expired. Please generate flashcards again.");
+          toast.error("Session expired", {
+            description: "Please generate flashcards again.",
           });
           reset();
           return;
         }
 
-        throw new Error(errorData?.error?.message || 'Failed to save flashcards');
+        throw new Error(errorData?.error?.message || "Failed to save flashcards");
       }
 
       const data: SaveBatchResponseDTO = await response.json();
 
       toast.success(`Saved ${data.created} flashcards!`, {
-        description: 'Your flashcards have been added to your library.',
+        description: "Your flashcards have been added to your library.",
         action: {
-          label: 'View Library',
+          label: "View Library",
           onClick: () => {
-            window.location.href = '/app/library';
+            window.location.href = "/app/library";
           },
         },
       });
@@ -349,11 +335,11 @@ export function useGenerateFlashcards(
       // Reset to idle state after successful save
       reset();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to save flashcards';
+      const message = err instanceof Error ? err.message : "Failed to save flashcards";
       setError(message);
-      toast.error('Save failed', { description: message });
-      setViewState('reviewing');
-      console.error('Error saving flashcards:', err);
+      toast.error("Save failed", { description: message });
+      setViewState("reviewing");
+      console.error("Error saving flashcards:", err);
     }
   }, [batchId, selectedCards, selectedCount, hasValidationErrors]);
 
@@ -363,7 +349,7 @@ export function useGenerateFlashcards(
   const cancel = useCallback(() => {
     setBatchId(null);
     setCards([]);
-    setViewState('idle');
+    setViewState("idle");
     setError(null);
   }, []);
 
@@ -374,7 +360,7 @@ export function useGenerateFlashcards(
     setFormDataState(createInitialFormData());
     setBatchId(null);
     setCards([]);
-    setViewState('idle');
+    setViewState("idle");
     setError(null);
   }, []);
 

@@ -2,15 +2,9 @@
  * TypeFilter - Dropdown for filtering decks by type
  */
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import type { TypeFilterProps } from './types';
-import { TYPE_FILTER_OPTIONS } from './types';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { TypeFilterProps } from "./types";
+import { TYPE_FILTER_OPTIONS } from "./types";
 
 /**
  * Dropdown filter for deck type (all/manual/dynamic)

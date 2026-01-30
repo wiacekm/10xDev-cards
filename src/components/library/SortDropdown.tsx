@@ -7,16 +7,10 @@
  * - Due date (nearest)
  */
 
-import { ArrowUpDown } from 'lucide-react';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import type { SortDropdownProps, SortOption } from './types';
-import { SORT_OPTIONS } from './types';
+import { ArrowUpDown } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import type { SortDropdownProps, SortOption } from "./types";
+import { SORT_OPTIONS } from "./types";
 
 export function SortDropdown({ value, onChange }: SortDropdownProps) {
   return (

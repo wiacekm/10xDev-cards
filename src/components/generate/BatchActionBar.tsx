@@ -1,22 +1,22 @@
 /**
  * BatchActionBar - Action bar for batch card operations
- * 
+ *
  * Sticky bar with:
  * - Select all checkbox
  * - Selected count badge
  * - Save and Cancel buttons
  */
 
-import * as React from 'react';
-import { Loader2, Save, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Badge } from '@/components/ui/badge';
-import type { BatchActionBarProps } from './types';
+import * as React from "react";
+import { Loader2, Save, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
+import type { BatchActionBarProps } from "./types";
 
 /**
  * BatchActionBar component
- * 
+ *
  * @param totalCount - Total number of cards
  * @param selectedCount - Number of selected cards
  * @param allSelected - Whether all cards are selected
@@ -59,10 +59,7 @@ export function BatchActionBar({
               disabled={isSaving}
               aria-label="Select all cards"
             />
-            <label
-              htmlFor="select-all"
-              className="text-sm font-medium cursor-pointer select-none"
-            >
+            <label htmlFor="select-all" className="text-sm font-medium cursor-pointer select-none">
               Select all
             </label>
           </div>
@@ -74,19 +71,12 @@ export function BatchActionBar({
 
         {/* Right side: Action buttons */}
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            onClick={onCancel}
-            disabled={isSaving}
-          >
+          <Button variant="outline" onClick={onCancel} disabled={isSaving}>
             <X className="mr-2 h-4 w-4" />
             Cancel
           </Button>
 
-          <Button
-            onClick={onSave}
-            disabled={!canSave}
-          >
+          <Button onClick={onSave} disabled={!canSave}>
             {isSaving ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

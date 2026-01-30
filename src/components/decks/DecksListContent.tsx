@@ -5,24 +5,19 @@
  * This is separated from the main component to allow QueryClientProvider to wrap it.
  */
 
-import { useState, useCallback, useMemo } from 'react';
-import { toast } from 'sonner';
-import type { DecksListProps, DeckListItemDTO } from './types';
-import {
-  useDecksFilters,
-  useDecksQuery,
-  useAvailableTagsQuery,
-  useDeckMutations,
-} from './hooks';
+import { useState, useCallback, useMemo } from "react";
+import { toast } from "sonner";
+import type { DecksListProps, DeckListItemDTO } from "./types";
+import { useDecksFilters, useDecksQuery, useAvailableTagsQuery, useDeckMutations } from "./hooks";
 
 // Sub-components
-import { DecksHeader } from './DecksHeader';
-import { DecksGrid } from './DecksGrid';
-import { DecksSkeleton } from './DecksSkeleton';
-import { EmptyState } from './EmptyState';
-import { CreateDeckDialog } from './CreateDeckDialog';
-import { EditDeckDialog } from './EditDeckDialog';
-import { DeleteConfirmDialog } from './DeleteConfirmDialog';
+import { DecksHeader } from "./DecksHeader";
+import { DecksGrid } from "./DecksGrid";
+import { DecksSkeleton } from "./DecksSkeleton";
+import { EmptyState } from "./EmptyState";
+import { CreateDeckDialog } from "./CreateDeckDialog";
+import { EditDeckDialog } from "./EditDeckDialog";
+import { DeleteConfirmDialog } from "./DeleteConfirmDialog";
 
 /**
  * Content component for the decks list
@@ -95,11 +90,11 @@ export function DecksListContent({ initialTags }: DecksListProps) {
 
     try {
       await deleteDeck.mutateAsync(deckToDelete.id);
-      toast.success('Talia została usunięta');
+      toast.success("Talia została usunięta");
       setDeleteDialogOpen(false);
       setDeckToDelete(null);
     } catch {
-      toast.error('Nie udało się usunąć talii');
+      toast.error("Nie udało się usunąć talii");
     }
   }, [deckToDelete, deleteDeck]);
 
@@ -136,11 +131,7 @@ export function DecksListContent({ initialTags }: DecksListProps) {
   // Error state
   if (error) {
     return (
-      <div
-        className="flex flex-col items-center justify-center py-16"
-        role="alert"
-        aria-live="assertive"
-      >
+      <div className="flex flex-col items-center justify-center py-16" role="alert" aria-live="assertive">
         <p className="text-destructive mb-4">Wystąpił błąd podczas ładowania talii</p>
         <button
           onClick={() => refetch()}
@@ -154,7 +145,7 @@ export function DecksListContent({ initialTags }: DecksListProps) {
 
   // Determine empty state variant
   const showEmptyState = !isLoading && (!decks || decks.length === 0);
-  const emptyVariant = hasActiveFilters ? 'no-results' : 'no-decks';
+  const emptyVariant = hasActiveFilters ? "no-results" : "no-decks";
 
   return (
     <div className="flex flex-col gap-6" role="main">
@@ -175,14 +166,9 @@ export function DecksListContent({ initialTags }: DecksListProps) {
         ) : (
           <>
             {/* Results count - screen reader announcement */}
-            <div
-              className="sr-only"
-              aria-live="polite"
-              aria-atomic="true"
-              role="status"
-            >
+            <div className="sr-only" aria-live="polite" aria-atomic="true" role="status">
               Wyświetlono {decks?.length || 0} talii
-              {hasActiveFilters && ' (filtrowane)'}
+              {hasActiveFilters && " (filtrowane)"}
             </div>
 
             {/* Decks Grid */}
@@ -222,7 +208,7 @@ export function DecksListContent({ initialTags }: DecksListProps) {
           setDeleteDialogOpen(open);
           if (!open) setDeckToDelete(null);
         }}
-        deckName={deckToDelete?.name || ''}
+        deckName={deckToDelete?.name || ""}
         onConfirm={handleDeleteConfirm}
         isLoading={deleteDeck.isPending}
       />

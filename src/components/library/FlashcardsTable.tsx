@@ -7,18 +7,11 @@
  * - Responsive columns (some hidden on mobile)
  */
 
-import { useCallback } from 'react';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import { Checkbox } from '@/components/ui/checkbox';
-import { FlashcardTableRow } from './FlashcardTableRow';
-import type { FlashcardsTableProps } from './types';
+import { useCallback } from "react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FlashcardTableRow } from "./FlashcardTableRow";
+import type { FlashcardsTableProps } from "./types";
 
 export function FlashcardsTable({
   flashcards,
@@ -57,7 +50,7 @@ export function FlashcardsTable({
                 onCheckedChange={handleSelectAllChange}
                 aria-label="Zaznacz wszystkie fiszki na tej stronie"
                 // Show indeterminate state when some selected
-                {...(isSomeSelected && { 'data-state': 'indeterminate' })}
+                {...(isSomeSelected && { "data-state": "indeterminate" })}
               />
             </TableHead>
 

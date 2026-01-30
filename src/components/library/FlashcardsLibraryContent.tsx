@@ -5,9 +5,9 @@
  * This is separated from the main component to allow QueryClientProvider to wrap it.
  */
 
-import { useMemo, useState, useCallback } from 'react';
-import { toast } from 'sonner';
-import type { FlashcardsLibraryProps } from './types';
+import { useMemo, useState, useCallback } from "react";
+import { toast } from "sonner";
+import type { FlashcardsLibraryProps } from "./types";
 import {
   useFlashcardFilters,
   useFlashcardsQuery,
@@ -16,19 +16,19 @@ import {
   useDeleteFlashcard,
   useBulkDeleteFlashcards,
   useFlashcardSelection,
-} from './hooks';
+} from "./hooks";
 
 // Sub-components
-import { SearchBar } from './SearchBar';
-import { FiltersPanel } from './FiltersPanel';
-import { SortDropdown } from './SortDropdown';
-import { BatchOperationsBar } from './BatchOperationsBar';
-import { FlashcardsTable } from './FlashcardsTable';
-import { FlashcardsSkeleton } from './FlashcardsSkeleton';
-import { EmptyState } from './EmptyState';
-import { LibraryPagination } from './LibraryPagination';
-import { DeleteConfirmDialog } from './DeleteConfirmDialog';
-import { AddToDeckDialog } from './AddToDeckDialog';
+import { SearchBar } from "./SearchBar";
+import { FiltersPanel } from "./FiltersPanel";
+import { SortDropdown } from "./SortDropdown";
+import { BatchOperationsBar } from "./BatchOperationsBar";
+import { FlashcardsTable } from "./FlashcardsTable";
+import { FlashcardsSkeleton } from "./FlashcardsSkeleton";
+import { EmptyState } from "./EmptyState";
+import { LibraryPagination } from "./LibraryPagination";
+import { DeleteConfirmDialog } from "./DeleteConfirmDialog";
+import { AddToDeckDialog } from "./AddToDeckDialog";
 
 /**
  * Content component for the flashcards library
@@ -51,15 +51,8 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   const currentPageIds = useMemo(() => flashcards.map((f) => f.id), [flashcards]);
 
   // Selection state management
-  const {
-    selectedIds,
-    isAllOnPageSelected,
-    toggleSelection,
-    selectAll,
-    deselectAll,
-    clearSelection,
-    selectedCount,
-  } = useFlashcardSelection(filters, currentPageIds);
+  const { selectedIds, isAllOnPageSelected, toggleSelection, selectAll, deselectAll, clearSelection, selectedCount } =
+    useFlashcardSelection(filters, currentPageIds);
 
   // Mutation hooks
   const deleteFlashcard = useDeleteFlashcard();
@@ -116,7 +109,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
     (page: number) => {
       setFilters({ page });
       // Scroll to top
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     },
     [setFilters]
   );
@@ -159,7 +152,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
       if (deleteTargetId) {
         // Single delete
         await deleteFlashcard.mutateAsync(deleteTargetId);
-        toast.success('Fiszka została usunięta');
+        toast.success("Fiszka została usunięta");
       } else {
         // Bulk delete
         const ids = Array.from(selectedIds);
@@ -173,7 +166,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
         clearSelection();
       }
     } catch {
-      toast.error('Nie udało się usunąć fiszki');
+      toast.error("Nie udało się usunąć fiszki");
     } finally {
       setDeleteDialogOpen(false);
       setBulkDeleteDialogOpen(false);
@@ -194,7 +187,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   const handleAddToDeckConfirm = useCallback(
     async (deckId: string) => {
       // TODO: Implement when deck API is available
-      toast.info('Funkcja dodawania do talii będzie dostępna wkrótce');
+      toast.info("Funkcja dodawania do talii będzie dostępna wkrótce");
       setAddToDeckDialogOpen(false);
     },
     [selectedIds]
@@ -231,11 +224,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   // Error state
   if (error) {
     return (
-      <div 
-        className="flex flex-col items-center justify-center py-16"
-        role="alert"
-        aria-live="assertive"
-      >
+      <div className="flex flex-col items-center justify-center py-16" role="alert" aria-live="assertive">
         <p className="text-destructive mb-4">Wystąpił błąd podczas ładowania fiszek</p>
         <button
           onClick={() => refetch()}
@@ -248,16 +237,14 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   }
 
   // Filter manual decks for AddToDeckDialog (memoized)
-  const manualDecks = useMemo(() => decks.filter((d) => d.type === 'manual'), [decks]);
+  const manualDecks = useMemo(() => decks.filter((d) => d.type === "manual"), [decks]);
 
   return (
     <div className="flex flex-col gap-6" role="main">
       {/* Header */}
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Moja Biblioteka</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Przeglądaj, wyszukuj i zarządzaj swoimi fiszkami
-        </p>
+        <p className="text-sm sm:text-base text-muted-foreground">Przeglądaj, wyszukuj i zarządzaj swoimi fiszkami</p>
       </header>
 
       {/* Toolbar: Search + Filters + Sort */}
@@ -265,11 +252,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
         {/* Search and Sort row */}
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
-            <SearchBar
-              value={filters.q}
-              onChange={handleSearchChange}
-              isLoading={isFetching}
-            />
+            <SearchBar value={filters.q} onChange={handleSearchChange} isLoading={isFetching} />
           </div>
           <SortDropdown value={filters.sort} onChange={handleSortChange} />
         </div>
@@ -302,22 +285,17 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
           <FlashcardsSkeleton />
         ) : flashcards.length === 0 ? (
           <EmptyState
-            variant={hasActiveFilters ? 'no-results' : 'no-flashcards'}
+            variant={hasActiveFilters ? "no-results" : "no-flashcards"}
             onClearFilters={hasActiveFilters ? clearFilters : undefined}
           />
         ) : (
           <>
             {/* Results count - screen reader announcement */}
-            <div 
-              className="text-sm text-muted-foreground" 
-              aria-live="polite"
-              aria-atomic="true"
-              role="status"
-            >
+            <div className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true" role="status">
               {pagination && (
                 <>
                   Wyświetlono {flashcards.length} z {pagination.total} fiszek
-                  {hasActiveFilters && ' (filtrowane)'}
+                  {hasActiveFilters && " (filtrowane)"}
                 </>
               )}
             </div>
@@ -341,11 +319,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
             {/* Pagination */}
             {totalPages > 1 && (
               <nav aria-label="Paginacja fiszek" className="flex justify-center mt-4">
-                <LibraryPagination
-                  currentPage={filters.page}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                />
+                <LibraryPagination currentPage={filters.page} totalPages={totalPages} onPageChange={handlePageChange} />
               </nav>
             )}
           </>

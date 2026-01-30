@@ -21,22 +21,10 @@ import { z } from "zod";
  * - deck_ids: optional array of valid UUID v4 strings
  */
 export const CreateFlashcardSchema = z.object({
-  front: z
-    .string({ required_error: "Front content is required" })
-    .trim()
-    .min(1, "Front content cannot be empty"),
-  back: z
-    .string({ required_error: "Back content is required" })
-    .trim()
-    .min(1, "Back content cannot be empty"),
-  tag_ids: z
-    .array(z.string().uuid("Invalid tag ID format"))
-    .optional()
-    .default([]),
-  deck_ids: z
-    .array(z.string().uuid("Invalid deck ID format"))
-    .optional()
-    .default([]),
+  front: z.string({ required_error: "Front content is required" }).trim().min(1, "Front content cannot be empty"),
+  back: z.string({ required_error: "Back content is required" }).trim().min(1, "Back content cannot be empty"),
+  tag_ids: z.array(z.string().uuid("Invalid tag ID format")).optional().default([]),
+  deck_ids: z.array(z.string().uuid("Invalid deck ID format")).optional().default([]),
 });
 
 /**
@@ -170,7 +158,10 @@ const cardStateSchema = z.enum(["new", "learning", "review", "relearning"]);
  * @example "uuid1,uuid2,uuid3" => ["uuid1", "uuid2", "uuid3"]
  */
 const commaSeparatedUuidsSchema = z.string().transform((val, ctx) => {
-  const ids = val.split(",").map((id) => id.trim()).filter((id) => id.length > 0);
+  const ids = val
+    .split(",")
+    .map((id) => id.trim())
+    .filter((id) => id.length > 0);
 
   if (ids.length === 0) {
     ctx.addIssue({
@@ -221,17 +212,11 @@ export const GetFlashcardsQuerySchema = z.object({
     .max(100, "Limit cannot exceed 100")
     .default(20),
 
-  q: z
-    .string()
-    .max(500, "Search query cannot exceed 500 characters")
-    .optional(),
+  q: z.string().max(500, "Search query cannot exceed 500 characters").optional(),
 
   tags: commaSeparatedUuidsSchema.optional(),
 
-  deck_id: z
-    .string()
-    .uuid("Invalid deck ID format")
-    .optional(),
+  deck_id: z.string().uuid("Invalid deck ID format").optional(),
 
   state: cardStateSchema.optional(),
 

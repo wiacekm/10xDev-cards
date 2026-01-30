@@ -4,9 +4,9 @@
  * Displays the navigation path: Library > [Front truncated to 50 chars]
  */
 
-import { ChevronRight } from 'lucide-react';
-import type { BreadcrumbsProps } from './types';
-import { FLASHCARD_DETAIL_CONFIG } from './types';
+import { ChevronRight } from "lucide-react";
+import type { BreadcrumbsProps } from "./types";
+import { FLASHCARD_DETAIL_CONFIG } from "./types";
 
 /**
  * Truncate text to specified length with ellipsis
@@ -24,10 +24,7 @@ export function Breadcrumbs({ flashcardFront }: BreadcrumbsProps) {
 
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-      <a
-        href="/app/library"
-        className="text-muted-foreground hover:text-foreground transition-colors"
-      >
+      <a href="/app/library" className="text-muted-foreground hover:text-foreground transition-colors">
         Biblioteka
       </a>
       <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />

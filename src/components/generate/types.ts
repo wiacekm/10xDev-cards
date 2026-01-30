@@ -3,13 +3,7 @@
  * Includes ViewModels and component props interfaces
  */
 
-import type {
-  GeneratedCardDTO,
-  RemainingQuotaDTO,
-  TagDTO,
-  TagReference,
-  UserLimitsDTO,
-} from '../../types';
+import type { GeneratedCardDTO, RemainingQuotaDTO, TagDTO, TagReference, UserLimitsDTO } from "../../types";
 
 // ============================================================================
 // VIEW STATE TYPES
@@ -19,10 +13,10 @@ import type {
  * State of the entire generation view
  */
 export type GenerationViewState =
-  | 'idle' // Form ready for use
-  | 'generating' // AI generation in progress
-  | 'reviewing' // Preview and edit generated cards
-  | 'saving'; // Saving selected cards
+  | "idle" // Form ready for use
+  | "generating" // AI generation in progress
+  | "reviewing" // Preview and edit generated cards
+  | "saving"; // Saving selected cards
 
 /**
  * Generation form data state
@@ -74,7 +68,7 @@ export interface GenerationResult {
 /**
  * Supported generation languages
  */
-export type SupportedLanguage = 'en' | 'pl' | 'de' | 'es' | 'fr';
+export type SupportedLanguage = "en" | "pl" | "de" | "es" | "fr";
 
 export interface LanguageOption {
   value: SupportedLanguage;
@@ -82,11 +76,11 @@ export interface LanguageOption {
 }
 
 export const SUPPORTED_LANGUAGES: LanguageOption[] = [
-  { value: 'en', label: 'English' },
-  { value: 'pl', label: 'Polski' },
-  { value: 'de', label: 'Deutsch' },
-  { value: 'es', label: 'Español' },
-  { value: 'fr', label: 'Français' },
+  { value: "en", label: "English" },
+  { value: "pl", label: "Polski" },
+  { value: "de", label: "Deutsch" },
+  { value: "es", label: "Español" },
+  { value: "fr", label: "Français" },
 ];
 
 // ============================================================================
@@ -94,7 +88,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
 // ============================================================================
 
 export interface ErrorState {
-  type: 'network' | 'validation' | 'server' | 'rate_limit';
+  type: "network" | "validation" | "server" | "rate_limit";
   message: string;
   details?: Record<string, string>;
   retryable: boolean;
@@ -256,7 +250,7 @@ export const FORM_CONSTRAINTS = {
   COUNT_MIN: 1,
   COUNT_MAX: 20,
   COUNT_DEFAULT: 5,
-  LANGUAGE_DEFAULT: 'en' as SupportedLanguage,
+  LANGUAGE_DEFAULT: "en" as SupportedLanguage,
 } as const;
 
 export const LIMITS_REFRESH_INTERVAL = 60000; // 1 minute

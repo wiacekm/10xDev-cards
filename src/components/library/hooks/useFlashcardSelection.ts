@@ -5,8 +5,8 @@
  * select all, and selection clearing. Selection is reset when filters change.
  */
 
-import { useState, useCallback, useMemo, useEffect } from 'react';
-import type { UseFlashcardSelectionReturn, FlashcardsFilterState } from '../types';
+import { useState, useCallback, useMemo, useEffect } from "react";
+import type { UseFlashcardSelectionReturn, FlashcardsFilterState } from "../types";
 
 /**
  * Hook for managing flashcard selection
@@ -76,7 +76,15 @@ export function useFlashcardSelection(
   useEffect(() => {
     clearSelection();
     // Dependencies: only the filter values that should trigger a reset
-  }, [filters.page, filters.q, filters.tags.join(','), filters.state, filters.deck_id, filters.archived, clearSelection]);
+  }, [
+    filters.page,
+    filters.q,
+    filters.tags.join(","),
+    filters.state,
+    filters.deck_id,
+    filters.archived,
+    clearSelection,
+  ]);
 
   return {
     selectedIds,

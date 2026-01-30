@@ -5,26 +5,15 @@
  * instead of TagReference objects.
  */
 
-import * as React from 'react';
-import { Check, ChevronsUpDown, X } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import { Label } from '@/components/ui/label';
-import type { TagSelectorProps } from './types';
+import * as React from "react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Label } from "@/components/ui/label";
+import type { TagSelectorProps } from "./types";
 
 /**
  * TagSelector component for flashcard detail view
@@ -34,12 +23,7 @@ import type { TagSelectorProps } from './types';
  * @param onChange - Callback when tag selection changes
  * @param isLoading - Whether tags are being loaded
  */
-export function TagSelector({
-  availableTags,
-  selectedTagIds,
-  onChange,
-  isLoading = false,
-}: TagSelectorProps) {
+export function TagSelector({ availableTags, selectedTagIds, onChange, isLoading = false }: TagSelectorProps) {
   const [open, setOpen] = React.useState(false);
 
   /**
@@ -52,10 +36,7 @@ export function TagSelector({
   /**
    * Check if a tag is selected
    */
-  const isSelected = React.useCallback(
-    (tagId: string) => selectedTagIds.includes(tagId),
-    [selectedTagIds]
-  );
+  const isSelected = React.useCallback((tagId: string) => selectedTagIds.includes(tagId), [selectedTagIds]);
 
   /**
    * Toggle tag selection
@@ -94,10 +75,7 @@ export function TagSelector({
   );
 
   // Filter only active tags
-  const activeTags = React.useMemo(
-    () => availableTags.filter((tag) => tag.is_active),
-    [availableTags]
-  );
+  const activeTags = React.useMemo(() => availableTags.filter((tag) => tag.is_active), [availableTags]);
 
   return (
     <div className="space-y-2">
@@ -114,9 +92,7 @@ export function TagSelector({
           >
             <div className="flex flex-wrap gap-1 flex-1">
               {selectedTags.length === 0 ? (
-                <span className="text-muted-foreground">
-                  {isLoading ? 'Ładowanie tagów...' : 'Wybierz tagi...'}
-                </span>
+                <span className="text-muted-foreground">{isLoading ? "Ładowanie tagów..." : "Wybierz tagi..."}</span>
               ) : (
                 selectedTags.map((tag) => (
                   <Badge key={tag.id} variant="secondary" className="mr-1 mb-0.5">
@@ -155,17 +131,8 @@ export function TagSelector({
               <CommandEmpty>Nie znaleziono tagów.</CommandEmpty>
               <CommandGroup>
                 {activeTags.map((tag) => (
-                  <CommandItem
-                    key={tag.id}
-                    value={tag.name}
-                    onSelect={() => toggleTag(tag.id)}
-                  >
-                    <Check
-                      className={cn(
-                        'mr-2 h-4 w-4',
-                        isSelected(tag.id) ? 'opacity-100' : 'opacity-0'
-                      )}
-                    />
+                  <CommandItem key={tag.id} value={tag.name} onSelect={() => toggleTag(tag.id)}>
+                    <Check className={cn("mr-2 h-4 w-4", isSelected(tag.id) ? "opacity-100" : "opacity-0")} />
                     {tag.name}
                   </CommandItem>
                 ))}

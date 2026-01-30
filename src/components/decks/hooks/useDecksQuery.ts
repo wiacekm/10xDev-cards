@@ -4,7 +4,7 @@
  * Provides data fetching for the decks list with caching and refetching.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
   DecksFilterState,
   UseDecksQueryReturn,
@@ -15,15 +15,8 @@ import type {
   UpdateDeckCommand,
   DeckDetailDTO,
   SuccessResponse,
-} from '../types';
-import {
-  fetchDecks,
-  fetchTags,
-  createDeck,
-  updateDeck,
-  deleteDeck,
-  fetchDynamicDeckCount,
-} from '../api';
+} from "../types";
+import { fetchDecks, fetchTags, createDeck, updateDeck, deleteDeck, fetchDynamicDeckCount } from "../api";
 
 // ============================================================================
 // QUERY KEYS
@@ -33,18 +26,18 @@ import {
  * Query keys for decks-related queries
  */
 export const decksQueryKeys = {
-  all: ['decks'] as const,
-  list: (filters: DecksFilterState) => ['decks', 'list', filters] as const,
-  detail: (id: string) => ['decks', 'detail', id] as const,
-  count: (tagIds: string[]) => ['decks', 'count', tagIds] as const,
+  all: ["decks"] as const,
+  list: (filters: DecksFilterState) => ["decks", "list", filters] as const,
+  detail: (id: string) => ["decks", "detail", id] as const,
+  count: (tagIds: string[]) => ["decks", "count", tagIds] as const,
 };
 
 /**
  * Query keys for tags-related queries
  */
 export const tagsQueryKeys = {
-  all: ['tags'] as const,
-  list: () => ['tags', 'list'] as const,
+  all: ["tags"] as const,
+  list: () => ["tags", "list"] as const,
 };
 
 // ============================================================================
@@ -120,8 +113,7 @@ export function useDeckMutations(): UseDeckMutationsReturn {
 
   // Update deck mutation
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: UpdateDeckCommand }) =>
-      updateDeck(id, data),
+    mutationFn: ({ id, data }: { id: string; data: UpdateDeckCommand }) => updateDeck(id, data),
     onSuccess: (_, variables) => {
       // Invalidate both list and detail queries
       queryClient.invalidateQueries({ queryKey: decksQueryKeys.all });
@@ -178,7 +170,7 @@ const COUNT_DEBOUNCE_MS = 500;
  */
 export function useDynamicDeckCount(
   tagIds: string[],
-  enabled: boolean = true
+  enabled = true
 ): { count: number | null; isLoading: boolean; error: Error | null } {
   const query = useQuery({
     queryKey: decksQueryKeys.count(tagIds),

@@ -8,25 +8,18 @@
  * - Click on badge to remove tag
  */
 
-import { useState, useMemo } from 'react';
-import { Check, ChevronsUpDown, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
-import type { TagsFilterProps } from './types';
+import { useState, useMemo } from "react";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import type { TagsFilterProps } from "./types";
 
 export function TagsFilter({ availableTags, selectedTagIds, onChange }: TagsFilterProps) {
   const [open, setOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
+  const [searchValue, setSearchValue] = useState("");
 
   /**
    * Get selected tag objects
@@ -74,37 +67,25 @@ export function TagsFilter({ availableTags, selectedTagIds, onChange }: TagsFilt
             className="w-full sm:w-[200px] justify-between"
           >
             <span className="truncate">
-              {selectedTagIds.length > 0
-                ? `Tagi (${selectedTagIds.length})`
-                : 'Wybierz tagi...'}
+              {selectedTagIds.length > 0 ? `Tagi (${selectedTagIds.length})` : "Wybierz tagi..."}
             </span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[200px] p-0" align="start">
           <Command>
-            <CommandInput
-              placeholder="Szukaj tagów..."
-              value={searchValue}
-              onValueChange={setSearchValue}
-            />
+            <CommandInput placeholder="Szukaj tagów..." value={searchValue} onValueChange={setSearchValue} />
             <CommandList>
               <CommandEmpty>Nie znaleziono tagów.</CommandEmpty>
               <CommandGroup>
                 {filteredTags.map((tag) => {
                   const isSelected = selectedTagIds.includes(tag.id);
                   return (
-                    <CommandItem
-                      key={tag.id}
-                      value={tag.name}
-                      onSelect={() => toggleTag(tag.id)}
-                    >
+                    <CommandItem key={tag.id} value={tag.name} onSelect={() => toggleTag(tag.id)}>
                       <div
                         className={cn(
-                          'mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary',
-                          isSelected
-                            ? 'bg-primary text-primary-foreground'
-                            : 'opacity-50 [&_svg]:invisible'
+                          "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                          isSelected ? "bg-primary text-primary-foreground" : "opacity-50 [&_svg]:invisible"
                         )}
                       >
                         <Check className="h-4 w-4" />

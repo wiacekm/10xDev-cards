@@ -4,7 +4,7 @@
  * Displayed when user tries to navigate away with unsaved changes.
  */
 
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,17 +14,13 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import type { UnsavedChangesDialogProps } from './types';
+} from "@/components/ui/alert-dialog";
+import type { UnsavedChangesDialogProps } from "./types";
 
 /**
  * UnsavedChangesDialog component
  */
-export function UnsavedChangesDialog({
-  open,
-  onOpenChange,
-  onConfirmLeave,
-}: UnsavedChangesDialogProps) {
+export function UnsavedChangesDialog({ open, onOpenChange, onConfirmLeave }: UnsavedChangesDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
@@ -34,8 +30,8 @@ export function UnsavedChangesDialog({
             Niezapisane zmiany
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Masz niezapisane zmiany w formularzu. Czy na pewno chcesz opuścić tę stronę? Wszystkie
-            niezapisane zmiany zostaną utracone.
+            Masz niezapisane zmiany w formularzu. Czy na pewno chcesz opuścić tę stronę? Wszystkie niezapisane zmiany
+            zostaną utracone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -1,48 +1,48 @@
 /**
  * DTO (Data Transfer Objects) and Command Models for 10xCards API
- * 
+ *
  * This file contains all the types used for API requests and responses,
  * derived from the database schema defined in src/db/database.types.ts
  */
 
-import type { Database } from './db/database.types';
+import type { Database } from "./db/database.types";
 
 // ============================================================================
 // DATABASE ENTITY TYPE ALIASES
 // ============================================================================
 
 // Extract Row types from database schema
-export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
-export type FlashcardRow = Database['public']['Tables']['flashcards']['Row'];
-export type DeckRow = Database['public']['Tables']['decks']['Row'];
-export type TagRow = Database['public']['Tables']['tags']['Row'];
-export type ReviewLogRow = Database['public']['Tables']['review_logs']['Row'];
-export type SystemSettingRow = Database['public']['Tables']['system_settings']['Row'];
-export type UserDailyUsageRow = Database['public']['Tables']['user_daily_usage']['Row'];
-export type FlashcardBackupRow = Database['public']['Tables']['flashcard_backups']['Row'];
-export type CardDeckRow = Database['public']['Tables']['card_decks']['Row'];
-export type CardTagRow = Database['public']['Tables']['card_tags']['Row'];
+export type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
+export type FlashcardRow = Database["public"]["Tables"]["flashcards"]["Row"];
+export type DeckRow = Database["public"]["Tables"]["decks"]["Row"];
+export type TagRow = Database["public"]["Tables"]["tags"]["Row"];
+export type ReviewLogRow = Database["public"]["Tables"]["review_logs"]["Row"];
+export type SystemSettingRow = Database["public"]["Tables"]["system_settings"]["Row"];
+export type UserDailyUsageRow = Database["public"]["Tables"]["user_daily_usage"]["Row"];
+export type FlashcardBackupRow = Database["public"]["Tables"]["flashcard_backups"]["Row"];
+export type CardDeckRow = Database["public"]["Tables"]["card_decks"]["Row"];
+export type CardTagRow = Database["public"]["Tables"]["card_tags"]["Row"];
 
 // Extract Insert types from database schema
-export type ProfileInsert = Database['public']['Tables']['profiles']['Insert'];
-export type FlashcardInsert = Database['public']['Tables']['flashcards']['Insert'];
-export type DeckInsert = Database['public']['Tables']['decks']['Insert'];
-export type TagInsert = Database['public']['Tables']['tags']['Insert'];
-export type ReviewLogInsert = Database['public']['Tables']['review_logs']['Insert'];
-export type SystemSettingInsert = Database['public']['Tables']['system_settings']['Insert'];
-export type UserDailyUsageInsert = Database['public']['Tables']['user_daily_usage']['Insert'];
+export type ProfileInsert = Database["public"]["Tables"]["profiles"]["Insert"];
+export type FlashcardInsert = Database["public"]["Tables"]["flashcards"]["Insert"];
+export type DeckInsert = Database["public"]["Tables"]["decks"]["Insert"];
+export type TagInsert = Database["public"]["Tables"]["tags"]["Insert"];
+export type ReviewLogInsert = Database["public"]["Tables"]["review_logs"]["Insert"];
+export type SystemSettingInsert = Database["public"]["Tables"]["system_settings"]["Insert"];
+export type UserDailyUsageInsert = Database["public"]["Tables"]["user_daily_usage"]["Insert"];
 
 // Extract Update types from database schema
-export type ProfileUpdate = Database['public']['Tables']['profiles']['Update'];
-export type FlashcardUpdate = Database['public']['Tables']['flashcards']['Update'];
-export type DeckUpdate = Database['public']['Tables']['decks']['Update'];
-export type TagUpdate = Database['public']['Tables']['tags']['Update'];
-export type SystemSettingUpdate = Database['public']['Tables']['system_settings']['Update'];
+export type ProfileUpdate = Database["public"]["Tables"]["profiles"]["Update"];
+export type FlashcardUpdate = Database["public"]["Tables"]["flashcards"]["Update"];
+export type DeckUpdate = Database["public"]["Tables"]["decks"]["Update"];
+export type TagUpdate = Database["public"]["Tables"]["tags"]["Update"];
+export type SystemSettingUpdate = Database["public"]["Tables"]["system_settings"]["Update"];
 
 // Enums from database
-export type CardState = Database['public']['Enums']['card_state'];
-export type ReviewRating = Database['public']['Enums']['review_rating'];
-export type UserRole = Database['public']['Enums']['user_role'];
+export type CardState = Database["public"]["Enums"]["card_state"];
+export type ReviewRating = Database["public"]["Enums"]["review_rating"];
+export type UserRole = Database["public"]["Enums"]["user_role"];
 
 // ============================================================================
 // COMMON TYPES
@@ -443,7 +443,7 @@ export interface DueCardsDTO {
 /**
  * Deck type: manual (explicit card selection) or dynamic (tag-based filter)
  */
-export type DeckType = 'manual' | 'dynamic';
+export type DeckType = "manual" | "dynamic";
 
 /**
  * Dynamic deck filter configuration
@@ -494,7 +494,7 @@ export interface DeckDetailDTO {
 export interface CreateManualDeckCommand {
   name: string;
   description?: string;
-  type: 'manual';
+  type: "manual";
 }
 
 /**
@@ -504,7 +504,7 @@ export interface CreateManualDeckCommand {
 export interface CreateDynamicDeckCommand {
   name: string;
   description?: string;
-  type: 'dynamic';
+  type: "dynamic";
   filter: DeckFilter;
 }
 
@@ -801,10 +801,10 @@ export interface ResetFlashcardResponseDTO {
  * Endpoint: GET /api/health
  */
 export interface HealthCheckDTO {
-  status: 'healthy' | 'unhealthy';
+  status: "healthy" | "unhealthy";
   timestamp: string;
   version: string;
-  database: 'connected' | 'disconnected';
+  database: "connected" | "disconnected";
 }
 
 // ============================================================================
@@ -816,7 +816,7 @@ export interface HealthCheckDTO {
  */
 export interface RateLimitErrorDTO extends ErrorResponse {
   error: {
-    code: 'RATE_LIMIT_EXCEEDED';
+    code: "RATE_LIMIT_EXCEEDED";
     message: string;
     details?: {
       reset_at: string;

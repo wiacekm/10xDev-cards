@@ -3,13 +3,7 @@
  * Includes ViewModels, filter state, and component props interfaces
  */
 
-import type {
-  FlashcardListItemDTO,
-  TagDTO,
-  DeckListItemDTO,
-  PaginatedResponse,
-  CardState,
-} from '../../types';
+import type { FlashcardListItemDTO, TagDTO, DeckListItemDTO, PaginatedResponse, CardState } from "../../types";
 
 // ============================================================================
 // VIEW STATE TYPES
@@ -19,15 +13,15 @@ import type {
  * Sort options for flashcards list
  */
 export type SortOption =
-  | 'created_at:desc' // Utworzone (najnowsze)
-  | 'created_at:asc' // Utworzone (najstarsze)
-  | 'updated_at:desc' // Zaktualizowane (najnowsze)
-  | 'due:asc'; // Termin (najbliższe)
+  | "created_at:desc" // Utworzone (najnowsze)
+  | "created_at:asc" // Utworzone (najstarsze)
+  | "updated_at:desc" // Zaktualizowane (najnowsze)
+  | "due:asc"; // Termin (najbliższe)
 
 /**
  * State filter options (including 'all')
  */
-export type StateFilterOption = CardState | 'all';
+export type StateFilterOption = CardState | "all";
 
 /**
  * Filter state synchronized with URL
@@ -63,12 +57,12 @@ export interface SelectionState {
  * Default filter values
  */
 export const DEFAULT_FILTERS: FlashcardsFilterState = {
-  q: '',
+  q: "",
   tags: [],
   deck_id: null,
-  state: 'all',
+  state: "all",
   archived: false,
-  sort: 'created_at:desc',
+  sort: "created_at:desc",
   page: 1,
 };
 
@@ -97,10 +91,10 @@ export interface SortOptionConfig {
 }
 
 export const SORT_OPTIONS: SortOptionConfig[] = [
-  { value: 'created_at:desc', label: 'Utworzone (najnowsze)' },
-  { value: 'created_at:asc', label: 'Utworzone (najstarsze)' },
-  { value: 'updated_at:desc', label: 'Zaktualizowane (najnowsze)' },
-  { value: 'due:asc', label: 'Termin przeglądu (najbliższe)' },
+  { value: "created_at:desc", label: "Utworzone (najnowsze)" },
+  { value: "created_at:asc", label: "Utworzone (najstarsze)" },
+  { value: "updated_at:desc", label: "Zaktualizowane (najnowsze)" },
+  { value: "due:asc", label: "Termin przeglądu (najbliższe)" },
 ];
 
 // ============================================================================
@@ -113,11 +107,11 @@ export interface StateOptionConfig {
 }
 
 export const STATE_OPTIONS: StateOptionConfig[] = [
-  { value: 'all', label: 'Wszystkie stany' },
-  { value: 'new', label: 'Nowe' },
-  { value: 'learning', label: 'W nauce' },
-  { value: 'review', label: 'Do powtórki' },
-  { value: 'relearning', label: 'Powtórna nauka' },
+  { value: "all", label: "Wszystkie stany" },
+  { value: "new", label: "Nowe" },
+  { value: "learning", label: "W nauce" },
+  { value: "review", label: "Do powtórki" },
+  { value: "relearning", label: "Powtórna nauka" },
 ];
 
 // ============================================================================
@@ -126,30 +120,30 @@ export const STATE_OPTIONS: StateOptionConfig[] = [
 
 export interface StateBadgeConfig {
   label: string;
-  variant: 'default' | 'secondary' | 'outline' | 'destructive';
+  variant: "default" | "secondary" | "outline" | "destructive";
   className: string;
 }
 
 export const STATE_BADGE_CONFIG: Record<CardState, StateBadgeConfig> = {
   new: {
-    label: 'Nowa',
-    variant: 'default',
-    className: 'bg-blue-500 hover:bg-blue-600',
+    label: "Nowa",
+    variant: "default",
+    className: "bg-blue-500 hover:bg-blue-600",
   },
   learning: {
-    label: 'W nauce',
-    variant: 'default',
-    className: 'bg-yellow-500 hover:bg-yellow-600',
+    label: "W nauce",
+    variant: "default",
+    className: "bg-yellow-500 hover:bg-yellow-600",
   },
   review: {
-    label: 'Do powtórki',
-    variant: 'default',
-    className: 'bg-green-500 hover:bg-green-600',
+    label: "Do powtórki",
+    variant: "default",
+    className: "bg-green-500 hover:bg-green-600",
   },
   relearning: {
-    label: 'Powtórna nauka',
-    variant: 'default',
-    className: 'bg-orange-500 hover:bg-orange-600',
+    label: "Powtórna nauka",
+    variant: "default",
+    className: "bg-orange-500 hover:bg-orange-600",
   },
 };
 
@@ -167,7 +161,7 @@ export interface FlashcardsQueryParams {
   tags?: string;
   deck_id?: string;
   state?: CardState;
-  archived?: 'true' | 'false';
+  archived?: "true" | "false";
   sort?: string;
 }
 
@@ -290,7 +284,7 @@ export interface FlashcardTableRowProps {
  * Props for EmptyState component
  */
 export interface EmptyStateProps {
-  variant: 'no-flashcards' | 'no-results';
+  variant: "no-flashcards" | "no-results";
   onClearFilters?: () => void;
 }
 

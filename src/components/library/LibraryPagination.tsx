@@ -13,15 +13,15 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@/components/ui/pagination';
-import type { LibraryPaginationProps } from './types';
+} from "@/components/ui/pagination";
+import type { LibraryPaginationProps } from "./types";
 
 /**
  * Calculate visible page numbers with ellipsis
  */
-function getVisiblePages(currentPage: number, totalPages: number): (number | 'ellipsis')[] {
+function getVisiblePages(currentPage: number, totalPages: number): (number | "ellipsis")[] {
   const delta = 2; // Number of pages to show on each side of current
-  const pages: (number | 'ellipsis')[] = [];
+  const pages: (number | "ellipsis")[] = [];
 
   // Always show first page
   pages.push(1);
@@ -32,7 +32,7 @@ function getVisiblePages(currentPage: number, totalPages: number): (number | 'el
 
   // Add ellipsis after first page if needed
   if (rangeStart > 2) {
-    pages.push('ellipsis');
+    pages.push("ellipsis");
   }
 
   // Add pages in range
@@ -42,7 +42,7 @@ function getVisiblePages(currentPage: number, totalPages: number): (number | 'el
 
   // Add ellipsis before last page if needed
   if (rangeEnd < totalPages - 1) {
-    pages.push('ellipsis');
+    pages.push("ellipsis");
   }
 
   // Always show last page (if more than 1 page)
@@ -53,11 +53,7 @@ function getVisiblePages(currentPage: number, totalPages: number): (number | 'el
   return pages;
 }
 
-export function LibraryPagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: LibraryPaginationProps) {
+export function LibraryPagination({ currentPage, totalPages, onPageChange }: LibraryPaginationProps) {
   const visiblePages = getVisiblePages(currentPage, totalPages);
 
   const handlePrevious = () => {
@@ -80,14 +76,14 @@ export function LibraryPagination({
           <PaginationPrevious
             onClick={handlePrevious}
             aria-disabled={currentPage === 1}
-            className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+            className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
           />
         </PaginationItem>
 
         {/* Page numbers */}
         {visiblePages.map((page, index) => (
           <PaginationItem key={`${page}-${index}`}>
-            {page === 'ellipsis' ? (
+            {page === "ellipsis" ? (
               <PaginationEllipsis />
             ) : (
               <PaginationLink
@@ -106,7 +102,7 @@ export function LibraryPagination({
           <PaginationNext
             onClick={handleNext}
             aria-disabled={currentPage === totalPages}
-            className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+            className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
           />
         </PaginationItem>
       </PaginationContent>

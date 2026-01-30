@@ -5,13 +5,9 @@
  * Supports filtering, pagination, and sorting through the filters parameter.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import type {
-  FlashcardsFilterState,
-  FlashcardsQueryParams,
-  UseFlashcardsQueryReturn,
-} from '../types';
-import { ITEMS_PER_PAGE } from '../types';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import type { FlashcardsFilterState, FlashcardsQueryParams, UseFlashcardsQueryReturn } from "../types";
+import { ITEMS_PER_PAGE } from "../types";
 import type {
   FlashcardListItemDTO,
   PaginatedResponse,
@@ -20,7 +16,7 @@ import type {
   TagsListResponseDTO,
   DeckListItemDTO,
   DecksListResponseDTO,
-} from '../../../types';
+} from "../../../types";
 
 // ============================================================================
 // API FUNCTIONS
@@ -32,23 +28,23 @@ import type {
 function buildQueryParams(filters: FlashcardsFilterState): URLSearchParams {
   const params = new URLSearchParams();
 
-  params.set('page', filters.page.toString());
-  params.set('limit', ITEMS_PER_PAGE.toString());
+  params.set("page", filters.page.toString());
+  params.set("limit", ITEMS_PER_PAGE.toString());
 
   if (filters.q) {
-    params.set('q', filters.q);
+    params.set("q", filters.q);
   }
   if (filters.tags.length > 0) {
-    params.set('tags', filters.tags.join(','));
+    params.set("tags", filters.tags.join(","));
   }
   if (filters.deck_id) {
-    params.set('deck_id', filters.deck_id);
+    params.set("deck_id", filters.deck_id);
   }
-  if (filters.state !== 'all') {
-    params.set('state', filters.state);
+  if (filters.state !== "all") {
+    params.set("state", filters.state);
   }
-  params.set('archived', filters.archived.toString());
-  params.set('sort', filters.sort);
+  params.set("archived", filters.archived.toString());
+  params.set("sort", filters.sort);
 
   return params;
 }
@@ -56,24 +52,20 @@ function buildQueryParams(filters: FlashcardsFilterState): URLSearchParams {
 /**
  * Fetch flashcards from API
  */
-async function fetchFlashcards(
-  filters: FlashcardsFilterState
-): Promise<PaginatedResponse<FlashcardListItemDTO>> {
+async function fetchFlashcards(filters: FlashcardsFilterState): Promise<PaginatedResponse<FlashcardListItemDTO>> {
   const params = buildQueryParams(filters);
   const response = await fetch(`/api/flashcards?${params.toString()}`);
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
     if (response.status === 429) {
       const data = await response.json();
-      throw new Error(
-        data.error?.message || 'Przekroczono limit zapytań. Spróbuj ponownie później.'
-      );
+      throw new Error(data.error?.message || "Przekroczono limit zapytań. Spróbuj ponownie później.");
     }
-    throw new Error('Nie udało się pobrać fiszek');
+    throw new Error("Nie udało się pobrać fiszek");
   }
 
   return response.json();
@@ -84,19 +76,19 @@ async function fetchFlashcards(
  */
 async function deleteFlashcard(id: string): Promise<SuccessResponse> {
   const response = await fetch(`/api/flashcards/${id}`, {
-    method: 'DELETE',
+    method: "DELETE",
   });
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
     if (response.status === 404) {
-      throw new Error('Fiszka nie istnieje lub została już usunięta');
+      throw new Error("Fiszka nie istnieje lub została już usunięta");
     }
     const error = await response.json();
-    throw new Error(error.error?.message ?? 'Nie udało się usunąć fiszki');
+    throw new Error(error.error?.message ?? "Nie udało się usunąć fiszki");
   }
 
   return response.json();
@@ -106,14 +98,14 @@ async function deleteFlashcard(id: string): Promise<SuccessResponse> {
  * Fetch available tags
  */
 async function fetchTags(): Promise<TagDTO[]> {
-  const response = await fetch('/api/tags?is_active=true');
+  const response = await fetch("/api/tags?is_active=true");
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
-    throw new Error('Nie udało się pobrać tagów');
+    throw new Error("Nie udało się pobrać tagów");
   }
 
   const data: TagsListResponseDTO = await response.json();
@@ -124,14 +116,14 @@ async function fetchTags(): Promise<TagDTO[]> {
  * Fetch available decks
  */
 async function fetchDecks(): Promise<DeckListItemDTO[]> {
-  const response = await fetch('/api/decks');
+  const response = await fetch("/api/decks");
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
-    throw new Error('Nie udało się pobrać talii');
+    throw new Error("Nie udało się pobrać talii");
   }
 
   const data: DecksListResponseDTO = await response.json();
@@ -143,20 +135,20 @@ async function fetchDecks(): Promise<DeckListItemDTO[]> {
 // ============================================================================
 
 export const flashcardsQueryKeys = {
-  all: ['flashcards'] as const,
-  lists: () => [...flashcardsQueryKeys.all, 'list'] as const,
+  all: ["flashcards"] as const,
+  lists: () => [...flashcardsQueryKeys.all, "list"] as const,
   list: (filters: FlashcardsFilterState) => [...flashcardsQueryKeys.lists(), filters] as const,
-  details: () => [...flashcardsQueryKeys.all, 'detail'] as const,
+  details: () => [...flashcardsQueryKeys.all, "detail"] as const,
   detail: (id: string) => [...flashcardsQueryKeys.details(), id] as const,
 };
 
 export const tagsQueryKeys = {
-  all: ['tags'] as const,
-  active: () => [...tagsQueryKeys.all, 'active'] as const,
+  all: ["tags"] as const,
+  active: () => [...tagsQueryKeys.all, "active"] as const,
 };
 
 export const decksQueryKeys = {
-  all: ['decks'] as const,
+  all: ["decks"] as const,
 };
 
 // ============================================================================
@@ -232,11 +224,11 @@ export function useBulkDeleteFlashcards() {
     mutationFn: async (ids: string[]) => {
       const results = await Promise.allSettled(ids.map(deleteFlashcard));
 
-      const succeeded = results.filter((r) => r.status === 'fulfilled').length;
-      const failed = results.filter((r) => r.status === 'rejected').length;
+      const succeeded = results.filter((r) => r.status === "fulfilled").length;
+      const failed = results.filter((r) => r.status === "rejected").length;
 
       if (failed > 0 && succeeded === 0) {
-        throw new Error('Nie udało się usunąć żadnej fiszki');
+        throw new Error("Nie udało się usunąć żadnej fiszki");
       }
 
       return { succeeded, failed, total: ids.length };

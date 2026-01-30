@@ -133,11 +133,7 @@ export const DELETE: APIRoute = async (context) => {
 
     // Handle tag not found
     if (error instanceof TagNotFoundError) {
-      return jsonResponse(
-        createErrorResponse("NOT_FOUND", "Tag not found"),
-        404,
-        { "Cache-Control": "no-cache" }
-      );
+      return jsonResponse(createErrorResponse("NOT_FOUND", "Tag not found"), 404, { "Cache-Control": "no-cache" });
     }
 
     // Handle Zod validation errors (safety net)
@@ -158,10 +154,8 @@ export const DELETE: APIRoute = async (context) => {
       timestamp: new Date().toISOString(),
     });
 
-    return jsonResponse(
-      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"),
-      500,
-      { "Cache-Control": "no-cache" }
-    );
+    return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500, {
+      "Cache-Control": "no-cache",
+    });
   }
 };

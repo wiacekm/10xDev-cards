@@ -2,9 +2,9 @@
  * ArchivedToggle - Checkbox to toggle visibility of archived flashcards
  */
 
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import type { ArchivedToggleProps } from './types';
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import type { ArchivedToggleProps } from "./types";
 
 export function ArchivedToggle({ checked, onCheckedChange }: ArchivedToggleProps) {
   return (
@@ -15,10 +15,7 @@ export function ArchivedToggle({ checked, onCheckedChange }: ArchivedToggleProps
         onCheckedChange={onCheckedChange}
         aria-describedby="archived-description"
       />
-      <Label
-        htmlFor="show-archived"
-        className="text-sm font-normal cursor-pointer select-none"
-      >
+      <Label htmlFor="show-archived" className="text-sm font-normal cursor-pointer select-none">
         Pokaż zarchiwizowane
       </Label>
     </div>

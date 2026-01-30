@@ -5,15 +5,10 @@
  * Uses Accordion component and is collapsed by default.
  */
 
-import { FileText } from 'lucide-react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Card, CardContent } from '@/components/ui/card';
-import type { SourceSectionProps } from './types';
+import { FileText } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardContent } from "@/components/ui/card";
+import type { SourceSectionProps } from "./types";
 
 /**
  * SourceSection component for displaying AI generation source
@@ -50,16 +45,13 @@ export function SourceSection({ sourceMetadata }: SourceSectionProps) {
                 {/* Offsets info */}
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                   <span>
-                    Pozycja w tekście:{' '}
+                    Pozycja w tekście:{" "}
                     <span className="font-mono text-foreground">
                       {offsets.start}–{offsets.end}
                     </span>
                   </span>
                   <span>
-                    Długość:{' '}
-                    <span className="font-mono text-foreground">
-                      {offsets.end - offsets.start} znaków
-                    </span>
+                    Długość: <span className="font-mono text-foreground">{offsets.end - offsets.start} znaków</span>
                   </span>
                 </div>
               </div>

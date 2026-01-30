@@ -4,9 +4,9 @@
  * Provides the main action buttons for the flashcard detail view.
  */
 
-import { Save, Trash2, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type { ActionButtonsProps } from './types';
+import { Save, Trash2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { ActionButtonsProps } from "./types";
 
 /**
  * ActionButtons component for Save and Delete actions
@@ -32,29 +32,15 @@ export function ActionButtons({
         disabled={isDeleteDisabled}
         className="text-destructive hover:text-destructive hover:bg-destructive/10"
       >
-        {isDeleting ? (
-          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-        ) : (
-          <Trash2 className="h-4 w-4 mr-2" />
-        )}
+        {isDeleting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Trash2 className="h-4 w-4 mr-2" />}
         Usuń
       </Button>
 
       {/* Save button */}
-      <Button
-        type="button"
-        onClick={onSave}
-        disabled={isSaveDisabled}
-      >
-        {isSaving ? (
-          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-        ) : (
-          <Save className="h-4 w-4 mr-2" />
-        )}
+      <Button type="button" onClick={onSave} disabled={isSaveDisabled}>
+        {isSaving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
         Zapisz
-        {isDirty && !hasValidationErrors && (
-          <span className="ml-1 text-xs opacity-70">(Ctrl+S)</span>
-        )}
+        {isDirty && !hasValidationErrors && <span className="ml-1 text-xs opacity-70">(Ctrl+S)</span>}
       </Button>
     </div>
   );

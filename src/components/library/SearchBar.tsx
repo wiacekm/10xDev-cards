@@ -9,12 +9,12 @@
  * - Enter key for immediate search
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import type { SearchBarProps } from './types';
-import { MAX_SEARCH_LENGTH, SEARCH_DEBOUNCE_MS } from './types';
+import { useState, useEffect, useCallback, useRef } from "react";
+import { Search, X, Loader2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import type { SearchBarProps } from "./types";
+import { MAX_SEARCH_LENGTH, SEARCH_DEBOUNCE_MS } from "./types";
 
 /**
  * Custom hook for debouncing a value
@@ -35,12 +35,7 @@ function useDebounce<T>(value: T, delay: number): T {
   return debouncedValue;
 }
 
-export function SearchBar({
-  value,
-  onChange,
-  isLoading,
-  placeholder = 'Szukaj fiszek...',
-}: SearchBarProps) {
+export function SearchBar({ value, onChange, isLoading, placeholder = "Szukaj fiszek..." }: SearchBarProps) {
   // Local state for immediate input feedback
   const [localValue, setLocalValue] = useState(value);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -72,8 +67,8 @@ export function SearchBar({
    * Handle clear button click
    */
   const handleClear = useCallback(() => {
-    setLocalValue('');
-    onChange('');
+    setLocalValue("");
+    onChange("");
     inputRef.current?.focus();
   }, [onChange]);
 
@@ -82,7 +77,7 @@ export function SearchBar({
    */
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter') {
+      if (e.key === "Enter") {
         e.preventDefault();
         onChange(localValue);
       }
@@ -95,10 +90,7 @@ export function SearchBar({
   return (
     <div className="relative">
       {/* Search icon */}
-      <Search
-        className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
-        aria-hidden="true"
-      />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
 
       {/* Input field */}
       <Input
@@ -115,12 +107,7 @@ export function SearchBar({
 
       {/* Right side: Clear button and/or Loading spinner */}
       <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-        {isLoading && (
-          <Loader2
-            className="h-4 w-4 animate-spin text-muted-foreground"
-            aria-label="Wyszukiwanie..."
-          />
-        )}
+        {isLoading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Wyszukiwanie..." />}
         {showClearButton && (
           <Button
             type="button"

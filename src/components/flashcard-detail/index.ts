@@ -2,8 +2,8 @@
  * Flashcard Detail components barrel export
  */
 
-export { FlashcardDetail } from './FlashcardDetail';
-export { FlashcardDetailContent } from './FlashcardDetailContent';
+export { FlashcardDetail } from "./FlashcardDetail";
+export { FlashcardDetailContent } from "./FlashcardDetailContent";
 
 // Re-export types
 export type {
@@ -13,4 +13,4 @@ export type {
   FlashcardFormErrors,
   MarkdownEditorMode,
   UseFlashcardDetailReturn,
-} from './types';
+} from "./types";

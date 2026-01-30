@@ -4,7 +4,7 @@
  * Used to confirm soft delete operation in the flashcard detail view.
  */
 
-import { Loader2 } from 'lucide-react';
+import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,26 +14,21 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import type { DeleteConfirmDialogProps } from './types';
+} from "@/components/ui/alert-dialog";
+import type { DeleteConfirmDialogProps } from "./types";
 
 /**
  * DeleteConfirmDialog component
  */
-export function DeleteConfirmDialog({
-  open,
-  onOpenChange,
-  onConfirm,
-  isLoading,
-}: DeleteConfirmDialogProps) {
+export function DeleteConfirmDialog({ open, onOpenChange, onConfirm, isLoading }: DeleteConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Usuń fiszkę</AlertDialogTitle>
           <AlertDialogDescription>
-            Czy na pewno chcesz usunąć tę fiszkę? Fiszka zostanie przeniesiona do archiwum i nie
-            będzie widoczna w bibliotece.
+            Czy na pewno chcesz usunąć tę fiszkę? Fiszka zostanie przeniesiona do archiwum i nie będzie widoczna w
+            bibliotece.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -49,7 +44,7 @@ export function DeleteConfirmDialog({
                 Usuwanie...
               </>
             ) : (
-              'Usuń'
+              "Usuń"
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

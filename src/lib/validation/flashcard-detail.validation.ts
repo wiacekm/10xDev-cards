@@ -5,7 +5,7 @@
  * used in the detail/edit view.
  */
 
-import { z } from 'zod';
+import { z } from "zod";
 
 // ============================================================================
 // CONSTANTS
@@ -54,22 +54,22 @@ function containsNoHtmlTags(value: string): boolean {
  */
 export const FlashcardFormSchema = z.object({
   front: z
-    .string({ required_error: 'Front content is required' })
+    .string({ required_error: "Front content is required" })
     .trim()
-    .min(MIN_CONTENT_LENGTH, 'Front content cannot be empty')
+    .min(MIN_CONTENT_LENGTH, "Front content cannot be empty")
     .max(MAX_CONTENT_LENGTH, `Front content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
-    .refine(containsNoHtmlTags, 'HTML tags are not allowed in front content'),
+    .refine(containsNoHtmlTags, "HTML tags are not allowed in front content"),
 
   back: z
-    .string({ required_error: 'Back content is required' })
+    .string({ required_error: "Back content is required" })
     .trim()
-    .min(MIN_CONTENT_LENGTH, 'Back content cannot be empty')
+    .min(MIN_CONTENT_LENGTH, "Back content cannot be empty")
     .max(MAX_CONTENT_LENGTH, `Back content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
-    .refine(containsNoHtmlTags, 'HTML tags are not allowed in back content'),
+    .refine(containsNoHtmlTags, "HTML tags are not allowed in back content"),
 
-  tag_ids: z.array(z.string().uuid('Invalid tag ID format')),
+  tag_ids: z.array(z.string().uuid("Invalid tag ID format")),
 
-  deck_ids: z.array(z.string().uuid('Invalid deck ID format')),
+  deck_ids: z.array(z.string().uuid("Invalid deck ID format")),
 });
 
 /**
@@ -88,9 +88,9 @@ export type FlashcardFormInput = z.infer<typeof FlashcardFormSchema>;
 export const FlashcardFrontSchema = z
   .string()
   .trim()
-  .min(MIN_CONTENT_LENGTH, 'Front content cannot be empty')
+  .min(MIN_CONTENT_LENGTH, "Front content cannot be empty")
   .max(MAX_CONTENT_LENGTH, `Front content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
-  .refine(containsNoHtmlTags, 'HTML tags are not allowed in front content');
+  .refine(containsNoHtmlTags, "HTML tags are not allowed in front content");
 
 /**
  * Schema for validating back content only.
@@ -99,9 +99,9 @@ export const FlashcardFrontSchema = z
 export const FlashcardBackSchema = z
   .string()
   .trim()
-  .min(MIN_CONTENT_LENGTH, 'Back content cannot be empty')
+  .min(MIN_CONTENT_LENGTH, "Back content cannot be empty")
   .max(MAX_CONTENT_LENGTH, `Back content cannot exceed ${MAX_CONTENT_LENGTH} characters`)
-  .refine(containsNoHtmlTags, 'HTML tags are not allowed in back content');
+  .refine(containsNoHtmlTags, "HTML tags are not allowed in back content");
 
 // ============================================================================
 // VALIDATION HELPERS
@@ -144,7 +144,7 @@ export function validateFlashcardForm(
   const errors: Record<string, string> = {};
   for (const issue of result.error.issues) {
     const path = issue.path[0];
-    if (typeof path === 'string' && !errors[path]) {
+    if (typeof path === "string" && !errors[path]) {
       errors[path] = issue.message;
     }
   }

@@ -2,6 +2,6 @@
  * Flashcard Detail hooks barrel export
  */
 
-export { useFlashcardDetail } from './useFlashcardDetail';
-export { useUnsavedChangesWarning } from './useUnsavedChangesWarning';
-export { useKeyboardShortcuts } from './useKeyboardShortcuts';
+export { useFlashcardDetail } from "./useFlashcardDetail";
+export { useUnsavedChangesWarning } from "./useUnsavedChangesWarning";
+export { useKeyboardShortcuts } from "./useKeyboardShortcuts";

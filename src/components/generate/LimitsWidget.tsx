@@ -1,18 +1,18 @@
 /**
  * LimitsWidget - Displays user's daily usage limits
- * 
+ *
  * Shows progress bars for tokens and generations usage,
  * countdown timer until reset, and manual refresh button.
  */
 
-import * as React from 'react';
-import { RefreshCw, Zap, Sparkles } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { CountdownTimer } from './CountdownTimer';
-import type { LimitsWidgetProps } from './types';
+import * as React from "react";
+import { RefreshCw, Zap, Sparkles } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CountdownTimer } from "./CountdownTimer";
+import type { LimitsWidgetProps } from "./types";
 
 /**
  * Format large numbers with K suffix
@@ -36,9 +36,9 @@ function calculatePercentage(used: number, limit: number): number {
  * Get progress bar color based on percentage
  */
 function getProgressColor(percentage: number): string {
-  if (percentage >= 90) return 'bg-destructive';
-  if (percentage >= 75) return 'bg-yellow-500';
-  return '';
+  if (percentage >= 90) return "bg-destructive";
+  if (percentage >= 75) return "bg-yellow-500";
+  return "";
 }
 
 /**
@@ -67,7 +67,7 @@ function LimitsWidgetSkeleton() {
 
 /**
  * LimitsWidget component
- * 
+ *
  * @param limits - Current user limits data
  * @param isLoading - Whether limits are being loaded
  * @param onRefresh - Callback to refresh limits
@@ -98,15 +98,8 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
           <CardTitle className="text-sm font-medium">Daily Limits</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Unable to load limits. Please try again.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            className="mt-2"
-          >
+          <p className="text-sm text-muted-foreground">Unable to load limits. Please try again.</p>
+          <Button variant="outline" size="sm" onClick={handleRefresh} className="mt-2">
             <RefreshCw className="mr-2 h-4 w-4" />
             Retry
           </Button>
@@ -116,10 +109,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
   }
 
   const tokensPercentage = calculatePercentage(limits.tokens.used, limits.tokens.limit);
-  const generationsPercentage = calculatePercentage(
-    limits.generations.used,
-    limits.generations.limit
-  );
+  const generationsPercentage = calculatePercentage(limits.generations.used, limits.generations.limit);
 
   return (
     <Card>
@@ -134,9 +124,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
             disabled={isRefreshing}
             aria-label="Refresh limits"
           >
-            <RefreshCw
-              className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
-            />
+            <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
           </Button>
         </div>
       </CardHeader>
@@ -152,11 +140,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
               {formatNumber(limits.tokens.used)} / {formatNumber(limits.tokens.limit)}
             </span>
           </div>
-          <Progress
-            value={tokensPercentage}
-            className="h-2"
-            aria-label={`${tokensPercentage}% of token limit used`}
-          />
+          <Progress value={tokensPercentage} className="h-2" aria-label={`${tokensPercentage}% of token limit used`} />
         </div>
 
         {/* Generations usage */}
@@ -184,9 +168,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
 
         {/* Warning if near limits */}
         {(tokensPercentage >= 90 || generationsPercentage >= 90) && (
-          <div className="text-xs text-destructive">
-            You are approaching your daily limit.
-          </div>
+          <div className="text-xs text-destructive">You are approaching your daily limit.</div>
         )}
       </CardContent>
     </Card>

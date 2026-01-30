@@ -5,17 +5,17 @@
  * according to the FSRS algorithm.
  */
 
-import { Calendar, RefreshCw, TrendingUp } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import type { FSRSInfoSectionProps } from './types';
-import { FSRS_STATE_CONFIG } from './types';
+import { Calendar, RefreshCw, TrendingUp } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { FSRSInfoSectionProps } from "./types";
+import { FSRS_STATE_CONFIG } from "./types";
 
 /**
  * Format date for display
  */
 function formatDate(dateString: string | null): string {
-  if (!dateString) return 'Nie zaplanowano';
+  if (!dateString) return "Nie zaplanowano";
 
   try {
     const date = new Date(dateString);
@@ -24,10 +24,10 @@ function formatDate(dateString: string | null): string {
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
     // Format date
-    const formattedDate = date.toLocaleDateString('pl-PL', {
-      day: 'numeric',
-      month: 'short',
-      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
+    const formattedDate = date.toLocaleDateString("pl-PL", {
+      day: "numeric",
+      month: "short",
+      year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined,
     });
 
     // Add relative time info
@@ -43,7 +43,7 @@ function formatDate(dateString: string | null): string {
 
     return formattedDate;
   } catch {
-    return 'Nieprawidłowa data';
+    return "Nieprawidłowa data";
   }
 }
 
@@ -51,7 +51,7 @@ function formatDate(dateString: string | null): string {
  * Format last review date
  */
 function formatLastReview(dateString: string | null): string {
-  if (!dateString) return 'Nigdy';
+  if (!dateString) return "Nigdy";
 
   try {
     const date = new Date(dateString);
@@ -60,20 +60,20 @@ function formatLastReview(dateString: string | null): string {
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) {
-      return 'Dzisiaj';
+      return "Dzisiaj";
     } else if (diffDays === 1) {
-      return 'Wczoraj';
+      return "Wczoraj";
     } else if (diffDays <= 7) {
       return `${diffDays} dni temu`;
     }
 
-    return date.toLocaleDateString('pl-PL', {
-      day: 'numeric',
-      month: 'short',
-      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
+    return date.toLocaleDateString("pl-PL", {
+      day: "numeric",
+      month: "short",
+      year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined,
     });
   } catch {
-    return 'Nieznana';
+    return "Nieznana";
   }
 }
 

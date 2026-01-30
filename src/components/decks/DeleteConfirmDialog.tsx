@@ -11,29 +11,22 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Loader2 } from 'lucide-react';
-import type { DeleteConfirmDialogProps } from './types';
+} from "@/components/ui/alert-dialog";
+import { Loader2 } from "lucide-react";
+import type { DeleteConfirmDialogProps } from "./types";
 
 /**
  * Confirmation dialog for deleting (archiving) a deck
  */
-export function DeleteConfirmDialog({
-  open,
-  onOpenChange,
-  deckName,
-  onConfirm,
-  isLoading,
-}: DeleteConfirmDialogProps) {
+export function DeleteConfirmDialog({ open, onOpenChange, deckName, onConfirm, isLoading }: DeleteConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Czy na pewno chcesz usunąć talię?</AlertDialogTitle>
           <AlertDialogDescription>
-            Talia <span className="font-medium">„{deckName}"</span> zostanie
-            zarchiwizowana. Wszystkie karty pozostaną w bibliotece i będą
-            dostępne do dodania do innych talii.
+            Talia <span className="font-medium">„{deckName}"</span> zostanie zarchiwizowana. Wszystkie karty pozostaną w
+            bibliotece i będą dostępne do dodania do innych talii.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -52,7 +45,7 @@ export function DeleteConfirmDialog({
                 Usuwanie...
               </>
             ) : (
-              'Usuń talię'
+              "Usuń talię"
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

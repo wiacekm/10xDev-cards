@@ -22,11 +22,7 @@ import type { AddCardsToDeckResponseDTO, ErrorResponse } from "@/types";
 /**
  * Creates a standardized error response object
  */
-function createErrorResponse(
-  code: string,
-  message: string,
-  details?: Record<string, unknown>
-): ErrorResponse {
+function createErrorResponse(code: string, message: string, details?: Record<string, unknown>): ErrorResponse {
   return {
     error: {
       code,
@@ -62,10 +58,10 @@ export const prerender = false;
 export const POST: APIRoute = async (context) => {
   try {
     const supabase = context.locals.supabase;
-    
+
     // Step 1: Get user ID (using default for now, will use context.locals.user when auth is implemented)
     const userId = DEFAULT_USER_ID;
-    
+
     // TODO: Uncomment when authentication is properly implemented
     // const user = context.locals.user;
     // if (!user) {
@@ -79,10 +75,7 @@ export const POST: APIRoute = async (context) => {
     // Step 2: Validate deck ID from path parameter
     const deckId = context.params.id;
     if (!deckId) {
-      return jsonResponse(
-        createErrorResponse("VALIDATION_ERROR", "Deck ID is required"),
-        400
-      );
+      return jsonResponse(createErrorResponse("VALIDATION_ERROR", "Deck ID is required"), 400);
     }
 
     const deckIdValidation = DeckIdParamsSchema.safeParse({ id: deckId });
@@ -101,10 +94,7 @@ export const POST: APIRoute = async (context) => {
     try {
       body = await context.request.json();
     } catch {
-      return jsonResponse(
-        createErrorResponse("INVALID_JSON", "Invalid JSON in request body"),
-        400
-      );
+      return jsonResponse(createErrorResponse("INVALID_JSON", "Invalid JSON in request body"), 400);
     }
 
     const bodyValidation = AddCardsToDeckSchema.safeParse(body);
@@ -129,24 +119,17 @@ export const POST: APIRoute = async (context) => {
 
     // Step 5: Return success response
     return jsonResponse(result, 200);
-
   } catch (error) {
     console.error("[POST /api/decks/:id/cards] Error:", error);
 
     // Handle service-specific errors
     if (error instanceof DeckServiceError) {
       const statusCode = getStatusCodeForError(error.code);
-      return jsonResponse(
-        createErrorResponse(error.code, error.message, error.details),
-        statusCode
-      );
+      return jsonResponse(createErrorResponse(error.code, error.message, error.details), statusCode);
     }
 
     // Handle unexpected errors
-    return jsonResponse(
-      createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"),
-      500
-    );
+    return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
 
@@ -165,6 +148,6 @@ function getStatusCodeForError(errorCode: string): number {
     CARDS_ARCHIVED: 422,
     DATABASE_ERROR: 500,
   };
-  
+
   return statusMap[errorCode] || 500;
 }

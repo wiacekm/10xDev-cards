@@ -93,9 +93,7 @@ function getNextMidnightUTC(): string {
  * @param supabase - The Supabase client instance
  * @returns Object with tokenLimit and generationLimit
  */
-async function fetchSystemLimits(
-  supabase: SupabaseClient
-): Promise<{ tokenLimit: number; generationLimit: number }> {
+async function fetchSystemLimits(supabase: SupabaseClient): Promise<{ tokenLimit: number; generationLimit: number }> {
   try {
     const { data, error } = await supabase
       .from("system_settings")
@@ -208,10 +206,7 @@ async function fetchCurrentUsage(
  * }
  * ```
  */
-export async function checkUserLimits(
-  userId: string,
-  supabase: SupabaseClient
-): Promise<UserLimitsCheckResult> {
+export async function checkUserLimits(userId: string, supabase: SupabaseClient): Promise<UserLimitsCheckResult> {
   // Fetch system limits and current usage in parallel
   const [systemLimits, currentUsage] = await Promise.all([
     fetchSystemLimits(supabase),
@@ -338,10 +333,7 @@ export async function incrementUsage(
  * // Include in response: { remaining_quota: quota }
  * ```
  */
-export async function getRemainingQuota(
-  userId: string,
-  supabase: SupabaseClient
-): Promise<RemainingQuotaDTO> {
+export async function getRemainingQuota(userId: string, supabase: SupabaseClient): Promise<RemainingQuotaDTO> {
   // Fetch system limits and current usage in parallel
   const [systemLimits, currentUsage] = await Promise.all([
     fetchSystemLimits(supabase),

@@ -6,12 +6,12 @@
  * - no-results: No flashcards match current filters
  */
 
-import { FileQuestion, Search, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type { EmptyStateProps } from './types';
+import { FileQuestion, Search, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { EmptyStateProps } from "./types";
 
 export function EmptyState({ variant, onClearFilters }: EmptyStateProps) {
-  if (variant === 'no-flashcards') {
+  if (variant === "no-flashcards") {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <div className="rounded-full bg-muted p-4 mb-4">

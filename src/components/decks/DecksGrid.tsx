@@ -2,25 +2,15 @@
  * DecksGrid - Grid layout for deck cards
  */
 
-import { DeckCard } from './DeckCard';
-import type { DecksGridProps } from './types';
+import { DeckCard } from "./DeckCard";
+import type { DecksGridProps } from "./types";
 
 /**
  * Responsive grid layout for deck cards
  */
-export function DecksGrid({
-  decks,
-  onStartLearning,
-  onEdit,
-  onDelete,
-  onViewDetails,
-}: DecksGridProps) {
+export function DecksGrid({ decks, onStartLearning, onEdit, onDelete, onViewDetails }: DecksGridProps) {
   return (
-    <div
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
-      role="list"
-      aria-label="Lista talii"
-    >
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="list" aria-label="Lista talii">
       {decks.map((deck) => (
         <div key={deck.id} role="listitem">
           <DeckCard

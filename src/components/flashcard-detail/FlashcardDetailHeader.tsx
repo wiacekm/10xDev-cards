@@ -5,16 +5,16 @@
  * rollback and history options.
  */
 
-import { MoreHorizontal, History, RotateCcw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { MoreHorizontal, History, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import type { ActionDropdownMenuProps } from './types';
+} from "@/components/ui/dropdown-menu";
+import type { ActionDropdownMenuProps } from "./types";
 
 interface FlashcardDetailHeaderProps {
   hasBackup: boolean;
@@ -50,11 +50,7 @@ function ActionDropdownMenu({ hasBackup, onRollbackClick }: ActionDropdownMenuPr
           Zobacz historię
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          disabled={!hasBackup}
-          onClick={onRollbackClick}
-          className="cursor-pointer"
-        >
+        <DropdownMenuItem disabled={!hasBackup} onClick={onRollbackClick} className="cursor-pointer">
           <RotateCcw className="h-4 w-4 mr-2" />
           Przywróć poprzednią wersję
         </DropdownMenuItem>

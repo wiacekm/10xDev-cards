@@ -1,17 +1,17 @@
 /**
  * useAvailableTags - Hook for fetching active tags
- * 
+ *
  * Fetches the list of active tags from the API for use in
  * tag selection during flashcard generation and editing.
  */
 
-import { useState, useEffect, useCallback } from 'react';
-import type { TagDTO, TagsListResponseDTO } from '../../../types';
-import type { UseAvailableTagsReturn } from '../types';
+import { useState, useEffect, useCallback } from "react";
+import type { TagDTO, TagsListResponseDTO } from "../../../types";
+import type { UseAvailableTagsReturn } from "../types";
 
 /**
  * Hook for fetching available (active) tags
- * 
+ *
  * @returns Tags list state and loading status
  */
 export function useAvailableTags(): UseAvailableTagsReturn {
@@ -27,22 +27,22 @@ export function useAvailableTags(): UseAvailableTagsReturn {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch('/api/tags?is_active=true');
-      
+      const response = await fetch("/api/tags?is_active=true");
+
       if (!response.ok) {
         if (response.status === 401) {
-          window.location.href = '/login';
+          window.location.href = "/login";
           return;
         }
-        throw new Error('Failed to fetch tags');
+        throw new Error("Failed to fetch tags");
       }
 
       const data: TagsListResponseDTO = await response.json();
       setTags(data.tags);
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to fetch tags';
+      const message = err instanceof Error ? err.message : "Failed to fetch tags";
       setError(message);
-      console.error('Error fetching tags:', err);
+      console.error("Error fetching tags:", err);
     } finally {
       setIsLoading(false);
     }

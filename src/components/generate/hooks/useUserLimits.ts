@@ -1,14 +1,14 @@
 /**
  * useUserLimits - Hook for fetching and managing user limits
- * 
+ *
  * Currently uses mock data as the /api/users/me/limits endpoint
  * is not yet implemented. Will be updated to use real API when available.
  */
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import type { UserLimitsDTO } from '../../../types';
-import type { UseUserLimitsReturn } from '../types';
-import { LIMITS_REFRESH_INTERVAL } from '../types';
+import { useState, useEffect, useCallback, useMemo } from "react";
+import type { UserLimitsDTO } from "../../../types";
+import type { UseUserLimitsReturn } from "../types";
+import { LIMITS_REFRESH_INTERVAL } from "../types";
 
 /**
  * Mock data for user limits
@@ -20,7 +20,7 @@ function getMockLimits(): UserLimitsDTO {
   resetAt.setHours(24, 0, 0, 0); // Reset at midnight
 
   return {
-    date: now.toISOString().split('T')[0],
+    date: now.toISOString().split("T")[0],
     tokens: {
       used: 15000,
       limit: 100000,
@@ -37,13 +37,11 @@ function getMockLimits(): UserLimitsDTO {
 
 /**
  * Hook for fetching and managing user daily limits
- * 
+ *
  * @param refreshInterval - Interval in ms for auto-refresh (default: 60000)
  * @returns User limits state and controls
  */
-export function useUserLimits(
-  refreshInterval: number = LIMITS_REFRESH_INTERVAL
-): UseUserLimitsReturn {
+export function useUserLimits(refreshInterval: number = LIMITS_REFRESH_INTERVAL): UseUserLimitsReturn {
   const [limits, setLimits] = useState<UserLimitsDTO | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -70,13 +68,13 @@ export function useUserLimits(
 
       // Simulate network delay for realistic UX
       await new Promise((resolve) => setTimeout(resolve, 300));
-      
+
       const data = getMockLimits();
       setLimits(data);
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to fetch limits';
+      const message = err instanceof Error ? err.message : "Failed to fetch limits";
       setError(message);
-      console.error('Error fetching user limits:', err);
+      console.error("Error fetching user limits:", err);
     } finally {
       setIsLoading(false);
     }

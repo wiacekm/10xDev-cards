@@ -2,9 +2,9 @@
  * LiveCountBadge - Badge showing live count of matching cards for dynamic decks
  */
 
-import { Badge } from '@/components/ui/badge';
-import { Loader2, Hash } from 'lucide-react';
-import type { LiveCountBadgeProps } from './types';
+import { Badge } from "@/components/ui/badge";
+import { Loader2, Hash } from "lucide-react";
+import type { LiveCountBadgeProps } from "./types";
 
 /**
  * Badge displaying live count of matching flashcards
@@ -32,7 +32,7 @@ export function LiveCountBadge({ count, isLoading }: LiveCountBadgeProps) {
     <Badge variant="secondary" className="gap-1">
       <Hash className="h-3 w-3" />
       <span>
-        {count} {count === 1 ? 'karta' : count >= 2 && count <= 4 ? 'karty' : 'kart'}
+        {count} {count === 1 ? "karta" : count >= 2 && count <= 4 ? "karty" : "kart"}
       </span>
     </Badge>
   );

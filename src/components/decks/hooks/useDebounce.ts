@@ -5,7 +5,7 @@
  * has passed since the last change.
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 /**
  * Hook for debouncing a value

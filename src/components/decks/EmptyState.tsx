@@ -2,27 +2,27 @@
  * EmptyState - Component displayed when no decks are found
  */
 
-import { Layers, Search, Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type { EmptyStateProps } from './types';
+import { Layers, Search, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { EmptyStateProps } from "./types";
 
 /**
  * Empty state configuration for different variants
  */
 const EMPTY_STATE_CONFIG = {
-  'no-decks': {
+  "no-decks": {
     icon: Layers,
-    title: 'Brak talii',
-    description: 'Nie masz jeszcze żadnych talii. Utwórz swoją pierwszą talię, aby rozpocząć naukę.',
+    title: "Brak talii",
+    description: "Nie masz jeszcze żadnych talii. Utwórz swoją pierwszą talię, aby rozpocząć naukę.",
     showCTA: true,
-    ctaLabel: 'Utwórz pierwszą talię',
+    ctaLabel: "Utwórz pierwszą talię",
   },
-  'no-results': {
+  "no-results": {
     icon: Search,
-    title: 'Nie znaleziono talii',
-    description: 'Brak talii pasujących do wybranych filtrów. Spróbuj zmienić kryteria wyszukiwania.',
+    title: "Nie znaleziono talii",
+    description: "Brak talii pasujących do wybranych filtrów. Spróbuj zmienić kryteria wyszukiwania.",
     showCTA: false,
-    ctaLabel: '',
+    ctaLabel: "",
   },
 };
 

@@ -5,13 +5,13 @@
  * for the flashcard detail/edit view.
  */
 
-import { useState, useCallback, useEffect, useMemo } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
-import type { FlashcardDetailDTO, UpdateFlashcardCommand, TagDTO, TagsListResponseDTO } from '@/types';
-import type { FlashcardFormState, FlashcardFormErrors, UseFlashcardDetailReturn } from '../types';
-import { FLASHCARD_DETAIL_CONFIG } from '../types';
-import { validateFront, validateBack, validateFlashcardForm } from '@/lib/validation/flashcard-detail.validation';
+import { useState, useCallback, useEffect, useMemo } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import type { FlashcardDetailDTO, UpdateFlashcardCommand, TagDTO, TagsListResponseDTO } from "@/types";
+import type { FlashcardFormState, FlashcardFormErrors, UseFlashcardDetailReturn } from "../types";
+import { FLASHCARD_DETAIL_CONFIG } from "../types";
+import { validateFront, validateBack, validateFlashcardForm } from "@/lib/validation/flashcard-detail.validation";
 
 // ============================================================================
 // API FUNCTIONS
@@ -25,13 +25,13 @@ async function fetchFlashcard(id: string): Promise<FlashcardDetailDTO> {
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
     if (response.status === 404) {
-      throw new Error('Flashcard not found');
+      throw new Error("Flashcard not found");
     }
-    throw new Error('Failed to fetch flashcard');
+    throw new Error("Failed to fetch flashcard");
   }
 
   return response.json();
@@ -40,31 +40,28 @@ async function fetchFlashcard(id: string): Promise<FlashcardDetailDTO> {
 /**
  * Update a flashcard
  */
-async function updateFlashcardApi(
-  id: string,
-  data: UpdateFlashcardCommand
-): Promise<FlashcardDetailDTO> {
+async function updateFlashcardApi(id: string, data: UpdateFlashcardCommand): Promise<FlashcardDetailDTO> {
   const response = await fetch(`/api/flashcards/${id}`, {
-    method: 'PUT',
+    method: "PUT",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
   });
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
     if (response.status === 404) {
-      throw new Error('Flashcard not found');
+      throw new Error("Flashcard not found");
     }
     if (response.status === 422) {
       const error = await response.json();
-      throw new Error(error.error?.message || 'Validation failed');
+      throw new Error(error.error?.message || "Validation failed");
     }
-    throw new Error('Failed to update flashcard');
+    throw new Error("Failed to update flashcard");
   }
 
   return response.json();
@@ -75,18 +72,18 @@ async function updateFlashcardApi(
  */
 async function deleteFlashcardApi(id: string): Promise<void> {
   const response = await fetch(`/api/flashcards/${id}`, {
-    method: 'DELETE',
+    method: "DELETE",
   });
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
     if (response.status === 404) {
-      throw new Error('Flashcard not found');
+      throw new Error("Flashcard not found");
     }
-    throw new Error('Failed to delete flashcard');
+    throw new Error("Failed to delete flashcard");
   }
 }
 
@@ -94,14 +91,14 @@ async function deleteFlashcardApi(id: string): Promise<void> {
  * Fetch available tags
  */
 async function fetchTags(): Promise<TagDTO[]> {
-  const response = await fetch('/api/tags?is_active=true');
+  const response = await fetch("/api/tags?is_active=true");
 
   if (!response.ok) {
     if (response.status === 401) {
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      window.location.href = "/login";
+      throw new Error("Unauthorized");
     }
-    throw new Error('Failed to fetch tags');
+    throw new Error("Failed to fetch tags");
   }
 
   const data: TagsListResponseDTO = await response.json();
@@ -113,8 +110,8 @@ async function fetchTags(): Promise<TagDTO[]> {
 // ============================================================================
 
 export const flashcardDetailQueryKeys = {
-  detail: (id: string) => ['flashcard', id] as const,
-  tags: ['tags', 'active'] as const,
+  detail: (id: string) => ["flashcard", id] as const,
+  tags: ["tags", "active"] as const,
 };
 
 // ============================================================================
@@ -129,7 +126,7 @@ function saveDraftToStorage(flashcardId: string, state: FlashcardFormState): voi
   try {
     localStorage.setItem(getDraftKey(flashcardId), JSON.stringify(state));
   } catch (e) {
-    console.warn('Failed to save draft to localStorage:', e);
+    console.warn("Failed to save draft to localStorage:", e);
   }
 }
 
@@ -140,7 +137,7 @@ function loadDraftFromStorage(flashcardId: string): FlashcardFormState | null {
       return JSON.parse(stored) as FlashcardFormState;
     }
   } catch (e) {
-    console.warn('Failed to load draft from localStorage:', e);
+    console.warn("Failed to load draft from localStorage:", e);
   }
   return null;
 }
@@ -149,7 +146,7 @@ function clearDraftFromStorage(flashcardId: string): void {
   try {
     localStorage.removeItem(getDraftKey(flashcardId));
   } catch (e) {
-    console.warn('Failed to clear draft from localStorage:', e);
+    console.warn("Failed to clear draft from localStorage:", e);
   }
 }
 
@@ -165,8 +162,8 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
 
   // Form state
   const [formState, setFormState] = useState<FlashcardFormState>({
-    front: '',
-    back: '',
+    front: "",
+    back: "",
     tag_ids: [],
     deck_ids: [],
   });
@@ -186,7 +183,7 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
     queryKey: flashcardDetailQueryKeys.detail(flashcardId),
     queryFn: () => fetchFlashcard(flashcardId),
     retry: (failureCount, error) => {
-      if (error instanceof Error && error.message === 'Flashcard not found') {
+      if (error instanceof Error && error.message === "Flashcard not found") {
         return false;
       }
       return failureCount < 2;
@@ -212,7 +209,7 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
       queryClient.setQueryData(flashcardDetailQueryKeys.detail(flashcardId), updatedFlashcard);
 
       // Invalidate flashcards list
-      queryClient.invalidateQueries({ queryKey: ['flashcards'] });
+      queryClient.invalidateQueries({ queryKey: ["flashcards"] });
 
       // Update original state
       const newState: FlashcardFormState = {
@@ -226,10 +223,10 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
       // Clear draft
       clearDraftFromStorage(flashcardId);
 
-      toast.success('Fiszka została zaktualizowana');
+      toast.success("Fiszka została zaktualizowana");
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : 'Nie udało się zaktualizować fiszki');
+      toast.error(error instanceof Error ? error.message : "Nie udało się zaktualizować fiszki");
     },
   });
 
@@ -238,18 +235,18 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
     mutationFn: () => deleteFlashcardApi(flashcardId),
     onSuccess: () => {
       // Invalidate flashcards list
-      queryClient.invalidateQueries({ queryKey: ['flashcards'] });
+      queryClient.invalidateQueries({ queryKey: ["flashcards"] });
 
       // Clear draft
       clearDraftFromStorage(flashcardId);
 
-      toast.success('Fiszka została usunięta');
+      toast.success("Fiszka została usunięta");
 
       // Navigate to library
-      window.location.href = '/app/library';
+      window.location.href = "/app/library";
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : 'Nie udało się usunąć fiszki');
+      toast.error(error instanceof Error ? error.message : "Nie udało się usunąć fiszki");
     },
   });
 
@@ -277,9 +274,9 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
           JSON.stringify(draft.tag_ids) !== JSON.stringify(initialState.tag_ids);
 
         if (draftIsDifferent) {
-          toast.info('Przywrócono niezapisany szkic', {
+          toast.info("Przywrócono niezapisany szkic", {
             action: {
-              label: 'Odrzuć',
+              label: "Odrzuć",
               onClick: () => {
                 setFormState(initialState);
                 clearDraftFromStorage(flashcardId);
@@ -325,21 +322,18 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
   // ========================================================================
 
   // Update a single field
-  const updateField = useCallback(
-    <K extends keyof FlashcardFormState>(field: K, value: FlashcardFormState[K]) => {
-      setFormState((prev) => ({ ...prev, [field]: value }));
+  const updateField = useCallback(<K extends keyof FlashcardFormState>(field: K, value: FlashcardFormState[K]) => {
+    setFormState((prev) => ({ ...prev, [field]: value }));
 
-      // Real-time validation for content fields
-      if (field === 'front') {
-        const error = validateFront(value as string);
-        setErrors((prev) => ({ ...prev, front: error }));
-      } else if (field === 'back') {
-        const error = validateBack(value as string);
-        setErrors((prev) => ({ ...prev, back: error }));
-      }
-    },
-    []
-  );
+    // Real-time validation for content fields
+    if (field === "front") {
+      const error = validateFront(value as string);
+      setErrors((prev) => ({ ...prev, front: error }));
+    } else if (field === "back") {
+      const error = validateBack(value as string);
+      setErrors((prev) => ({ ...prev, back: error }));
+    }
+  }, []);
 
   // Reset form to original state
   const resetForm = useCallback(() => {
@@ -370,7 +364,7 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
   // Save flashcard
   const saveFlashcard = useCallback(async (): Promise<void> => {
     if (!validateForm()) {
-      toast.error('Popraw błędy w formularzu');
+      toast.error("Popraw błędy w formularzu");
       return;
     }
 
@@ -382,16 +376,13 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
     if (originalState && formState.back !== originalState.back) {
       updateData.back = formState.back;
     }
-    if (
-      originalState &&
-      JSON.stringify(formState.tag_ids.sort()) !== JSON.stringify(originalState.tag_ids.sort())
-    ) {
+    if (originalState && JSON.stringify(formState.tag_ids.sort()) !== JSON.stringify(originalState.tag_ids.sort())) {
       updateData.tag_ids = formState.tag_ids;
     }
 
     // Only call API if there are changes
     if (Object.keys(updateData).length === 0) {
-      toast.info('Brak zmian do zapisania');
+      toast.info("Brak zmian do zapisania");
       return;
     }
 
@@ -406,7 +397,7 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
   // Rollback flashcard (placeholder - endpoint not implemented)
   const rollbackFlashcard = useCallback(async (): Promise<void> => {
     // TODO: Implement when POST /api/flashcards/:id/rollback endpoint is available
-    toast.error('Funkcja przywracania poprzedniej wersji nie jest jeszcze dostępna');
+    toast.error("Funkcja przywracania poprzedniej wersji nie jest jeszcze dostępna");
   }, []);
 
   // ========================================================================
