@@ -1,12 +1,12 @@
-import { test as base, expect } from '@playwright/test';
-import { LoginPage } from '../page-objects/LoginPage';
+import { test as base, expect } from "@playwright/test";
+import { LoginPage } from "../page-objects/LoginPage";
 
 /**
  * Test credentials - should match your test database
  */
 export const TEST_USER = {
-  email: 'test@example.com',
-  password: 'TestPassword123!',
+  email: "test@example.com",
+  password: "TestPassword123!",
 };
 
 /**
@@ -26,10 +26,10 @@ export const test = base.extend<{
     const loginPage = new LoginPage(page);
     await loginPage.goto();
     await loginPage.login(TEST_USER.email, TEST_USER.password);
-    
+
     // Wait for redirect to dashboard or home
     await page.waitForURL(/\/(app\/dashboard|app)/);
-    
+
     await use();
   },
 });

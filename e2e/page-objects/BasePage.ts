@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator } from "@playwright/test";
 
 /**
  * Base Page Object with common functionality
@@ -13,7 +13,7 @@ export class BasePage {
   /**
    * Navigate to a specific path
    */
-  async goto(path: string = '/') {
+  async goto(path = "/") {
     await this.page.goto(path);
   }
 
@@ -21,7 +21,7 @@ export class BasePage {
    * Wait for page to be fully loaded
    */
   async waitForPageLoad() {
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState("networkidle");
   }
 
   /**
@@ -34,7 +34,7 @@ export class BasePage {
   /**
    * Get element by role
    */
-  getByRole(role: Parameters<Page['getByRole']>[0], options?: Parameters<Page['getByRole']>[1]): Locator {
+  getByRole(role: Parameters<Page["getByRole"]>[0], options?: Parameters<Page["getByRole"]>[1]): Locator {
     return this.page.getByRole(role, options);
   }
 

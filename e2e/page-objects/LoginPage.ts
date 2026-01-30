@@ -1,5 +1,5 @@
-import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { Page } from "@playwright/test";
+import { BasePage } from "./BasePage";
 
 /**
  * Page Object for Login page
@@ -13,7 +13,7 @@ export class LoginPage extends BasePage {
    * Navigate to login page
    */
   async goto() {
-    await super.goto('/login');
+    await super.goto("/login");
   }
 
   /**
@@ -34,14 +34,14 @@ export class LoginPage extends BasePage {
    * Get login button
    */
   get loginButton() {
-    return this.getByRole('button', { name: /log in|sign in/i });
+    return this.getByRole("button", { name: /log in|sign in/i });
   }
 
   /**
    * Get register link
    */
   get registerLink() {
-    return this.getByRole('link', { name: /register|sign up/i });
+    return this.getByRole("link", { name: /register|sign up/i });
   }
 
   /**
@@ -57,13 +57,13 @@ export class LoginPage extends BasePage {
    * Check if error message is displayed
    */
   async hasErrorMessage() {
-    return await this.page.getByRole('alert').isVisible();
+    return await this.page.getByRole("alert").isVisible();
   }
 
   /**
    * Get error message text
    */
   async getErrorMessage() {
-    return await this.page.getByRole('alert').textContent();
+    return await this.page.getByRole("alert").textContent();
   }
 }
