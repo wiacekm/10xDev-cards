@@ -1,0 +1,25 @@
+---
+/**
+ * Strona rejestracji – tylko gdy OAuth wyłączony.
+ * Zgodnie z auth-spec §1.2.3: redirect do /login gdy ENABLE_GOOGLE_OAUTH; PublicLayout, RegisterForm.
+ */
+import PublicLayout from "../layouts/PublicLayout.astro";
+import { RegisterForm } from "../components/auth";
+
+const enableGoogleOAuth = import.meta.env.ENABLE_GOOGLE_OAUTH === "true";
+if (enableGoogleOAuth) {
+  return Astro.redirect("/login");
+}
+---
+
+<PublicLayout title="Zarejestruj się - 10xCards">
+  <div class="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+    <div class="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-sm">
+      <h1 class="text-center text-2xl font-semibold text-foreground">Zarejestruj się</h1>
+      <p class="mt-2 text-center text-muted-foreground">Utwórz konto aby zacząć tworzyć fiszki z AI</p>
+      <div class="mt-6">
+        <RegisterForm client:load />
+      </div>
+    </div>
+  </div>
+</PublicLayout>

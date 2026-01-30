@@ -17,6 +17,8 @@ interface ImportMetaEnv {
   readonly OPENROUTER_API_KEY: string;
   /** Optional: AI model for flashcard generation (default: openai/gpt-4o-mini) */
   readonly AI_MODEL?: string;
+  /** Optional: enable Google OAuth on login page (default: false) */
+  readonly ENABLE_GOOGLE_OAUTH?: string;
 }
 
 interface ImportMeta {

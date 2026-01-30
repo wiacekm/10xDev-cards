@@ -1,0 +1,21 @@
+---
+/**
+ * OAuth callback – powrót z Google OAuth.
+ * Frontend: komunikat "Logowanie...". Backend (exchangeCodeForSession, redirect) – wdrożenie później.
+ * Zgodnie z auth-spec §1.2.3: docelowo wymiana code na session i redirect do /app/dashboard.
+ */
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Logowanie... | 10xCards</title>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-background">
+    <p class="text-muted-foreground">Logowanie...</p>
+  </body>
+</html>
