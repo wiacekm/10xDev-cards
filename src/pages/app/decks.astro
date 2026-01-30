@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { DecksList } from '../../components/decks';
+
+export const prerender = false;
+---
+
+<Layout title="Moje Talie | 10xCards">
+  <main class="min-h-screen bg-background">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+      <DecksList client:load />
+    </div>
+  </main>
+</Layout>
