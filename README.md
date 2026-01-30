@@ -42,6 +42,9 @@ The MVP focuses on:
 - **AI**: OpenRouter (`OPENROUTER_API_KEY`)
 - **Hosting/infra**: DigitalOcean (Docker image deployment)
 - **Tooling**: ESLint + Prettier + Husky + lint-staged
+- **Testing**:
+  - **Unit & integration**: [Vitest](https://vitest.dev/) (Vite-native, ESM, TypeScript, watch mode, coverage v8/istanbul); mocks: `vi.fn()` / `vi.mock()`, [MSW](https://mswjs.io/) (Mock Service Worker) for API/OpenRouter
+  - **E2E**: [Playwright](https://playwright.dev/) (Chromium/Firefox/WebKit), tests against `astro dev` or `astro preview`; auth via storage state, parallel projects
 
 ### High-level architecture
 
@@ -104,6 +107,7 @@ npm run preview
 - **`npm run lint`**: run ESLint across the repo
 - **`npm run lint:fix`**: run ESLint with auto-fixes
 - **`npm run format`**: format files with Prettier
+- **Testing** (see `.ai/test-plan.md`): `npm run test` (all), `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run test:coverage` (when configured)
 
 ## Project scope
 
