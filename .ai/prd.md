@@ -86,11 +86,25 @@ Manualne tworzenie wysokiej jakości fiszek jest czasochłonne, co obniża chę�
 
 ## 6) User stories
 
+### Ogólne historyjki
 * Jako użytkownik wklejam tekst i dostaję paczkę fiszek AI.
 * Jako użytkownik akceptuję/odrzucam fiszki i edytuję wybrane.
 * Jako użytkownik uczę się codziennie w krótkiej sesji.
 * Jako użytkownik wyszukuję fiszki po pytaniu i tagach.
-* Jako użytkownik mogę usunąć swoje konto i dane.
+
+### Bezpieczny dostęp i uwierzytelnianie:
+  * Tytuł: Bezpieczne logowanie użuytkownika
+  * Opis: Jako użytkownik chce mieć możliwość bezpiczenego logowania się do aplikacji, aby nikt nie był w stanie korzystać z moich fishek i generowac ich treści w oparciu o moje tokeny
+  * Kryteria akceptacji:
+    - Użytkownik MOŻE poruszać sie po aplikacji w trybie przeglądu
+    - Użytkownik NIE MOŻE generować fishek bez zalogowania
+    - Użytkownik NIE MOŻE tworzyć talii fishek bez zalogowania
+    - Użytkownik NIE MOŻE modyfikować fishek bez zalogowania
+    - Użytkownik NIE MOŻE tworzyć tagów bez zalogowania
+    - Użytkownik NIE MOŻE uruchamiać sesji uczyeńia bez zalogowania
+    - Logowanie i rejestracja odbywają się na dedytkowanych stronach.
+    - Odzyskiwania hasła powinno być możliwe
+    - Usuwanie użytkownika powinno być możliwe.
 
 ---
 
@@ -118,8 +132,7 @@ Manualne tworzenie wysokiej jakości fiszek jest czasochłonne, co obniża chę�
 
 ### FR-1 Auth
 
-* OAuth Google
-* Sesja z TTL
+* Supabase Auth
 
 ---
 
