@@ -1,10 +1,15 @@
 ---
 /**
  * Strona rejestracji – tylko gdy OAuth wyłączony.
- * Zgodnie z auth-spec §1.2.3: redirect do /login gdy ENABLE_GOOGLE_OAUTH; PublicLayout, RegisterForm.
+ * Redirect do dashboard gdy użytkownik już zalogowany; redirect do /login gdy OAuth włączony.
  */
 import PublicLayout from "../layouts/PublicLayout.astro";
 import { RegisterForm } from "../components/auth";
+
+const user = Astro.locals.user;
+if (user) {
+  return Astro.redirect("/app/dashboard");
+}
 
 const enableGoogleOAuth = import.meta.env.ENABLE_GOOGLE_OAUTH === "true";
 if (enableGoogleOAuth) {
@@ -18,7 +23,7 @@ if (enableGoogleOAuth) {
       <h1 class="text-center text-2xl font-semibold text-foreground">Zarejestruj się</h1>
       <p class="mt-2 text-center text-muted-foreground">Utwórz konto aby zacząć tworzyć fiszki z AI</p>
       <div class="mt-6">
-        <RegisterForm client:load />
+        <RegisterForm client:only="react" />
       </div>
     </div>
   </div>

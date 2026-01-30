@@ -4,6 +4,7 @@
  * Zgodnie z auth-spec: skip link, semantic HTML (main), bez sidebaru.
  */
 import "../styles/global.css";
+import { ToasterPublic } from "../components/auth/ToasterPublic";
 
 interface Props {
   title?: string;
@@ -23,6 +24,7 @@ const pageTitle = title ? `${title} | 10xCards` : "10xCards";
     <title>{pageTitle}</title>
   </head>
   <body>
+    <ToasterPublic client:only="react" />
     <a
       href="#main-content"
       class="skip-link fixed left-4 top-4 z-50 -translate-y-16 rounded-md bg-primary px-4 py-2 text-primary-foreground transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ring"

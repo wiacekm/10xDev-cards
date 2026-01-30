@@ -1,13 +1,13 @@
 /**
  * LoginForm – formularz logowania: Google OAuth lub email/hasło.
- * Zgodnie z auth-spec §1.2.2: obsługa ENABLE_GOOGLE_OAUTH, POST /api/auth/login, toast dla błędów.
+ * Nie importuje supabase.client (SUPABASE_URL nie jest dostępny w przeglądarce).
+ * Google OAuth: przekierowanie na GET /api/auth/oauth/google.
  */
 import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Toaster, toast } from "sonner";
-import { supabaseClient } from "@/db/supabase.client";
+import { toast } from "sonner";
 
 interface LoginFormProps {
   enableGoogleOAuth: boolean;
@@ -23,22 +23,9 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleGoogleLogin = useCallback(async () => {
+  const handleGoogleLogin = useCallback(() => {
     setIsLoading(true);
-    try {
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (error) throw error;
-    } catch (error) {
-      toast.error("Błąd logowania", {
-        description: getErrorMessage(error),
-      });
-      setIsLoading(false);
-    }
+    window.location.href = "/api/auth/oauth/google";
   }, []);
 
   const handleEmailLogin = useCallback(
@@ -50,6 +37,7 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),
+          credentials: "include",
         });
 
         const data = await response.json().catch(() => ({}));
@@ -71,7 +59,6 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
 
   return (
     <div className="space-y-4">
-      <Toaster position="bottom-right" richColors />
       {enableGoogleOAuth ? (
         <Button
           type="button"

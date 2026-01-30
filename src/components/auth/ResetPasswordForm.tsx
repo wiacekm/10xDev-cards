@@ -6,7 +6,7 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
@@ -27,6 +27,7 @@ export function ResetPasswordForm() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email }),
+          credentials: "include",
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
@@ -47,9 +48,7 @@ export function ResetPasswordForm() {
     return (
       <div className="space-y-4 text-center">
         <Toaster position="bottom-right" richColors />
-        <p className="text-green-600 dark:text-green-400">
-          Email z linkiem resetującym został wysłany!
-        </p>
+        <p className="text-green-600 dark:text-green-400">Email z linkiem resetującym został wysłany!</p>
         <Button type="button" onClick={() => (window.location.href = "/login")} className="mt-4">
           Wróć do logowania
         </Button>
@@ -59,7 +58,6 @@ export function ResetPasswordForm() {
 
   return (
     <div className="space-y-4">
-      <Toaster position="bottom-right" richColors />
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="reset-email">Adres email</Label>

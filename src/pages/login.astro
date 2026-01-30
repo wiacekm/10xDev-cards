@@ -1,11 +1,15 @@
 ---
 /**
  * Strona logowania – Google OAuth lub email/hasło.
- * Zgodnie z auth-spec §1.2.2: PublicLayout, LoginForm, centered-card, privacy note.
- * Redirect gdy użytkownik zalogowany (Astro.locals.user) – włączone po wdrożeniu backendu.
+ * Redirect do dashboard gdy użytkownik już zalogowany.
  */
 import PublicLayout from "../layouts/PublicLayout.astro";
 import { LoginForm } from "../components/auth";
+
+const user = Astro.locals.user;
+if (user) {
+  return Astro.redirect("/app/dashboard");
+}
 
 const enableGoogleOAuth = import.meta.env.ENABLE_GOOGLE_OAUTH === "true";
 ---
@@ -15,7 +19,7 @@ const enableGoogleOAuth = import.meta.env.ENABLE_GOOGLE_OAUTH === "true";
     <div class="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-sm">
       <h1 class="text-center text-2xl font-semibold text-foreground">Zaloguj się do 10xCards</h1>
       <div class="mt-6">
-        <LoginForm client:load enableGoogleOAuth={enableGoogleOAuth} />
+        <LoginForm client:only="react" enableGoogleOAuth={enableGoogleOAuth} />
       </div>
       <p class="mt-6 text-center text-sm text-muted-foreground">Nigdy nie udostępniamy Twoich danych</p>
     </div>
