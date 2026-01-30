@@ -39,6 +39,11 @@ const pathParamsSchema = z.object({
 
 /**
  * Creates a standardized error response object for API errors.
+ *
+ * @param code - Error code (e.g. UNAUTHORIZED, VALIDATION_ERROR)
+ * @param message - Human-readable error message
+ * @param details - Optional details (e.g. field, value for validation errors)
+ * @returns ErrorResponse conforming to API error format
  */
 function createErrorResponse(code: string, message: string, details?: Record<string, unknown>): ErrorResponse {
   return {
@@ -53,6 +58,10 @@ function createErrorResponse(code: string, message: string, details?: Record<str
 
 /**
  * Creates a JSON Response with proper Content-Type header.
+ *
+ * @param body - Response body (will be JSON.stringify'd)
+ * @param status - HTTP status code
+ * @returns Response with application/json Content-Type
  */
 function jsonResponse(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
@@ -72,9 +81,12 @@ export const prerender = false;
 /**
  * DELETE /api/decks/:id/cards/:card_id
  *
- * Removes a single card from a manual deck.
- * Validates deck ownership, deck type (manual only), card existence,
- * and card-deck association before deleting.
+ * Removes a single card from a manual deck. Validates deck ownership (RLS),
+ * deck type (manual only), card existence, and card-deck association before
+ * deleting the association. Returns updated card count on success.
+ *
+ * @param context - Astro API route context (locals.supabase, params)
+ * @returns 200 with RemoveCardFromDeckResponseDTO, or 4xx/5xx with ErrorResponse
  */
 export const DELETE: APIRoute = async (context) => {
   const supabase = context.locals.supabase;
@@ -123,6 +135,7 @@ export const DELETE: APIRoute = async (context) => {
     };
     return jsonResponse(response, 200);
   } catch (error) {
+    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[DELETE /api/decks/:id/cards/:card_id] Unexpected error:", error);
     return jsonResponse(createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred"), 500);
   }

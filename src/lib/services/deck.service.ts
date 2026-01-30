@@ -185,11 +185,12 @@ export const deckService = new DeckService();
 // ============================================================================
 
 /**
- * Determines if a deck is manual or dynamic based on name prefix and description.
- * Dynamic decks use "🔍 " prefix and store filter config in description JSON.
+ * Determines deck type from name and description.
+ * Dynamic decks use "🔍 " prefix and store filter config (tag_ids) in description JSON.
+ * Ambiguous or invalid description is treated as manual.
  *
- * @param deck - Deck row with name and description
- * @returns 'dynamic' or 'manual'
+ * @param deck - Object with name and description (from decks table)
+ * @returns 'dynamic' if 🔍 prefix and valid filter in description, otherwise 'manual'
  */
 function determineDeckType(deck: { name: string; description: string | null }): DeckType {
   if (!deck.name.startsWith("🔍 ")) {
@@ -211,11 +212,14 @@ function determineDeckType(deck: { name: string; description: string | null }): 
 /**
  * Removes a card from a manual deck by deleting the card_decks association.
  * Only works with manual decks; dynamic decks cannot have cards manually removed.
+ * Authorization is enforced via RLS (deck and card must belong to authenticated user).
  *
  * @param supabase - Supabase client (user context from RLS)
  * @param deckId - UUID of the deck
  * @param cardId - UUID of the card to remove
- * @returns RemoveCardFromDeckResult with success and cardCount or error
+ * @returns RemoveCardFromDeckResult with success and cardCount, or error with code/status
+ *          (DECK_NOT_FOUND 404, INVALID_DECK_TYPE 400, CARD_NOT_FOUND 404,
+ *           ASSOCIATION_NOT_FOUND 404, INTERNAL_SERVER_ERROR 500)
  */
 export async function removeCardFromDeck(
   supabase: SupabaseClient,
@@ -300,6 +304,7 @@ export async function removeCardFromDeck(
   const { error: deleteError } = await supabase.from("card_decks").delete().eq("deck_id", deckId).eq("card_id", cardId);
 
   if (deleteError) {
+    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[removeCardFromDeck] Failed to remove card from deck:", deleteError);
     return {
       success: false,
@@ -319,6 +324,7 @@ export async function removeCardFromDeck(
     .eq("deck_id", deckId);
 
   if (countError) {
+    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[removeCardFromDeck] Failed to count cards:", countError);
   }
 
