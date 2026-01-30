@@ -1,14 +1,12 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import AppLayout from "../../layouts/AppLayout.astro";
 import { FlashcardsLibrary } from "../../components/library";
 
 export const prerender = false;
 ---
 
-<Layout title="Moja Biblioteka | 10xCards">
-  <main class="min-h-screen bg-background">
-    <div class="container mx-auto px-4 py-8 max-w-7xl">
-      <FlashcardsLibrary client:load />
-    </div>
-  </main>
-</Layout>
+<AppLayout title="Moja Biblioteka">
+  <div class="container mx-auto max-w-7xl">
+    <FlashcardsLibrary client:load />
+  </div>
+</AppLayout>

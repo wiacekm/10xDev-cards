@@ -1,14 +1,12 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import AppLayout from "../../layouts/AppLayout.astro";
 import { Dashboard as DashboardView } from "../../components/dashboard";
 
 export const prerender = false;
 ---
 
-<Layout title="Dashboard | 10xCards">
-  <main class="min-h-screen bg-background">
-    <div class="container mx-auto px-4 py-8 max-w-7xl">
-      <DashboardView client:load />
-    </div>
-  </main>
-</Layout>
+<AppLayout title="Dashboard">
+  <div class="container mx-auto max-w-7xl">
+    <DashboardView client:load />
+  </div>
+</AppLayout>

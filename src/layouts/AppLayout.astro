@@ -1,0 +1,143 @@
+---
+/**
+ * AppLayout – layout for authenticated routes (/app/*)
+ * Structure: Sidebar (nav) + TopBar (breadcrumbs, limits, user menu) + main content
+ * @see .ai/ui-plan.md section 5.1 AppLayout.astro
+ */
+import "../styles/global.css";
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { title, breadcrumbs = [] } = Astro.props;
+const pageTitle = title ? `${title} | 10xCards` : "10xCards";
+const pathname = Astro.url.pathname;
+const isDashboard = pathname === "/app/dashboard" || pathname === "/app/";
+const isGenerate = pathname === "/app/generate";
+const isLibrary = pathname.startsWith("/app/library");
+const isDecks = pathname.startsWith("/app/decks");
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <div class="flex h-screen bg-background">
+      <!-- Sidebar: primary nav (Desktop ≥1024px: persistent 240px) -->
+      <aside
+        class="hidden lg:flex lg:w-60 lg:flex-col lg:border-r lg:border-border lg:bg-card"
+        aria-label="Główna nawigacja"
+      >
+        <div class="flex h-14 items-center border-b border-border px-4">
+          <a href="/app/dashboard" class="font-semibold text-foreground hover:text-primary">
+            10xCards
+          </a>
+        </div>
+        <nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Nawigacja aplikacji">
+          <a
+            href="/app/dashboard"
+            class={`rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground ${isDashboard ? "bg-primary/10 text-primary border-l-2 border-primary" : "text-muted-foreground"}`}
+            aria-current={isDashboard ? "page" : undefined}
+          >
+            Dashboard
+          </a>
+          <a
+            href="/app/generate"
+            class={`rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground ${isGenerate ? "bg-primary/10 text-primary border-l-2 border-primary" : "text-muted-foreground"}`}
+            aria-current={isGenerate ? "page" : undefined}
+          >
+            Generuj fiszki
+          </a>
+          <a
+            href="/app/library"
+            class={`rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground ${isLibrary ? "bg-primary/10 text-primary border-l-2 border-primary" : "text-muted-foreground"}`}
+            aria-current={isLibrary ? "page" : undefined}
+          >
+            Biblioteka
+          </a>
+          <a
+            href="/app/decks"
+            class={`rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground ${isDecks ? "bg-primary/10 text-primary border-l-2 border-primary" : "text-muted-foreground"}`}
+            aria-current={isDecks ? "page" : undefined}
+          >
+            Talie
+          </a>
+        </nav>
+        <div class="border-t border-border p-3">
+          <a
+            href="/api/auth/logout"
+            class="block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+          >
+            Wyloguj
+          </a>
+        </div>
+      </aside>
+
+      <div class="flex flex-1 flex-col min-w-0">
+        <!-- TopBar: breadcrumbs (optional) + user area -->
+        <header class="flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4">
+          <div class="flex items-center gap-2 text-sm text-muted-foreground">
+            {breadcrumbs.length > 0 ? (
+              <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+                {breadcrumbs.map((item, i) => (
+                  <span class="flex items-center gap-2">
+                    {i > 0 ? <span aria-hidden="true">/</span> : null}
+                    {item.href ? (
+                      <a href={item.href} class="hover:text-foreground">
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span class="font-medium text-foreground">{item.label}</span>
+                    )}
+                  </span>
+                ))}
+              </nav>
+            ) : (
+              <span class="text-muted-foreground">{title}</span>
+            )}
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="/app/usage"
+              class="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            >
+              Użycie
+            </a>
+            <a
+              href="/api/auth/logout"
+              class="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            >
+              Wyloguj
+            </a>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-auto p-6">
+          <slot />
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

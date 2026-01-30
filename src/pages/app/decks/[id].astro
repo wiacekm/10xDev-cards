@@ -1,5 +1,5 @@
 ---
-import Layout from "../../../layouts/Layout.astro";
+import AppLayout from "../../../layouts/AppLayout.astro";
 import { DeckDetail } from "../../../components/deck-detail";
 
 export const prerender = false;
@@ -13,12 +13,15 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9
 if (!id || !UUID_REGEX.test(id)) {
   return Astro.redirect("/app/decks?error=invalid_id");
 }
+
+const breadcrumbs = [
+  { label: "Talie", href: "/app/decks" },
+  { label: "Szczegóły talii" },
+];
 ---
 
-<Layout title="Szczegóły Talii | 10xCards">
-  <main class="min-h-screen bg-background">
-    <div class="container mx-auto px-4 py-8 max-w-6xl">
-      <DeckDetail client:load deckId={id} />
-    </div>
-  </main>
-</Layout>
+<AppLayout title="Szczegóły talii" breadcrumbs={breadcrumbs}>
+  <div class="container mx-auto max-w-6xl">
+    <DeckDetail client:load deckId={id} />
+  </div>
+</AppLayout>
