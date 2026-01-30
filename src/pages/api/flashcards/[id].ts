@@ -38,10 +38,27 @@
  * @returns 500 Internal Server Error - Unexpected error occurred
  */
 
+/**
+ * DELETE /api/flashcards/:id
+ *
+ * Soft deletes a flashcard by setting is_archived to true.
+ * The flashcard data is preserved for potential recovery.
+ * Also removes the flashcard from all deck associations.
+ *
+ * NOTE: Authentication is temporarily disabled. Uses DEFAULT_USER_ID.
+ *
+ * @param id - UUID v4 identifier of the flashcard (path parameter)
+ *
+ * @returns 200 OK - Success response with message
+ * @returns 400 Bad Request - Invalid UUID format
+ * @returns 404 Not Found - Flashcard not found or not owned by user
+ * @returns 500 Internal Server Error - Unexpected error occurred
+ */
+
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { DEFAULT_USER_ID } from '@/db/supabase.client';
-import { getFlashcardById, updateFlashcard } from '@/lib/services/flashcard.service';
+import { getFlashcardById, updateFlashcard, deleteFlashcard } from '@/lib/services/flashcard.service';
 import { GetFlashcardParamsSchema, UpdateFlashcardSchema } from '@/lib/validation/flashcard.validation';
 import { FlashcardNotFoundError, TagsNotFoundError, TransactionError } from '@/lib/errors';
 import type { ErrorResponse } from '@/types';
@@ -321,6 +338,111 @@ export const PUT: APIRoute = async (context) => {
 
     // Log and return unexpected errors
     console.error("[PUT /api/flashcards/:id] Unexpected error:", {
+      error: error instanceof Error ? error.message : "Unknown error",
+      stack: error instanceof Error ? error.stack : undefined,
+      timestamp: new Date().toISOString(),
+    });
+
+    return jsonResponse(
+      createErrorResponse(
+        "INTERNAL_ERROR",
+        "An unexpected error occurred. Please try again later."
+      ),
+      500
+    );
+  }
+};
+
+// ============================================================================
+// DELETE HANDLER - Soft Delete Flashcard
+// ============================================================================
+
+export const DELETE: APIRoute = async (context) => {
+  try {
+    // Get supabase client from context.locals
+    const supabase = context.locals.supabase;
+
+    // ========================================================================
+    // Step 1: Get User ID
+    // ========================================================================
+    // NOTE: Using DEFAULT_USER_ID until authentication is fully implemented
+    const userId = DEFAULT_USER_ID;
+
+    // ========================================================================
+    // Step 2: Validate Path Parameters
+    // ========================================================================
+    const flashcardId = context.params.id;
+
+    const paramsResult = GetFlashcardParamsSchema.safeParse({ id: flashcardId });
+
+    if (!paramsResult.success) {
+      return jsonResponse(
+        createErrorResponse("BAD_REQUEST", "Invalid flashcard ID format", {
+          validation_errors: paramsResult.error.flatten().fieldErrors,
+        }),
+        400
+      );
+    }
+
+    // ========================================================================
+    // Step 3: Delete Flashcard via Service
+    // ========================================================================
+    const result = await deleteFlashcard(
+      supabase,
+      userId,
+      paramsResult.data.id
+    );
+
+    // ========================================================================
+    // Step 4: Return Success Response (200 OK)
+    // ========================================================================
+    return jsonResponse(result, 200);
+
+  } catch (error) {
+    // ========================================================================
+    // Error Handling
+    // ========================================================================
+
+    // Handle flashcard not found (404 Not Found)
+    if (error instanceof FlashcardNotFoundError) {
+      return jsonResponse(
+        createErrorResponse(
+          "NOT_FOUND",
+          "Flashcard not found"
+        ),
+        404
+      );
+    }
+
+    // Handle transaction errors (500 Internal Server Error)
+    if (error instanceof TransactionError) {
+      console.error("[DELETE /api/flashcards/:id] Transaction error:", {
+        error: error.message,
+        originalError: error.originalError,
+        timestamp: new Date().toISOString(),
+      });
+
+      return jsonResponse(
+        createErrorResponse(
+          "INTERNAL_ERROR",
+          "Failed to delete flashcard"
+        ),
+        500
+      );
+    }
+
+    // Handle Zod validation errors (safety net)
+    if (error instanceof z.ZodError) {
+      return jsonResponse(
+        createErrorResponse("VALIDATION_ERROR", "Invalid request", {
+          validation_errors: error.flatten().fieldErrors,
+        }),
+        400
+      );
+    }
+
+    // Log and return unexpected errors
+    console.error("[DELETE /api/flashcards/:id] Unexpected error:", {
       error: error instanceof Error ? error.message : "Unknown error",
       stack: error instanceof Error ? error.stack : undefined,
       timestamp: new Date().toISOString(),

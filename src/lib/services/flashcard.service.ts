@@ -747,3 +747,88 @@ export async function listFlashcards(
     pagination,
   };
 }
+
+// ============================================================================
+// DELETE FLASHCARD (SOFT DELETE)
+// ============================================================================
+
+/**
+ * Soft deletes a flashcard by setting is_archived to true.
+ *
+ * Features:
+ * - Validates ownership before deletion
+ * - Performs soft delete (sets is_archived = true) instead of hard delete
+ * - Preserves data for potential recovery
+ * - Also removes flashcard from all decks (card_decks associations)
+ *
+ * @param supabase - The Supabase client instance from context.locals
+ * @param userId - The authenticated user's ID
+ * @param flashcardId - UUID of the flashcard to delete
+ * @returns Promise with success message
+ * @throws FlashcardNotFoundError if flashcard doesn't exist or doesn't belong to user
+ * @throws TransactionError if database operation fails
+ *
+ * @example
+ * ```typescript
+ * await deleteFlashcard(supabase, userId, "flashcard-uuid");
+ * ```
+ */
+export async function deleteFlashcard(
+  supabase: SupabaseClient,
+  userId: string,
+  flashcardId: string
+): Promise<{ success: true; message: string }> {
+  // Step 1: Check if flashcard exists and belongs to user (including already archived)
+  const { data: existingCard, error: fetchError } = await supabase
+    .from("flashcards")
+    .select("id, is_archived")
+    .eq("id", flashcardId)
+    .eq("user_id", userId)
+    .single();
+
+  if (fetchError || !existingCard) {
+    throw new FlashcardNotFoundError(flashcardId);
+  }
+
+  // Step 2: If already archived, return success (idempotent operation)
+  if (existingCard.is_archived) {
+    return {
+      success: true,
+      message: "Flashcard already deleted",
+    };
+  }
+
+  // Step 3: Soft delete - set is_archived to true
+  const { error: updateError } = await supabase
+    .from("flashcards")
+    .update({
+      is_archived: true,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", flashcardId)
+    .eq("user_id", userId);
+
+  if (updateError) {
+    throw new TransactionError(`Failed to delete flashcard: ${updateError.message}`, updateError);
+  }
+
+  // Step 4: Remove from all decks (optional cleanup)
+  const { error: deckRemoveError } = await supabase
+    .from("card_decks")
+    .delete()
+    .eq("card_id", flashcardId);
+
+  if (deckRemoveError) {
+    // Log but don't throw - the main operation succeeded
+    console.warn("[FlashcardService.deleteFlashcard] Failed to remove deck associations:", {
+      flashcardId,
+      error: deckRemoveError.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  return {
+    success: true,
+    message: "Flashcard deleted successfully",
+  };
+}
