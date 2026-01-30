@@ -2,11 +2,11 @@
  * AI Generation Service
  *
  * Service for generating flashcards using OpenRouter.ai API.
- * Handles prompt construction, API communication, and response parsing.
+ * Uses OpenRouterService for API communication.
  *
  * Key features:
  * - Structured prompt generation for flashcard creation
- * - OpenRouter.ai API integration with timeout handling
+ * - OpenRouter.ai API integration via OpenRouterService
  * - JSON response parsing and validation
  * - Source metadata extraction for anti-hallucination validation
  * - Error handling with specific error types
@@ -15,25 +15,15 @@
 import type { GeneratedCardDTO, TagReference } from "@/types";
 import { AIServiceError, AIServiceTimeoutError } from "@/lib/errors";
 import type { SupportedLanguage } from "@/lib/validation/flashcard.validation";
-
-// ============================================================================
-// CONSTANTS
-// ============================================================================
-
-/**
- * Request timeout in milliseconds.
- */
-const REQUEST_TIMEOUT_MS = 45_000;
-
-/**
- * Default AI model to use for generation.
- */
-const DEFAULT_AI_MODEL = "openai/gpt-4o-mini";
-
-/**
- * OpenRouter API base URL.
- */
-const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+import {
+  OpenRouterService,
+  OpenRouterTimeoutError,
+  OpenRouterAuthError,
+  OpenRouterPaymentError,
+  OpenRouterRateLimitError,
+  OpenRouterServiceError,
+  isOpenRouterError,
+} from "./openrouter.service";
 
 // ============================================================================
 // TYPES
@@ -75,22 +65,6 @@ interface AICardResponse {
  */
 interface AIResponse {
   cards: AICardResponse[];
-}
-
-/**
- * OpenRouter API response structure.
- */
-interface OpenRouterResponse {
-  choices: {
-    message: {
-      content: string;
-    };
-  }[];
-  usage?: {
-    total_tokens: number;
-    prompt_tokens: number;
-    completion_tokens: number;
-  };
 }
 
 // ============================================================================
@@ -183,91 +157,65 @@ Remember to:
 }
 
 // ============================================================================
-// API COMMUNICATION
+// OPENROUTER SERVICE INSTANCE
 // ============================================================================
 
 /**
- * Calls the OpenRouter API with timeout handling.
- *
- * @param apiKey - OpenRouter API key
- * @param model - AI model identifier
- * @param systemPrompt - System prompt for the AI
- * @param userPrompt - User prompt with input text
- * @returns OpenRouter API response
- * @throws AIServiceTimeoutError if request times out
- * @throws AIServiceError if API returns an error
+ * Creates OpenRouterService instance with environment configuration.
+ * Lazy initialization to avoid errors when environment variables are not yet loaded.
  */
-async function callOpenRouterAPI(
-  apiKey: string,
-  model: string,
-  systemPrompt: string,
-  userPrompt: string
-): Promise<OpenRouterResponse> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+function getOpenRouterService(): OpenRouterService {
+  const apiKey = import.meta.env.OPENROUTER_API_KEY;
+  if (!apiKey) {
+    throw new AIServiceError("AI service not configured: missing OPENROUTER_API_KEY");
+  }
 
-  try {
-    const response = await fetch(OPENROUTER_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-        "HTTP-Referer": "https://10xcards.app",
-        "X-Title": "10xCards Flashcard Generator",
-      },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.7,
-        max_tokens: 4096,
-      }),
-      signal: controller.signal,
-    });
+  const model = import.meta.env.AI_MODEL || "openai/gpt-4o-mini";
 
-    clearTimeout(timeoutId);
+  return new OpenRouterService({
+    apiKey,
+    model,
+    timeoutMs: 45_000,
+    modelParams: {
+      temperature: 0.7,
+      max_tokens: 4096,
+    },
+  });
+}
 
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => "Unknown error");
-      console.error("[AIGenerationService.callOpenRouterAPI] API error:", {
-        status: response.status,
-        statusText: response.statusText,
-        error: errorText,
-        timestamp: new Date().toISOString(),
-      });
+/**
+ * Maps OpenRouter errors to AI service domain errors.
+ *
+ * @param error - Error to map
+ * @throws AIServiceTimeoutError or AIServiceError
+ */
+function handleOpenRouterError(error: unknown): never {
+  if (error instanceof OpenRouterTimeoutError) {
+    throw new AIServiceTimeoutError();
+  }
 
-      if (response.status === 401) {
-        throw new AIServiceError("Invalid API key");
-      }
-      if (response.status === 429) {
-        throw new AIServiceError("AI service rate limit exceeded");
-      }
-      throw new AIServiceError(`AI service error: ${response.status} ${response.statusText}`);
-    }
+  if (error instanceof OpenRouterAuthError) {
+    throw new AIServiceError("AI service not configured");
+  }
 
-    const data = (await response.json()) as OpenRouterResponse;
-    return data;
-  } catch (error) {
-    clearTimeout(timeoutId);
+  if (error instanceof OpenRouterPaymentError) {
+    throw new AIServiceError("AI service temporarily unavailable");
+  }
 
-    if (error instanceof AIServiceError) {
-      throw error;
-    }
+  if (error instanceof OpenRouterRateLimitError) {
+    throw new AIServiceError("AI service rate limit exceeded");
+  }
 
-    if (error instanceof Error && error.name === "AbortError") {
-      throw new AIServiceTimeoutError();
-    }
+  if (error instanceof OpenRouterServiceError) {
+    throw new AIServiceError("AI service temporarily unavailable");
+  }
 
-    console.error("[AIGenerationService.callOpenRouterAPI] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      timestamp: new Date().toISOString(),
-    });
-
+  if (isOpenRouterError(error)) {
     throw new AIServiceError("Failed to communicate with AI service", error);
   }
+
+  // Re-throw unknown errors
+  throw error;
 }
 
 // ============================================================================
@@ -363,7 +311,7 @@ function parseAIResponse(content: string, availableTags: TagReference[]): Genera
  *
  * This function:
  * 1. Builds structured prompts for the AI model
- * 2. Calls OpenRouter.ai API with timeout handling
+ * 2. Calls OpenRouter.ai API via OpenRouterService
  * 3. Parses and validates the AI response
  * 4. Returns structured card data with source metadata
  *
@@ -385,47 +333,44 @@ function parseAIResponse(content: string, availableTags: TagReference[]): Genera
 export async function generateFlashcards(params: GenerateFlashcardsParams): Promise<GenerateFlashcardsResult> {
   const { inputText, language, count, availableTags } = params;
 
-  // Get API key from environment
-  const apiKey = import.meta.env.OPENROUTER_API_KEY;
-  if (!apiKey) {
-    console.error("[AIGenerationService.generateFlashcards] Missing OPENROUTER_API_KEY");
-    throw new AIServiceError("AI service not configured");
-  }
-
-  // Get model from environment or use default
-  const model = import.meta.env.AI_MODEL || DEFAULT_AI_MODEL;
-
   // Build prompts
   const systemPrompt = buildSystemPrompt(language, availableTags);
   const userPrompt = buildUserPrompt(inputText, count);
 
-  // Call API
-  const response = await callOpenRouterAPI(apiKey, model, systemPrompt, userPrompt);
+  try {
+    // Get OpenRouter service instance
+    const openRouterService = getOpenRouterService();
 
-  // Extract content from response
-  const content = response.choices?.[0]?.message?.content;
-  if (!content) {
-    throw new AIServiceError("AI returned empty response");
+    // Call API using OpenRouterService
+    const response = await openRouterService.generateCompletion({
+      systemMessage: systemPrompt,
+      userMessage: userPrompt,
+    });
+
+    // Parse response
+    const cards = parseAIResponse(response.content, availableTags);
+
+    // Log generation details (without sensitive data)
+    console.info("[AIGenerationService.generateFlashcards] Generation complete:", {
+      cardsGenerated: cards.length,
+      tokensUsed: response.usage.totalTokens,
+      model: openRouterService.model,
+      language,
+      requestedCount: count,
+      timestamp: new Date().toISOString(),
+    });
+
+    return {
+      cards,
+      tokensUsed: response.usage.totalTokens,
+    };
+  } catch (error) {
+    // Handle AIServiceError (from getOpenRouterService)
+    if (error instanceof AIServiceError || error instanceof AIServiceTimeoutError) {
+      throw error;
+    }
+
+    // Map OpenRouter errors to AI service errors
+    handleOpenRouterError(error);
   }
-
-  // Parse response
-  const cards = parseAIResponse(content, availableTags);
-
-  // Calculate tokens used
-  const tokensUsed = response.usage?.total_tokens ?? 0;
-
-  // Log generation details (without sensitive data)
-  console.info("[AIGenerationService.generateFlashcards] Generation complete:", {
-    cardsGenerated: cards.length,
-    tokensUsed,
-    model,
-    language,
-    requestedCount: count,
-    timestamp: new Date().toISOString(),
-  });
-
-  return {
-    cards,
-    tokensUsed,
-  };
 }
