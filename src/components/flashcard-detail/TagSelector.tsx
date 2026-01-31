@@ -8,7 +8,7 @@
 import * as React from "react";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -25,6 +25,7 @@ import type { TagSelectorProps } from "./types";
  */
 export function TagSelector({ availableTags, selectedTagIds, onChange, isLoading = false }: TagSelectorProps) {
   const [open, setOpen] = React.useState(false);
+  const contentId = React.useId();
 
   /**
    * Get selected tags with their names
@@ -77,18 +78,34 @@ export function TagSelector({ availableTags, selectedTagIds, onChange, isLoading
   // Filter only active tags
   const activeTags = React.useMemo(() => availableTags.filter((tag) => tag.is_active), [availableTags]);
 
+  const handleTriggerKeyDown = React.useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!isLoading) setOpen((prev) => !prev);
+      }
+    },
+    [isLoading]
+  );
+
   return (
     <div className="space-y-2">
       <Label className="text-sm font-medium">Tagi</Label>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
-            variant="outline"
+          <div
             role="combobox"
             aria-expanded={open}
+            aria-controls={contentId}
             aria-label="Wybierz tagi"
-            className="w-full justify-between h-auto min-h-10"
-            disabled={isLoading}
+            aria-disabled={isLoading}
+            tabIndex={isLoading ? -1 : 0}
+            onKeyDown={handleTriggerKeyDown}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "w-full justify-between h-auto min-h-10 cursor-pointer flex items-center",
+              isLoading && "pointer-events-none opacity-50"
+            )}
           >
             <div className="flex flex-wrap gap-1 flex-1">
               {selectedTags.length === 0 ? (
@@ -122,9 +139,9 @@ export function TagSelector({ availableTags, selectedTagIds, onChange, isLoading
               )}
               <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
             </div>
-          </Button>
+          </div>
         </PopoverTrigger>
-        <PopoverContent className="w-full p-0" align="start">
+        <PopoverContent id={contentId} className="w-full p-0" align="start">
           <Command>
             <CommandInput placeholder="Szukaj tagów..." />
             <CommandList>

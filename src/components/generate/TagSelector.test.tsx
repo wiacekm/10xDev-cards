@@ -83,7 +83,9 @@ describe("TagSelector", () => {
   describe("Disabled state", () => {
     it("should disable combobox when disabled prop is true", () => {
       renderWithProviders(<TagSelector {...defaultProps} disabled={true} />);
-      expect(screen.getByRole("combobox")).toBeDisabled();
+      const combobox = screen.getByRole("combobox");
+      expect(combobox).toHaveAttribute("aria-disabled", "true");
+      expect(combobox).toHaveAttribute("tabindex", "-1");
     });
   });
 });

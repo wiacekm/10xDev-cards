@@ -49,6 +49,7 @@ describe("AlertDialog", () => {
           <AlertDialogContent size="sm" data-testid="alert-content">
             <AlertDialogHeader>
               <AlertDialogTitle>Title</AlertDialogTitle>
+              <AlertDialogDescription className="sr-only">Alert dialog</AlertDialogDescription>
             </AlertDialogHeader>
           </AlertDialogContent>
         </AlertDialog>
@@ -69,6 +70,7 @@ describe("AlertDialog", () => {
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Confirm</AlertDialogTitle>
+              <AlertDialogDescription className="sr-only">Confirmation dialog</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -90,6 +92,7 @@ describe("AlertDialog", () => {
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Title</AlertDialogTitle>
+              <AlertDialogDescription className="sr-only">Alert dialog</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -114,6 +117,7 @@ describe("AlertDialog", () => {
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Title</AlertDialogTitle>
+              <AlertDialogDescription className="sr-only">Alert dialog</AlertDialogDescription>
             </AlertDialogHeader>
           </AlertDialogContent>
         </AlertDialog>

@@ -2,10 +2,10 @@
  * TagsSelector - Multi-select component for tags using Command + Popover
  */
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -16,6 +16,7 @@ import type { TagsSelectorProps } from "./types";
  */
 export function TagsSelector({ availableTags, selectedTagIds, onChange, error, id }: TagsSelectorProps) {
   const [open, setOpen] = useState(false);
+  const contentId = useId();
 
   // Get selected tag objects
   const selectedTags = availableTags.filter((tag) => selectedTagIds.includes(tag.id));
@@ -39,18 +40,28 @@ export function TagsSelector({ availableTags, selectedTagIds, onChange, error, i
     onChange(selectedTagIds.filter((id) => id !== tagId));
   };
 
+  const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen((prev) => !prev);
+    }
+  };
+
   return (
     <div className="space-y-2">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
+          <div
             id={id}
-            variant="outline"
             role="combobox"
             aria-expanded={open}
+            aria-controls={contentId}
             aria-label="Wybierz tagi"
+            tabIndex={0}
+            onKeyDown={handleTriggerKeyDown}
             className={cn(
-              "w-full justify-between min-h-[40px] h-auto py-2",
+              buttonVariants({ variant: "outline" }),
+              "w-full justify-between min-h-[40px] h-auto py-2 cursor-pointer flex items-center",
               error && "border-destructive focus-visible:ring-destructive"
             )}
           >
@@ -74,9 +85,9 @@ export function TagsSelector({ availableTags, selectedTagIds, onChange, error, i
               )}
             </div>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
+          </div>
         </PopoverTrigger>
-        <PopoverContent className="w-full p-0" align="start">
+        <PopoverContent id={contentId} className="w-full p-0" align="start">
           <Command>
             <CommandInput placeholder="Szukaj tagów..." />
             <CommandList>

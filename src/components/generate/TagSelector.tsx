@@ -8,7 +8,7 @@
 import * as React from "react";
 import { Check, ChevronsUpDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -25,6 +25,7 @@ import type { TagReference } from "../../types";
  */
 export function TagSelector({ selectedTags, availableTags, onTagsChange, disabled = false }: TagSelectorProps) {
   const [open, setOpen] = React.useState(false);
+  const contentId = React.useId();
 
   /**
    * Check if a tag is selected
@@ -68,16 +69,32 @@ export function TagSelector({ selectedTags, availableTags, onTagsChange, disable
     [onTagsChange]
   );
 
+  const handleTriggerKeyDown = React.useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!disabled) setOpen((prev) => !prev);
+      }
+    },
+    [disabled]
+  );
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
+        <div
           role="combobox"
           aria-expanded={open}
+          aria-controls={contentId}
           aria-label="Select tags"
-          className="w-full justify-between h-auto min-h-9"
-          disabled={disabled}
+          aria-disabled={disabled}
+          tabIndex={disabled ? -1 : 0}
+          onKeyDown={handleTriggerKeyDown}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "w-full justify-between h-auto min-h-9 cursor-pointer flex items-center",
+            disabled && "pointer-events-none opacity-50"
+          )}
         >
           <div className="flex flex-wrap gap-1 flex-1">
             {selectedTags.length === 0 ? (
@@ -111,9 +128,9 @@ export function TagSelector({ selectedTags, availableTags, onTagsChange, disable
             )}
             <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
           </div>
-        </Button>
+        </div>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0" align="start">
+      <PopoverContent id={contentId} className="w-full p-0" align="start">
         <Command>
           <CommandInput placeholder="Search tags..." />
           <CommandList>

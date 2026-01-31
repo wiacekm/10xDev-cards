@@ -7,6 +7,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderWithProviders, screen, userEvent } from "@/test/test-utils";
 import { FlashcardTableRow } from "./FlashcardTableRow";
+import type { FlashcardTableRowProps } from "./types";
 import type { FlashcardListItemDTO } from "@/types";
 
 const mockFlashcard: FlashcardListItemDTO = {
@@ -23,62 +24,64 @@ const mockFlashcard: FlashcardListItemDTO = {
   updated_at: "2025-01-01",
 };
 
+function renderRow(props: FlashcardTableRowProps) {
+  return renderWithProviders(
+    <table>
+      <tbody>
+        <FlashcardTableRow {...props} />
+      </tbody>
+    </table>
+  );
+}
+
 describe("FlashcardTableRow", () => {
   it("should render row with front text", () => {
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    });
     expect(screen.getByText("What is React?")).toBeInTheDocument();
   });
 
   it("should render state badge", () => {
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    });
     expect(screen.getByText("W nauce")).toBeInTheDocument();
   });
 
   it("should render tags as badges", () => {
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    });
     expect(screen.getByText("JavaScript")).toBeInTheDocument();
     expect(screen.getByText("React")).toBeInTheDocument();
   });
 
   it("should call onSelectionChange when checkbox is toggled", async () => {
     const onSelectionChange = vi.fn();
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={onSelectionChange}
-        onRowClick={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange,
+      onRowClick: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    });
     const checkbox = screen.getByRole("checkbox", { name: /Zaznacz fiszkę:/i });
     await userEvent.click(checkbox);
     expect(onSelectionChange).toHaveBeenCalledWith(true);
@@ -86,32 +89,28 @@ describe("FlashcardTableRow", () => {
 
   it("should call onRowClick when row is clicked", async () => {
     const onRowClick = vi.fn();
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={onRowClick}
-        onEdit={vi.fn()}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick,
+      onEdit: vi.fn(),
+      onDelete: vi.fn(),
+    });
     await userEvent.click(screen.getByText("What is React?"));
     expect(onRowClick).toHaveBeenCalled();
   });
 
   it("should call onEdit when Edytuj is clicked in menu", async () => {
     const onEdit = vi.fn();
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={vi.fn()}
-        onEdit={onEdit}
-        onDelete={vi.fn()}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick: vi.fn(),
+      onEdit,
+      onDelete: vi.fn(),
+    });
     await userEvent.click(screen.getByRole("button", { name: "Otwórz menu akcji" }));
     await userEvent.click(screen.getByRole("menuitem", { name: "Edytuj" }));
     expect(onEdit).toHaveBeenCalled();
@@ -119,16 +118,14 @@ describe("FlashcardTableRow", () => {
 
   it("should call onDelete when Usuń is clicked in menu", async () => {
     const onDelete = vi.fn();
-    renderWithProviders(
-      <FlashcardTableRow
-        flashcard={mockFlashcard}
-        isSelected={false}
-        onSelectionChange={vi.fn()}
-        onRowClick={vi.fn()}
-        onEdit={vi.fn()}
-        onDelete={onDelete}
-      />
-    );
+    renderRow({
+      flashcard: mockFlashcard,
+      isSelected: false,
+      onSelectionChange: vi.fn(),
+      onRowClick: vi.fn(),
+      onEdit: vi.fn(),
+      onDelete,
+    });
     await userEvent.click(screen.getByRole("button", { name: "Otwórz menu akcji" }));
     await userEvent.click(screen.getByRole("menuitem", { name: "Usuń" }));
     expect(onDelete).toHaveBeenCalled();

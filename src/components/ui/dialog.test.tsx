@@ -39,7 +39,7 @@ describe("Dialog", () => {
       renderWithProviders(
         <Dialog>
           <DialogTrigger>Open</DialogTrigger>
-          <DialogContent showCloseButton>
+          <DialogContent showCloseButton aria-describedby={undefined}>
             <DialogTitle>Title</DialogTitle>
           </DialogContent>
         </Dialog>
@@ -55,7 +55,7 @@ describe("Dialog", () => {
       renderWithProviders(
         <Dialog>
           <DialogTrigger>Open</DialogTrigger>
-          <DialogContent showCloseButton>
+          <DialogContent showCloseButton aria-describedby={undefined}>
             <DialogTitle>Title</DialogTitle>
           </DialogContent>
         </Dialog>
@@ -73,7 +73,7 @@ describe("Dialog", () => {
       renderWithProviders(
         <Dialog>
           <DialogTrigger>Open</DialogTrigger>
-          <DialogContent>
+          <DialogContent aria-describedby={undefined}>
             <DialogTitle>Title</DialogTitle>
           </DialogContent>
         </Dialog>

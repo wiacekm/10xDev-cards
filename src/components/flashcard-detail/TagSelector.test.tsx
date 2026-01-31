@@ -84,7 +84,9 @@ describe("TagSelector", () => {
   describe("Disabled state", () => {
     it("should disable combobox when isLoading", () => {
       renderWithProviders(<TagSelector {...defaultProps} isLoading />);
-      expect(screen.getByRole("combobox")).toBeDisabled();
+      const combobox = screen.getByRole("combobox");
+      expect(combobox).toHaveAttribute("aria-disabled", "true");
+      expect(combobox).toHaveAttribute("tabindex", "-1");
     });
   });
 });

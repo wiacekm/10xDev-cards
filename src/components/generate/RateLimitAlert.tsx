@@ -43,9 +43,9 @@ export function RateLimitAlert({ resetAt, type }: RateLimitAlertProps) {
       <AlertTitle>Daily Limit Reached</AlertTitle>
       <AlertDescription className="mt-2 space-y-2">
         <p>{getLimitMessage(type)}</p>
-        <p className="text-sm">
+        <div className="text-sm">
           Your limits will reset in: <CountdownTimer resetAt={resetAt} />
-        </p>
+        </div>
         <p className="text-xs opacity-80">
           Come back tomorrow to generate more flashcards, or upgrade your plan for higher limits.
         </p>
