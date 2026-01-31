@@ -47,3 +47,13 @@ global.ResizeObserver = class ResizeObserver {
   observe() {}
   unobserve() {}
 } as any;
+
+// Mock Element.prototype.scrollIntoView (cmdk and some Radix components use it in jsdom)
+if (typeof Element !== "undefined") {
+  Element.prototype.scrollIntoView = vi.fn();
+}
+
+// Mock hasPointerCapture for Radix Select in jsdom (target.hasPointerCapture is not a function)
+if (typeof Element !== "undefined") {
+  Element.prototype.hasPointerCapture = vi.fn().mockReturnValue(false);
+}
