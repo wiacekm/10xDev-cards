@@ -174,6 +174,27 @@ export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFl
   // ============================================================================
 
   /**
+   * Cancel current operation and return to idle
+   */
+  const cancel = useCallback(() => {
+    setBatchId(null);
+    setCards([]);
+    setViewState("idle");
+    setError(null);
+  }, []);
+
+  /**
+   * Reset entire state to initial
+   */
+  const reset = useCallback(() => {
+    setFormDataState(createInitialFormData());
+    setBatchId(null);
+    setCards([]);
+    setViewState("idle");
+    setError(null);
+  }, []);
+
+  /**
    * Generate flashcards from input text
    * @param overrideFormData - Optional form data to use (avoids state timing issues)
    */
@@ -345,27 +366,6 @@ export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFl
       logError("Error saving flashcards", err);
     }
   }, [batchId, selectedCards, selectedCount, hasValidationErrors, reset]);
-
-  /**
-   * Cancel current operation and return to idle
-   */
-  const cancel = useCallback(() => {
-    setBatchId(null);
-    setCards([]);
-    setViewState("idle");
-    setError(null);
-  }, []);
-
-  /**
-   * Reset entire state to initial
-   */
-  const reset = useCallback(() => {
-    setFormDataState(createInitialFormData());
-    setBatchId(null);
-    setCards([]);
-    setViewState("idle");
-    setError(null);
-  }, []);
 
   return {
     // View state
