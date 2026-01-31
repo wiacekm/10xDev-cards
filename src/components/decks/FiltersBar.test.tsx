@@ -29,5 +29,15 @@ describe("FiltersBar", () => {
       await userEvent.click(screen.getByRole("checkbox"));
       expect(onFiltersChange).toHaveBeenCalledWith({ include_archived: true });
     });
+
+    it("should call onFiltersChange with type when type filter is changed", async () => {
+      const onFiltersChange = vi.fn();
+      renderWithProviders(<FiltersBar filters={defaultFilters} onFiltersChange={onFiltersChange} />);
+      const combobox = screen.getByRole("combobox", { name: /Filtruj po typie/i });
+      await userEvent.click(combobox);
+      const option = await screen.findByRole("option", { name: /Ręczne/i });
+      await userEvent.click(option);
+      expect(onFiltersChange).toHaveBeenCalledWith({ type: "manual" });
+    });
   });
 });
