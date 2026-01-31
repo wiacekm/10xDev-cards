@@ -21,6 +21,13 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [["html"], ["list"], ["json", { outputFile: "playwright-report/results.json" }]],
 
+  /* Platform-agnostic snapshots so CI (linux) and local (darwin) share the same baseline. */
+  expect: {
+    toHaveScreenshot: {
+      pathTemplate: "{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}-{projectName}{ext}",
+    },
+  },
+
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
