@@ -17,6 +17,7 @@ import type { APIRoute } from "astro";
 import { z } from "zod";
 import { BatchFlashcardService } from "@/lib/services/batch-flashcard.service";
 import { BatchNotFoundError, TagsNotFoundError, DecksNotFoundError, SourceValidationError } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // ZOD VALIDATION SCHEMAS
@@ -167,7 +168,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // Handle unexpected errors
-    console.error("Unexpected error in POST /api/flashcards/batch:", error);
+    logError("Unexpected error in POST /api/flashcards/batch", error);
     return jsonResponse(
       createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred while saving flashcards"),
       500

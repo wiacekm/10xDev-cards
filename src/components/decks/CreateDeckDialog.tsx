@@ -26,6 +26,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useDeckMutations } from "./hooks";
 import { MAX_DECK_NAME_LENGTH, MAX_DECK_DESCRIPTION_LENGTH } from "@/lib/validation/deck.validation";
+import { logError } from "@/lib/log-error";
 import type { CreateDeckDialogProps, CreateDeckCommand } from "./types";
 
 // Form validation schema (simplified for manual decks only)
@@ -95,8 +96,7 @@ export function CreateDeckDialog({
       onSuccess();
     } catch (error) {
       toast.error("Nie udało się utworzyć talii");
-      // eslint-disable-next-line no-console -- log for debugging create deck errors
-      console.error("Create deck error:", error);
+      logError("Create deck error", error);
     }
   };
 

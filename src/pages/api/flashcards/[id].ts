@@ -60,6 +60,7 @@ import { z } from "zod";
 import { getFlashcardById, updateFlashcard, deleteFlashcard } from "@/lib/services/flashcard.service";
 import { GetFlashcardParamsSchema, UpdateFlashcardSchema } from "@/lib/validation/flashcard.validation";
 import { FlashcardNotFoundError, TagsNotFoundError, TransactionError } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 import type { ErrorResponse } from "@/types";
 
 // ============================================================================
@@ -156,11 +157,7 @@ export const GET: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[GET /api/flashcards/:id] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[GET /api/flashcards/:id] Unexpected error", error);
 
     return jsonResponse(
       createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred. Please try again later."),
@@ -268,11 +265,7 @@ export const PUT: APIRoute = async (context) => {
 
     // Handle transaction errors (500 Internal Server Error)
     if (error instanceof TransactionError) {
-      console.error("[PUT /api/flashcards/:id] Transaction error:", {
-        error: error.message,
-        originalError: error.originalError,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[PUT /api/flashcards/:id] Transaction error", error.originalError ?? error);
 
       return jsonResponse(createErrorResponse("INTERNAL_ERROR", "Failed to update flashcard"), 500);
     }
@@ -351,11 +344,7 @@ export const DELETE: APIRoute = async (context) => {
 
     // Handle transaction errors (500 Internal Server Error)
     if (error instanceof TransactionError) {
-      console.error("[DELETE /api/flashcards/:id] Transaction error:", {
-        error: error.message,
-        originalError: error.originalError,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[DELETE /api/flashcards/:id] Transaction error", error.originalError ?? error);
 
       return jsonResponse(createErrorResponse("INTERNAL_ERROR", "Failed to delete flashcard"), 500);
     }
@@ -371,11 +360,7 @@ export const DELETE: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[DELETE /api/flashcards/:id] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[DELETE /api/flashcards/:id] Unexpected error", error);
 
     return jsonResponse(
       createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred. Please try again later."),

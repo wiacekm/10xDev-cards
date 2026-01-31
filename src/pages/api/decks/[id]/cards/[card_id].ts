@@ -19,6 +19,7 @@ import type { APIRoute } from "astro";
 import { z } from "zod";
 import { removeCardFromDeck } from "@/lib/services/deck.service";
 import type { ErrorResponse, RemoveCardFromDeckResponseDTO } from "@/types";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // VALIDATION SCHEMA (Step 1)
@@ -135,7 +136,7 @@ export const DELETE: APIRoute = async (context) => {
     };
     return jsonResponse(response, 200);
   } catch (error) {
-    console.error("[DELETE /api/decks/:id/cards/:card_id] Unexpected error:", error);
+    logError("[DELETE /api/decks/:id/cards/:card_id] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred"), 500);
   }
 };

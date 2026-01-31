@@ -19,6 +19,7 @@ import { z } from "zod";
 import { DeleteTagParamsSchema } from "@/lib/validation/tags.validation";
 import { isUserAdmin, deleteTag } from "@/lib/services/tags.service";
 import { TagNotFoundError } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 import type { ErrorResponse, SuccessResponse } from "@/types";
 
 // ============================================================================
@@ -136,11 +137,7 @@ export const DELETE: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[DELETE /api/tags/:id] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[DELETE /api/tags/:id] Unexpected error", error);
 
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500, {
       "Cache-Control": "no-cache",

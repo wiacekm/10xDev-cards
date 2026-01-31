@@ -16,6 +16,7 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
 import type { DeckDetailDTO, SuccessResponse, ErrorResponse } from "@/types";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // HELPER FUNCTIONS
@@ -135,7 +136,7 @@ export const GET: APIRoute = async (context) => {
 
     return jsonResponse(response, 200);
   } catch (error) {
-    console.error("[GET /api/decks/:id] Unexpected error:", error);
+    logError("[GET /api/decks/:id] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
@@ -244,7 +245,7 @@ export const PATCH: APIRoute = async (context) => {
 
     return jsonResponse(response, 200);
   } catch (error) {
-    console.error("[PATCH /api/decks/:id] Unexpected error:", error);
+    logError("[PATCH /api/decks/:id] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
@@ -307,7 +308,7 @@ export const DELETE: APIRoute = async (context) => {
 
     return jsonResponse(response, 200);
   } catch (error) {
-    console.error("[DELETE /api/decks/:id] Unexpected error:", error);
+    logError("[DELETE /api/decks/:id] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };

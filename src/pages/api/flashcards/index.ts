@@ -33,6 +33,7 @@ import {
   createErrorResponse,
   jsonResponse,
 } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // API ROUTE HANDLERS
@@ -130,11 +131,7 @@ export const GET: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[GET /api/flashcards] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[GET /api/flashcards] Unexpected error", error);
 
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
@@ -217,11 +214,7 @@ export const POST: APIRoute = async (context) => {
 
     // Handle transaction/database errors
     if (error instanceof TransactionError) {
-      console.error("[POST /api/flashcards] Transaction error:", {
-        error: error.message,
-        originalError: error.originalError,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[POST /api/flashcards] Transaction error", error.originalError ?? error);
 
       return jsonResponse(
         createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred. Please try again later."),
@@ -240,11 +233,7 @@ export const POST: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[POST /api/flashcards] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[POST /api/flashcards] Unexpected error", error);
 
     return jsonResponse(
       createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred. Please try again later."),

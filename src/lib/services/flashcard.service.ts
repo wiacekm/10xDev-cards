@@ -28,6 +28,7 @@ import type {
 } from "@/types";
 import type { SortField, SortDirection } from "@/lib/validation/flashcard.validation";
 import { TagsNotFoundError, DecksNotFoundError, TransactionError, FlashcardNotFoundError } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 
 /**
  * Validates that all provided tag IDs exist and are active.
@@ -216,11 +217,7 @@ export async function createFlashcard(
     // If any step fails after flashcard creation, we should ideally rollback
     // Since Supabase doesn't support client-side transactions easily,
     // we log the error and re-throw
-    console.error("[FlashcardService.createFlashcard] Error after flashcard insert:", {
-      flashcardId: flashcard.id,
-      error: error instanceof Error ? error.message : "Unknown error",
-      timestamp: new Date().toISOString(),
-    });
+    logError("[FlashcardService.createFlashcard] Error after flashcard insert", error);
     throw error;
   }
 }
@@ -632,11 +629,7 @@ export async function listFlashcards(
   const { data, error, count } = await query;
 
   if (error) {
-    console.error("[FlashcardService.listFlashcards] Database query error:", {
-      error: error.message,
-      filters: { ...filters, userId: "[REDACTED]" },
-      timestamp: new Date().toISOString(),
-    });
+    logError("[FlashcardService.listFlashcards] Database query error", error);
     throw new Error(`Failed to list flashcards: ${error.message}`);
   }
 
@@ -652,11 +645,7 @@ export async function listFlashcards(
       .eq("deck_id", deckId);
 
     if (deckError) {
-      console.error("[FlashcardService.listFlashcards] Deck filter query error:", {
-        error: deckError.message,
-        deckId,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[FlashcardService.listFlashcards] Deck filter query error", deckError);
       throw new Error(`Failed to filter by deck: ${deckError.message}`);
     }
 
@@ -671,11 +660,7 @@ export async function listFlashcards(
     const { data: tagCards, error: tagError } = await supabase.from("card_tags").select("card_id").in("tag_id", tagIds);
 
     if (tagError) {
-      console.error("[FlashcardService.listFlashcards] Tag filter query error:", {
-        error: tagError.message,
-        tagIds,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[FlashcardService.listFlashcards] Tag filter query error", tagError);
       throw new Error(`Failed to filter by tags: ${tagError.message}`);
     }
 

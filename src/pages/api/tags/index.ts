@@ -17,6 +17,7 @@ import { z } from "zod";
 import { GetTagsQuerySchema, CreateTagSchema } from "@/lib/validation/tags.validation";
 import { getTags, isUserAdmin, createTag } from "@/lib/services/tags.service";
 import { TagNameExistsError } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 import type { TagsListResponseDTO, ErrorResponse, TagDTO } from "@/types";
 
 // ============================================================================
@@ -101,12 +102,7 @@ export const GET: APIRoute = async (context) => {
     try {
       tags = await getTags(supabase, includeInactive);
     } catch (error) {
-      console.error("[GET /api/tags] Failed to fetch tags:", {
-        error: error instanceof Error ? error.message : "Unknown error",
-        userId,
-        includeInactive,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[GET /api/tags] Failed to fetch tags", error);
 
       return jsonResponse(createErrorResponse("DATABASE_ERROR", "Failed to fetch tags"), 500);
     }
@@ -243,11 +239,7 @@ export const POST: APIRoute = async (context) => {
     }
 
     // Log and return unexpected errors
-    console.error("[POST /api/tags] Unexpected error:", {
-      error: error instanceof Error ? error.message : "Unknown error",
-      stack: error instanceof Error ? error.stack : undefined,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[POST /api/tags] Unexpected error", error);
 
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }

@@ -7,6 +7,7 @@
 
 import type { SupabaseClient } from "@/db/supabase.client";
 import type { AddCardsToDeckResponseDTO, DeckType } from "@/types";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // REMOVE CARD FROM DECK - TYPES (Step 5)
@@ -101,7 +102,7 @@ export class DeckService {
       .eq("user_id", userId);
 
     if (cardsError) {
-      console.error("[DeckService.addCardsToDeck] Error fetching cards:", cardsError);
+      logError("[DeckService.addCardsToDeck] Error fetching cards", cardsError);
       throw new DeckServiceError("DATABASE_ERROR", "Failed to validate cards", { error: cardsError.message });
     }
 
@@ -129,7 +130,7 @@ export class DeckService {
       .in("card_id", cardIds);
 
     if (existingError) {
-      console.error("[DeckService.addCardsToDeck] Error checking existing associations:", existingError);
+      logError("[DeckService.addCardsToDeck] Error checking existing associations", existingError);
       throw new DeckServiceError("DATABASE_ERROR", "Failed to check existing card-deck associations", {
         error: existingError.message,
       });
@@ -151,7 +152,7 @@ export class DeckService {
       const { error: insertError } = await supabase.from("card_decks").insert(insertData);
 
       if (insertError) {
-        console.error("[DeckService.addCardsToDeck] Error inserting associations:", insertError);
+        logError("[DeckService.addCardsToDeck] Error inserting associations", insertError);
         throw new DeckServiceError("DATABASE_ERROR", "Failed to add cards to deck", { error: insertError.message });
       }
 
@@ -165,7 +166,7 @@ export class DeckService {
       .eq("deck_id", deckId);
 
     if (countError) {
-      console.error("[DeckService.addCardsToDeck] Error getting card count:", countError);
+      logError("[DeckService.addCardsToDeck] Error getting card count", countError);
       throw new DeckServiceError("DATABASE_ERROR", "Failed to get updated card count", { error: countError.message });
     }
 
@@ -304,7 +305,7 @@ export async function removeCardFromDeck(
   const { error: deleteError } = await supabase.from("card_decks").delete().eq("deck_id", deckId).eq("card_id", cardId);
 
   if (deleteError) {
-    console.error("[removeCardFromDeck] Failed to remove card from deck:", deleteError);
+    logError("[removeCardFromDeck] Failed to remove card from deck", deleteError);
     return {
       success: false,
       cardCount: 0,
@@ -323,7 +324,7 @@ export async function removeCardFromDeck(
     .eq("deck_id", deckId);
 
   if (countError) {
-    console.error("[removeCardFromDeck] Failed to count cards:", countError);
+    logError("[removeCardFromDeck] Failed to count cards", countError);
   }
 
   const cardCount = count ?? 0;

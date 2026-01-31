@@ -23,6 +23,7 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
 import type { DecksListResponseDTO, DeckDetailDTO, DeckListItemDTO, ErrorResponse } from "@/types";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // HELPER FUNCTIONS
@@ -169,7 +170,7 @@ export const GET: APIRoute = async (context) => {
 
     return jsonResponse(response, 200);
   } catch (error) {
-    console.error("[GET /api/decks] Unexpected error:", error);
+    logError("[GET /api/decks] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };
@@ -244,7 +245,7 @@ export const POST: APIRoute = async (context) => {
 
     return jsonResponse(response, 201);
   } catch (error) {
-    console.error("[POST /api/decks] Unexpected error:", error);
+    logError("[POST /api/decks] Unexpected error", error);
     return jsonResponse(createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred"), 500);
   }
 };

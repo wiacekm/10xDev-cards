@@ -8,6 +8,7 @@
 import { useState, useEffect, useCallback } from "react";
 import type { TagDTO, TagsListResponseDTO } from "../../../types";
 import type { UseAvailableTagsReturn } from "../types";
+import { logError } from "@/lib/log-error";
 
 /**
  * Hook for fetching available (active) tags
@@ -42,8 +43,7 @@ export function useAvailableTags(): UseAvailableTagsReturn {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to fetch tags";
       setError(message);
-      // eslint-disable-next-line no-console -- log for debugging tag fetch errors
-      console.error("Error fetching tags:", err);
+      logError("Error fetching tags", err);
     } finally {
       setIsLoading(false);
     }

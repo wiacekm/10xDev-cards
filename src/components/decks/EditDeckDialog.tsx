@@ -25,6 +25,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { useDeckMutations } from "./hooks";
 import { MAX_DECK_NAME_LENGTH, MAX_DECK_DESCRIPTION_LENGTH } from "@/lib/validation/deck.validation";
+import { logError } from "@/lib/log-error";
 import type { EditDeckDialogProps, UpdateDeckCommand } from "./types";
 import { DECK_TYPE_BADGE_CONFIG } from "./types";
 
@@ -122,8 +123,7 @@ export function EditDeckDialog({
       onSuccess();
     } catch (error) {
       toast.error("Nie udało się zaktualizować talii");
-      // eslint-disable-next-line no-console -- log for debugging update deck errors
-      console.error("Update deck error:", error);
+      logError("Update deck error", error);
     }
   };
 

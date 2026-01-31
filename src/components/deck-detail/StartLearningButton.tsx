@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Play, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { logError } from "@/lib/log-error";
 import type { StartLearningButtonProps } from "./types";
 import { createSession } from "./api";
 
@@ -44,8 +45,7 @@ export function StartLearningButton({ deckId, dueCount, disabled }: StartLearnin
       // Navigate to session page
       window.location.href = `/app/session/${response.session_id}`;
     } catch (error) {
-      // eslint-disable-next-line no-console -- log for debugging failed session creation
-      console.error("Failed to create session:", error);
+      logError("Failed to create session", error);
       toast.error("Nie udało się rozpocząć sesji nauki. Spróbuj ponownie.");
       setIsCreating(false);
     }

@@ -26,6 +26,7 @@ import type {
 } from "../types";
 import { FORM_CONSTRAINTS } from "../types";
 import { validateEditedCard } from "../validation";
+import { logError } from "@/lib/log-error";
 
 /**
  * Transform GeneratedCardDTO to EditableGeneratedCard
@@ -341,8 +342,7 @@ export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFl
       setError(message);
       toast.error("Save failed", { description: message });
       setViewState("reviewing");
-      // eslint-disable-next-line no-console -- log for debugging save errors
-      console.error("Error saving flashcards:", err);
+      logError("Error saving flashcards", err);
     }
   }, [batchId, selectedCards, selectedCount, hasValidationErrors, reset]);
 

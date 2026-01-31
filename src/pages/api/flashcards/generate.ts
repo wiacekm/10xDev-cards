@@ -28,6 +28,7 @@ import {
   AIServiceError,
   AIServiceTimeoutError,
 } from "@/lib/errors";
+import { logError } from "@/lib/log-error";
 import { checkUserLimits, incrementUsage, getRemainingQuota } from "@/lib/services/usage-tracking.service";
 import { generateFlashcards } from "@/lib/services/ai-generation.service";
 
@@ -113,11 +114,7 @@ export async function POST(context: APIContext): Promise<Response> {
       .in("id", available_tag_ids);
 
     if (tagsError) {
-      console.error("[POST /api/flashcards/generate] Tag query error:", {
-        error: tagsError.message,
-        userId,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[POST /api/flashcards/generate] Tag query error", tagsError);
       return jsonResponse(createErrorResponse("INTERNAL_ERROR", "Failed to validate tags"), 500);
     }
 
@@ -155,15 +152,7 @@ export async function POST(context: APIContext): Promise<Response> {
       availableTags,
     });
   } catch (error) {
-    // Log the error (without sensitive data)
-    console.error("[POST /api/flashcards/generate] AI generation error:", {
-      errorType: error instanceof Error ? error.name : "Unknown",
-      errorMessage: error instanceof Error ? error.message : "Unknown error",
-      userId,
-      textLength: input_text.length,
-      count,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[POST /api/flashcards/generate] AI generation error", error);
 
     if (error instanceof AIServiceTimeoutError) {
       return jsonResponse(createServiceUnavailableResponse("AI service request timed out. Please try again."), 503);
@@ -184,12 +173,8 @@ export async function POST(context: APIContext): Promise<Response> {
   const incrementResult = await incrementUsage(userId, tokensUsed, supabase);
 
   if (!incrementResult.success) {
-    // Log but don't fail the request - the generation was successful
-    console.error("[POST /api/flashcards/generate] Usage tracking failed:", {
-      userId,
-      tokensUsed,
-      timestamp: new Date().toISOString(),
-    });
+    // Log but don't fail the request - the generation was successful (no PII in log)
+    logError("[POST /api/flashcards/generate] Usage tracking failed", new Error("Usage update failed"));
   }
 
   // ========================================================================

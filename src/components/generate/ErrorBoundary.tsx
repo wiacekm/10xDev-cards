@@ -8,6 +8,7 @@ import * as React from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { logError } from "@/lib/log-error";
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -73,12 +74,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    // Log error to console in development
-    // eslint-disable-next-line no-console -- intentional error logging in ErrorBoundary
-    console.error("ErrorBoundary caught an error:", error, errorInfo);
-
-    // In production, you could send this to an error tracking service
-    // e.g., Sentry, LogRocket, etc.
+    logError("ErrorBoundary caught an error", error);
+    if (typeof import.meta !== "undefined" && import.meta.env?.DEV && errorInfo?.componentStack) {
+      // eslint-disable-next-line no-console -- intentional: log component stack in dev only
+      console.error("[ErrorBoundary] Component stack:", errorInfo.componentStack);
+    }
+    // In production, send full error/errorInfo to an error tracking service (e.g. Sentry) only.
   }
 
   handleReset = () => {

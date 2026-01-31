@@ -13,6 +13,7 @@
 
 import type { SupabaseClient } from "@/db/supabase.client";
 import type { RemainingQuotaDTO } from "@/types";
+import { logError } from "@/lib/log-error";
 
 // ============================================================================
 // CONSTANTS
@@ -101,10 +102,7 @@ async function fetchSystemLimits(supabase: SupabaseClient): Promise<{ tokenLimit
       .in("key", [SETTING_KEY_TOKEN_LIMIT, SETTING_KEY_GENERATION_LIMIT]);
 
     if (error) {
-      console.error("[UsageTrackingService.fetchSystemLimits] Error fetching settings:", {
-        error: error.message,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[UsageTrackingService.fetchSystemLimits] Error fetching settings", error);
       // Return defaults on error
       return {
         tokenLimit: DEFAULT_DAILY_TOKEN_LIMIT,
@@ -132,10 +130,7 @@ async function fetchSystemLimits(supabase: SupabaseClient): Promise<{ tokenLimit
 
     return { tokenLimit, generationLimit };
   } catch (err) {
-    console.error("[UsageTrackingService.fetchSystemLimits] Unexpected error:", {
-      error: err instanceof Error ? err.message : "Unknown error",
-      timestamp: new Date().toISOString(),
-    });
+    logError("[UsageTrackingService.fetchSystemLimits] Unexpected error", err);
     return {
       tokenLimit: DEFAULT_DAILY_TOKEN_LIMIT,
       generationLimit: DEFAULT_DAILY_GENERATION_LIMIT,
@@ -168,12 +163,7 @@ async function fetchCurrentUsage(
     if (error.code === "PGRST116") {
       return { tokensUsed: 0, generationsUsed: 0 };
     }
-    console.error("[UsageTrackingService.fetchCurrentUsage] Error fetching usage:", {
-      error: error.message,
-      userId,
-      date: today,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[UsageTrackingService.fetchCurrentUsage] Error fetching usage", error);
     // Return zeros on error to allow the request (fail-open strategy)
     return { tokensUsed: 0, generationsUsed: 0 };
   }
@@ -284,12 +274,7 @@ export async function incrementUsage(
     );
 
     if (error) {
-      console.error("[UsageTrackingService.incrementUsage] Error incrementing usage:", {
-        error: error.message,
-        userId,
-        tokensUsed,
-        timestamp: new Date().toISOString(),
-      });
+      logError("[UsageTrackingService.incrementUsage] Error incrementing usage", error);
       return {
         success: false,
         newTokenCount: currentTokens,
@@ -303,12 +288,7 @@ export async function incrementUsage(
       newGenerationCount,
     };
   } catch (err) {
-    console.error("[UsageTrackingService.incrementUsage] Unexpected error:", {
-      error: err instanceof Error ? err.message : "Unknown error",
-      userId,
-      tokensUsed,
-      timestamp: new Date().toISOString(),
-    });
+    logError("[UsageTrackingService.incrementUsage] Unexpected error", err);
     return {
       success: false,
       newTokenCount: 0,

@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import type { UserLimitsDTO } from "../../../types";
 import type { UseUserLimitsReturn } from "../types";
 import { LIMITS_REFRESH_INTERVAL } from "../types";
+import { logError } from "@/lib/log-error";
 
 /**
  * Mock data for user limits
@@ -74,8 +75,7 @@ export function useUserLimits(refreshInterval: number = LIMITS_REFRESH_INTERVAL)
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to fetch limits";
       setError(message);
-      // eslint-disable-next-line no-console -- log for debugging limits fetch errors
-      console.error("Error fetching user limits:", err);
+      logError("Error fetching user limits", err);
     } finally {
       setIsLoading(false);
     }

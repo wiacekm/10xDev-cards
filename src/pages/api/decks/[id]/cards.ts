@@ -111,7 +111,7 @@ export const POST: APIRoute = async (context) => {
     // Step 5: Return success response
     return jsonResponse(result, 200);
   } catch (error) {
-    console.error("[POST /api/decks/:id/cards] Error:", error);
+    logError("[POST /api/decks/:id/cards] Error", error);
 
     // Handle service-specific errors
     if (error instanceof DeckServiceError) {
