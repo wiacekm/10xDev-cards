@@ -10,7 +10,6 @@ jobs:
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest
-    environment: integration
     
     steps:
       - name: Checkout code
@@ -45,6 +44,7 @@ jobs:
   e2e-tests:
     name: E2E Tests
     runs-on: ubuntu-latest
+    environment: integration
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
@@ -69,6 +69,18 @@ jobs:
       
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
+      
+      - name: Create .env.test for Astro (mode test)
+        run: |
+          {
+            echo "SUPABASE_URL=$SUPABASE_URL"
+            echo "SUPABASE_KEY=$SUPABASE_KEY"
+            echo "OPENROUTER_API_KEY=$OPENROUTER_API_KEY"
+            echo "AI_MODEL=$AI_MODEL"
+            echo "E2E_USERNAME_ID=$E2E_USERNAME_ID"
+            echo "E2E_USERNAME=$E2E_USERNAME"
+            echo "E2E_PASSWORD=$E2E_PASSWORD"
+          } > .env.test.local
       
       - name: Run E2E tests
         run: npm run test:e2e
