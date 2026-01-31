@@ -29,24 +29,26 @@ Object.defineProperty(window, "matchMedia", {
   })),
 });
 
-// Mock IntersectionObserver
+// Mock IntersectionObserver (empty impl for jsdom)
+/* eslint-disable @typescript-eslint/no-useless-constructor, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any */
 global.IntersectionObserver = class IntersectionObserver {
   constructor() {}
   disconnect() {}
   observe() {}
-  takeRecords() {
+  takeRecords(): IntersectionObserverEntry[] {
     return [];
   }
   unobserve() {}
 } as any;
 
-// Mock ResizeObserver
+// Mock ResizeObserver (empty impl for jsdom)
 global.ResizeObserver = class ResizeObserver {
   constructor() {}
   disconnect() {}
   observe() {}
   unobserve() {}
 } as any;
+/* eslint-enable @typescript-eslint/no-useless-constructor, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any */
 
 // Mock Element.prototype.scrollIntoView (cmdk and some Radix components use it in jsdom)
 if (typeof Element !== "undefined") {

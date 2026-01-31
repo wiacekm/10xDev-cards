@@ -9,7 +9,6 @@
 import { useState, useCallback, useEffect, useMemo } from "react";
 import type { FlashcardsFilterState, SortOption, StateFilterOption, UseFlashcardFiltersReturn } from "../types";
 import { DEFAULT_FILTERS } from "../types";
-import type { CardState } from "../../../types";
 
 /**
  * Valid sort options for validation

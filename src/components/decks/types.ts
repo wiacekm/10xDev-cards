@@ -245,6 +245,8 @@ export interface TagsSelectorProps {
   onChange: (tagIds: string[]) => void;
   /** Error message to display */
   error?: string;
+  /** Optional id for label association (a11y) */
+  id?: string;
 }
 
 /**

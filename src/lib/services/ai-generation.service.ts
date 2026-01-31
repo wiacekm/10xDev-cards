@@ -258,8 +258,7 @@ function tryRepairTruncatedJson(jsonStr: string): string {
   let inString = false;
   let escape = false;
   let quote: string | null = null;
-  for (let i = 0; i < repaired.length; i++) {
-    const c = repaired[i];
+  for (const c of repaired) {
     if (escape) {
       escape = false;
       continue;
@@ -299,7 +298,6 @@ function tryRepairTruncatedJson(jsonStr: string): string {
  * @throws AIServiceError if response is invalid
  */
 function parseAIResponse(content: string, availableTags: TagReference[]): GeneratedCardDTO[] {
-  let parsed: AIResponse;
   const jsonStr = extractJsonFromContent(content);
 
   const tryParse = (str: string): AIResponse | null => {
@@ -310,17 +308,11 @@ function parseAIResponse(content: string, availableTags: TagReference[]): Genera
     }
   };
 
-  const parsedOrNull = tryParse(jsonStr) ?? tryParse(tryRepairTruncatedJson(jsonStr));
+  const parsed = tryParse(jsonStr) ?? tryParse(tryRepairTruncatedJson(jsonStr));
 
-  if (!parsedOrNull) {
-    console.error("[AIGenerationService.parseAIResponse] Invalid JSON:", {
-      content: content.substring(0, 500),
-      timestamp: new Date().toISOString(),
-    });
+  if (!parsed) {
     throw new AIServiceError("AI returned invalid JSON response");
   }
-
-  parsed = parsedOrNull;
 
   if (!parsed.cards || !Array.isArray(parsed.cards)) {
     throw new AIServiceError("AI response missing cards array");

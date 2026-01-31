@@ -6,7 +6,7 @@
  */
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { FlashcardsFilterState, FlashcardsQueryParams, UseFlashcardsQueryReturn } from "../types";
+import type { FlashcardsFilterState, UseFlashcardsQueryReturn } from "../types";
 import { ITEMS_PER_PAGE } from "../types";
 import type {
   FlashcardListItemDTO,

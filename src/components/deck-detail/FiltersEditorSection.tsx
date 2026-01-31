@@ -72,10 +72,11 @@ export function FiltersEditorSection({
       <CardContent className="space-y-6">
         {/* Tags selector */}
         <div className="space-y-2">
-          <label className="text-sm font-medium">
+          <label htmlFor="deck-filters-tags" className="text-sm font-medium">
             Tagi <span className="text-destructive">*</span>
           </label>
           <TagsSelector
+            id="deck-filters-tags"
             availableTags={availableTags}
             selectedTagIds={selectedTagIds}
             onChange={onTagsChange}

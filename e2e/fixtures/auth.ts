@@ -18,7 +18,7 @@ export const TEST_USER = {
  */
 export const test = base.extend<{
   loginPage: LoginPage;
-  authenticatedPage: void;
+  authenticatedPage: undefined;
 }>({
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
@@ -30,7 +30,7 @@ export const test = base.extend<{
     await loginPage.goto();
     await loginPage.login(TEST_USER.email, TEST_USER.password);
     await page.waitForURL(/\/(app\/dashboard|app)/);
-    await use();
+    await use(undefined);
   },
 });
 

@@ -190,7 +190,7 @@ describe("LoginForm", () => {
         expect(screen.getByRole("button", { name: /logowanie/i })).toBeInTheDocument();
       });
 
-      resolveFetch!(new Response(JSON.stringify({}), { status: 200 }));
+      if (resolveFetch) resolveFetch(new Response(JSON.stringify({}), { status: 200 }));
       await submitPromise;
     });
   });

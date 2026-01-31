@@ -161,7 +161,7 @@ describe("RegisterForm", () => {
         expect(screen.getByRole("button", { name: /rejestrowanie/i })).toBeInTheDocument();
       });
 
-      resolveFetch!(new Response(JSON.stringify({}), { status: 200 }));
+      if (resolveFetch) resolveFetch(new Response(JSON.stringify({}), { status: 200 }));
       await submitPromise;
     });
   });

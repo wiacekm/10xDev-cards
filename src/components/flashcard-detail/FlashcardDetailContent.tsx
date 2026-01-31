@@ -41,7 +41,6 @@ export function FlashcardDetailContent({ flashcardId }: FlashcardDetailContentPr
     isDeleting,
     isRollingBack,
     isDirty,
-    canRollback,
     updateField,
     saveFlashcard,
     deleteFlashcard,
@@ -50,7 +49,7 @@ export function FlashcardDetailContent({ flashcardId }: FlashcardDetailContentPr
   } = useFlashcardDetail(flashcardId);
 
   // Unsaved changes warning
-  const { showDialog, setShowDialog, confirmLeave, cancelLeave } = useUnsavedChangesWarning(isDirty);
+  const { showDialog, setShowDialog, confirmLeave } = useUnsavedChangesWarning(isDirty);
 
   // Keyboard shortcuts
   const handleSave = useCallback(async () => {

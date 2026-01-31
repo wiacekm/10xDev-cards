@@ -8,7 +8,7 @@
 import { useState, useMemo, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { UseAddCardsReturn, FlashcardListItemDTO } from "../types";
+import type { UseAddCardsReturn } from "../types";
 import { searchFlashcards, addCardsToDeck } from "../api";
 import { deckDetailQueryKeys } from "./useDeckDetail";
 import { useDebounce } from "@/components/decks/hooks/useDebounce";

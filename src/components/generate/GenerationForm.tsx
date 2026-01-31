@@ -85,6 +85,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
         return { ...prev, [field]: error };
       }
       const { [field]: _, ...rest } = prev;
+      void _;
       return rest;
     });
     return error === null;
@@ -106,6 +107,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
       } else {
         setErrors((prev) => {
           const { inputText: _, ...rest } = prev;
+          void _;
           return rest;
         });
       }

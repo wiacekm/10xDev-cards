@@ -9,12 +9,9 @@ import type {
   DecksFilterState,
   UseDecksQueryReturn,
   UseDeckMutationsReturn,
-  DeckListItemDTO,
   TagDTO,
   CreateDeckCommand,
   UpdateDeckCommand,
-  DeckDetailDTO,
-  SuccessResponse,
 } from "../types";
 import { fetchDecks, fetchTags, createDeck, updateDeck, deleteDeck, fetchDynamicDeckCount } from "../api";
 
@@ -155,11 +152,6 @@ export function useDeckMutations(): UseDeckMutationsReturn {
 // ============================================================================
 // DYNAMIC DECK COUNT HOOK
 // ============================================================================
-
-/**
- * Debounce delay for live count queries (ms)
- */
-const COUNT_DEBOUNCE_MS = 500;
 
 /**
  * Hook for fetching dynamic deck card count with debouncing

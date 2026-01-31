@@ -6,7 +6,6 @@
  */
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useMemo } from "react";
 import { Toaster } from "sonner";
 import type { FlashcardsLibraryProps } from "./types";
 import { FlashcardsLibraryContent } from "./FlashcardsLibraryContent";

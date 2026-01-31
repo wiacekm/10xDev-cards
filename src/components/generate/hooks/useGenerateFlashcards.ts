@@ -65,6 +65,7 @@ function createInitialFormData(): GenerationFormData {
  * @returns Complete state and actions for generation flow
  */
 export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFlashcardsReturn {
+  void initialTags; // Reserved for future use (e.g. pre-selecting tags)
   // View state
   const [viewState, setViewState] = useState<GenerationViewState>("idle");
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderWithProviders, screen } from "@/test/test-utils";
+import { renderWithProviders } from "@/test/test-utils";
 import { Toaster } from "./sonner";
 
 vi.mock("next-themes", () => ({

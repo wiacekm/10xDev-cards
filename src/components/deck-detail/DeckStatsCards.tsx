@@ -35,7 +35,7 @@ export function DeckStatsCards({ totalCards, dueCards }: DeckStatsCardsProps) {
             </div>
             <div>
               <p className="text-sm font-medium text-muted-foreground">Wszystkich kart</p>
-              <p className="text-2xl font-bold">{totalCards}</p>
+              <p className="text-2xl font-bold">{formatCardCount(totalCards)}</p>
             </div>
           </div>
         </CardContent>
@@ -59,7 +59,7 @@ export function DeckStatsCards({ totalCards, dueCards }: DeckStatsCardsProps) {
             <div>
               <p className="text-sm font-medium text-muted-foreground">Do nauki</p>
               <p className={cn("text-2xl font-bold", hasDueCards && "text-orange-600 dark:text-orange-400")}>
-                {dueCards}
+                {formatCardCount(dueCards)}
               </p>
             </div>
           </div>

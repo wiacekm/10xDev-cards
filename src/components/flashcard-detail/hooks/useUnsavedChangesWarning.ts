@@ -67,6 +67,7 @@ export function useUnsavedChangesWarning(isDirty: boolean): UseUnsavedChangesWar
   const confirmLeave = useCallback(() => {
     setShowDialog(false);
     if (pendingNavigation) {
+      // eslint-disable-next-line react-compiler/react-compiler -- intentional redirect on confirm
       window.location.href = pendingNavigation;
     }
     setPendingNavigation(null);

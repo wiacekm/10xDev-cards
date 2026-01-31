@@ -14,7 +14,7 @@ import type { TagsSelectorProps } from "./types";
 /**
  * Multi-select tags component with search functionality
  */
-export function TagsSelector({ availableTags, selectedTagIds, onChange, error }: TagsSelectorProps) {
+export function TagsSelector({ availableTags, selectedTagIds, onChange, error, id }: TagsSelectorProps) {
   const [open, setOpen] = useState(false);
 
   // Get selected tag objects
@@ -44,6 +44,7 @@ export function TagsSelector({ availableTags, selectedTagIds, onChange, error }:
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
+            id={id}
             variant="outline"
             role="combobox"
             aria-expanded={open}

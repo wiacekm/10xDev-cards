@@ -242,7 +242,8 @@ export function useFlashcardDetail(flashcardId: string): UseFlashcardDetailRetur
 
       toast.success("Fiszka została usunięta");
 
-      // Navigate to library
+      // Navigate to library (intentional global mutation after success)
+      // eslint-disable-next-line react-compiler/react-compiler -- post-mutation redirect
       window.location.href = "/app/library";
     },
     onError: (error) => {

@@ -17,7 +17,7 @@ const NormalChild = () => <div>Normal content</div>;
 
 describe("ErrorBoundary", () => {
   beforeEach(() => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(vi.fn());
   });
 
   afterEach(() => {

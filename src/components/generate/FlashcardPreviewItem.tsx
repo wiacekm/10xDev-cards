@@ -109,7 +109,18 @@ export function FlashcardPreviewItem({
     >
       <div className="flex items-start gap-3 py-4">
         {/* Selection checkbox - outside accordion trigger to avoid nested buttons */}
-        <div onClick={handleCheckboxClick} className="pt-0.5">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={handleCheckboxClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleCheckboxClick(e as unknown as React.MouseEvent<HTMLDivElement>);
+            }
+          }}
+          className="pt-0.5"
+        >
           <Checkbox
             checked={isSelected}
             onCheckedChange={handleCheckboxChange}
@@ -203,7 +214,9 @@ export function FlashcardPreviewItem({
           {card.source?.excerpt && (
             <div className="space-y-2 pt-2 border-t">
               <Label className="text-muted-foreground">Source Excerpt</Label>
-              <p className="text-xs text-muted-foreground bg-muted/50 p-2 rounded-md">"{card.source.excerpt}"</p>
+              <p className="text-xs text-muted-foreground bg-muted/50 p-2 rounded-md">
+                &quot;{card.source.excerpt}&quot;
+              </p>
             </div>
           )}
         </div>

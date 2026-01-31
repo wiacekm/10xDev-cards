@@ -38,12 +38,12 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   const { filters, setFilters, clearFilters, hasActiveFilters } = useFlashcardFilters();
 
   // Data fetching with React Query
-  const { data, isLoading, isFetching, error, refetch } = useFlashcardsQuery(filters);
+  const { data, isLoading, error, refetch } = useFlashcardsQuery(filters);
   const { data: tags = [] } = useAvailableTagsQuery(initialTags);
   const { data: decks = [] } = useAvailableDecksQuery(initialDecks);
 
   // Extract flashcards and pagination from response
-  const flashcards = data?.data ?? [];
+  const flashcards = useMemo(() => data?.data ?? [], [data?.data]);
   const pagination = data?.pagination;
   const totalPages = pagination?.total_pages ?? 1;
 
@@ -184,14 +184,11 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   /**
    * Confirm add to deck operation
    */
-  const handleAddToDeckConfirm = useCallback(
-    async (deckId: string) => {
-      // TODO: Implement when deck API is available
-      toast.info("Funkcja dodawania do talii będzie dostępna wkrótce");
-      setAddToDeckDialogOpen(false);
-    },
-    [selectedIds]
-  );
+  const handleAddToDeckConfirm = useCallback(async () => {
+    // TODO: Implement when deck API is available
+    toast.info("Funkcja dodawania do talii będzie dostępna wkrótce");
+    setAddToDeckDialogOpen(false);
+  }, []);
 
   /**
    * Handle select all toggle
@@ -211,11 +208,14 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
    * Handle individual selection toggle (memoized for table row performance)
    */
   const handleSelectionChange = useCallback(
-    (id: string, selected: boolean) => {
+    (id: string) => {
       toggleSelection(id);
     },
     [toggleSelection]
   );
+
+  // Filter manual decks for AddToDeckDialog (must be before any early return for hooks order)
+  const manualDecks = useMemo(() => decks.filter((d) => d.type === "manual"), [decks]);
 
   // ============================================================================
   // RENDER
@@ -241,12 +241,8 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
     );
   }
 
-  // Filter manual decks for AddToDeckDialog (memoized)
-  const manualDecks = useMemo(() => decks.filter((d) => d.type === "manual"), [decks]);
-
   return (
     <div className="flex flex-col gap-6" role="main" data-testid="library-page">
-      {/* Header */}
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" data-testid="library-heading">
           Moja Biblioteka
@@ -256,9 +252,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
         </p>
       </header>
 
-      {/* Toolbar: Search + Filters + Sort */}
       <div className="flex flex-col gap-4">
-        {/* Search and Sort row */}
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <SearchBar value={filters.q} onChange={handleSearchChange} isLoading={isFetching} />

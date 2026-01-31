@@ -81,7 +81,7 @@ export interface ErrorResponse {
   error: {
     code: string;
     message: string;
-    details?: Record<string, any>;
+    details?: Record<string, unknown>;
   };
   timestamp: string;
 }
@@ -128,7 +128,7 @@ export interface UserProfileDTO {
   id: string;
   email: string;
   role: UserRole;
-  preferences: Record<string, any>;
+  preferences: Record<string, unknown>;
   created_at: string;
   updated_at: string;
 }
@@ -138,7 +138,7 @@ export interface UserProfileDTO {
  * Endpoint: PATCH /api/users/me
  */
 export interface UpdateUserPreferencesCommand {
-  preferences: Record<string, any>;
+  preferences: Record<string, unknown>;
 }
 
 /**
@@ -147,7 +147,7 @@ export interface UpdateUserPreferencesCommand {
  */
 export interface UpdateUserPreferencesResponseDTO {
   id: string;
-  preferences: Record<string, any>;
+  preferences: Record<string, unknown>;
   updated_at: string;
 }
 
@@ -716,7 +716,7 @@ export interface ReviewLogDTO {
  */
 export interface SystemSettingDTO {
   key: string;
-  value: Record<string, any>;
+  value: Record<string, unknown>;
   description: string | null;
   updated_at: string;
 }
@@ -734,7 +734,7 @@ export interface SystemSettingsListDTO {
  * Endpoint: PUT /api/admin/settings/:key
  */
 export interface UpdateSystemSettingCommand {
-  value: Record<string, any>;
+  value: Record<string, unknown>;
   description?: string;
 }
 

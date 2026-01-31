@@ -8,9 +8,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderWithProviders, screen } from "@/test/test-utils";
 import { DeckDetailContent } from "./DeckDetailContent";
-import type { UseDeckDetailReturn } from "./types";
-import type { DeckDetailDTO } from "./types";
-import type { TagDTO } from "./types";
+import type { UseDeckDetailReturn, DeckDetailDTO } from "./types";
 
 vi.mock("./hooks/useDeckDetail", () => ({
   useDeckDetail: vi.fn(),

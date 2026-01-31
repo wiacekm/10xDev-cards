@@ -48,10 +48,10 @@ export function EditDeckDialog({
   open,
   onOpenChange,
   deck,
-  availableTags: _availableTags, // Preserved for future dynamic deck support
+  availableTags: _availableTags,
   onSuccess,
 }: EditDeckDialogProps) {
-  // Mutation hook
+  void _availableTags; // Preserved for future dynamic deck support
   const { updateDeck } = useDeckMutations();
 
   // Form setup

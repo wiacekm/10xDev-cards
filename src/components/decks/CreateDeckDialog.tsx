@@ -5,7 +5,7 @@
  * but disabled until the backend schema is updated.
  */
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Info } from "lucide-react";
@@ -47,10 +47,10 @@ type FormData = z.infer<typeof CreateDeckFormSchema>;
 export function CreateDeckDialog({
   open,
   onOpenChange,
-  availableTags: _availableTags, // Preserved for future dynamic deck support
+  availableTags: _availableTags,
   onSuccess,
 }: CreateDeckDialogProps) {
-  // Mutation hook
+  void _availableTags; // Preserved for future dynamic deck support
   const { createDeck } = useDeckMutations();
 
   // Form setup

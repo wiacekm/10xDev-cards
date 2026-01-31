@@ -33,15 +33,6 @@ function calculatePercentage(used: number, limit: number): number {
 }
 
 /**
- * Get progress bar color based on percentage
- */
-function getProgressColor(percentage: number): string {
-  if (percentage >= 90) return "bg-destructive";
-  if (percentage >= 75) return "bg-yellow-500";
-  return "";
-}
-
-/**
  * Loading skeleton for the widget
  */
 function LimitsWidgetSkeleton() {

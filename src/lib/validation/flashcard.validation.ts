@@ -137,14 +137,14 @@ export type UpdateFlashcardInput = z.infer<typeof UpdateFlashcardSchema>;
 // ============================================================================
 
 /**
- * Valid sort fields for flashcard listing.
+ * Valid sort fields for flashcard listing (used in list schema).
  */
-const sortFieldSchema = z.enum(["created_at", "updated_at", "due"]);
+export const sortFieldSchema = z.enum(["created_at", "updated_at", "due"]);
 
 /**
- * Valid sort directions.
+ * Valid sort directions (used in list schema).
  */
-const sortDirectionSchema = z.enum(["asc", "desc"]);
+export const sortDirectionSchema = z.enum(["asc", "desc"]);
 
 /**
  * Valid card states from FSRS algorithm.

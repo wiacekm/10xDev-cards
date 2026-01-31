@@ -25,8 +25,8 @@ export function DeleteConfirmDialog({ open, onOpenChange, deckName, onConfirm, i
         <AlertDialogHeader>
           <AlertDialogTitle>Czy na pewno chcesz usunąć talię?</AlertDialogTitle>
           <AlertDialogDescription>
-            Talia <span className="font-medium">„{deckName}"</span> zostanie zarchiwizowana. Wszystkie karty pozostaną w
-            bibliotece i będą dostępne do dodania do innych talii.
+            Talia <span className="font-medium">„{deckName}&quot;</span> zostanie zarchiwizowana. Wszystkie karty
+            pozostaną w bibliotece i będą dostępne do dodania do innych talii.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -65,7 +65,7 @@ export function useDashboardData(): {
         }
       : null;
 
-  const startSession = useCallback(async (_deckId: string) => {
+  const startSession = useCallback(async () => {
     // POST /api/sessions not implemented - no-op; UI disables the button
     return;
   }, []);

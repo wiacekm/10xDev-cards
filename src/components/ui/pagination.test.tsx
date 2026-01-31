@@ -62,7 +62,7 @@ describe("Pagination", () => {
     });
 
     it("renders ellipsis with data-slot", () => {
-      const { container } = renderWithProviders(
+      renderWithProviders(
         <Pagination>
           <PaginationContent>
             <PaginationItem>

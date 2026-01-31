@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { renderWithProviders, screen, userEvent } from "@/test/test-utils";
+import { renderWithProviders, screen } from "@/test/test-utils";
 import { DynamicDeckContent } from "./DynamicDeckContent";
 import type { TagDTO } from "./types";
 

@@ -26,16 +26,6 @@ function formatCardCount(count: number): string {
 }
 
 /**
- * Format due count with proper Polish pluralization
- */
-function formatDueCount(count: number): string {
-  if (count === 0) return "brak do powtórki";
-  if (count === 1) return "1 do powtórki";
-  if (count >= 2 && count <= 4) return `${count} do powtórki`;
-  return `${count} do powtórki`;
-}
-
-/**
  * Truncate text to specified length
  */
 function truncateText(text: string | null, maxLength: number): string {

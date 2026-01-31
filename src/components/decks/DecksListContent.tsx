@@ -5,7 +5,7 @@
  * This is separated from the main component to allow QueryClientProvider to wrap it.
  */
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
 import type { DecksListProps, DeckListItemDTO } from "./types";
 import { useDecksFilters, useDecksQuery, useAvailableTagsQuery, useDeckMutations } from "./hooks";
@@ -27,7 +27,7 @@ export function DecksListContent({ initialTags }: DecksListProps) {
   const { filters, updateFilters, hasActiveFilters } = useDecksFilters();
 
   // Data fetching with React Query
-  const { data: decks, isLoading, isFetching, error, refetch } = useDecksQuery(filters);
+  const { data: decks, isLoading, error, refetch } = useDecksQuery(filters);
   const { data: tags = [] } = useAvailableTagsQuery(initialTags);
 
   // Mutation hooks

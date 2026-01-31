@@ -46,7 +46,9 @@ export function LoadingOverlay({
         </Alert>
 
         {/* Helpful tips */}
-        <p className="text-xs text-muted-foreground">Please don't close this page while generation is in progress.</p>
+        <p className="text-xs text-muted-foreground">
+          Please don&apos;t close this page while generation is in progress.
+        </p>
       </div>
     </div>
   );

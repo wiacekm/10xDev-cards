@@ -5,7 +5,7 @@
  */
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { UseDeckDetailReturn, DeckDetailDTO, FlashcardListItemDTO } from "../types";
+import type { UseDeckDetailReturn } from "../types";
 import { fetchDeckDetail, fetchDeckCards } from "../api";
 
 // ============================================================================
@@ -32,8 +32,6 @@ export const deckDetailQueryKeys = {
  * @returns Deck data, cards, loading state, error, and refetch function
  */
 export function useDeckDetail(deckId: string): UseDeckDetailReturn {
-  const queryClient = useQueryClient();
-
   // Fetch deck details
   const deckQuery = useQuery({
     queryKey: deckDetailQueryKeys.detail(deckId),

@@ -5,7 +5,7 @@
  */
 
 import { useMemo } from "react";
-import type { ManualDeckContentProps, FlashcardListItemDTO } from "./types";
+import type { ManualDeckContentProps } from "./types";
 import { useDeckDetail } from "./hooks/useDeckDetail";
 import { AddCardsSection } from "./AddCardsSection";
 import { CurrentCardsSection } from "./CurrentCardsSection";
@@ -21,7 +21,7 @@ export function ManualDeckContent({ deckId, onCardsUpdated }: ManualDeckContentP
   const currentCardIds = useMemo(() => cards.map((card) => card.id), [cards]);
 
   // Handle cards added - trigger refresh
-  const handleCardsAdded = (count: number) => {
+  const handleCardsAdded = () => {
     onCardsUpdated();
   };
 

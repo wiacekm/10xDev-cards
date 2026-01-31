@@ -88,7 +88,7 @@ describe("Command", () => {
     });
 
     it("renders CommandSeparator", () => {
-      const { container } = renderWithProviders(
+      renderWithProviders(
         <Command>
           <CommandList>
             <CommandGroup>

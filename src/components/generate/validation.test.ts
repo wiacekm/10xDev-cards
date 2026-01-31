@@ -110,7 +110,8 @@ describe("validation", () => {
       };
       const result = validateGenerationForm(data);
       expect(result).not.toBeNull();
-      expect(Object.keys(result!).length).toBeGreaterThan(0);
+      expect(result).toBeDefined();
+      expect(Object.keys(result as Record<string, unknown>).length).toBeGreaterThan(0);
     });
   });
 
