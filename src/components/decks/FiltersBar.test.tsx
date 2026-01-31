@@ -14,9 +14,7 @@ describe("FiltersBar", () => {
 
   describe("Rendering", () => {
     it("should render type filter and archived toggle", () => {
-      renderWithProviders(
-        <FiltersBar filters={defaultFilters} onFiltersChange={vi.fn()} />
-      );
+      renderWithProviders(<FiltersBar filters={defaultFilters} onFiltersChange={vi.fn()} />);
       expect(screen.getByRole("combobox", { name: /Filtruj po typie/i })).toBeInTheDocument();
       expect(screen.getByRole("checkbox", { name: /Pokaż zarchiwizowane/i })).toBeInTheDocument();
     });

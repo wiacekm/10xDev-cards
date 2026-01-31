@@ -62,9 +62,7 @@ describe("FlashcardsTable", () => {
         isAllSelected={false}
       />
     );
-    expect(
-      screen.getByRole("checkbox", { name: "Zaznacz wszystkie fiszki na tej stronie" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Zaznacz wszystkie fiszki na tej stronie" })).toBeInTheDocument();
   });
 
   it("should show empty state when no flashcards", () => {
@@ -114,9 +112,7 @@ describe("FlashcardsTable", () => {
         isAllSelected={false}
       />
     );
-    await userEvent.click(
-      screen.getByRole("checkbox", { name: "Zaznacz wszystkie fiszki na tej stronie" })
-    );
+    await userEvent.click(screen.getByRole("checkbox", { name: "Zaznacz wszystkie fiszki na tej stronie" }));
     expect(onSelectAll).toHaveBeenCalled();
   });
 

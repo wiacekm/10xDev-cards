@@ -36,9 +36,7 @@ describe("FlashcardDetailHeader", () => {
 
     it("should call onRollbackClick when rollback menu item is clicked", async () => {
       const onRollbackClick = vi.fn();
-      renderWithProviders(
-        <FlashcardDetailHeader hasBackup onRollbackClick={onRollbackClick} />
-      );
+      renderWithProviders(<FlashcardDetailHeader hasBackup onRollbackClick={onRollbackClick} />);
       await userEvent.click(screen.getByRole("button", { name: /Więcej opcji/i }));
       await userEvent.click(screen.getByText("Przywróć poprzednią wersję"));
       expect(onRollbackClick).toHaveBeenCalledTimes(1);

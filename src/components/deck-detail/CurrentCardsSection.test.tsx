@@ -66,9 +66,7 @@ describe("CurrentCardsSection", () => {
     it("should render description about clicking row", () => {
       renderWithProviders(<CurrentCardsSection {...defaultProps} />);
 
-      expect(
-        screen.getByText(/kliknij wiersz, aby przejść do szczegółów fiszki/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/kliknij wiersz, aby przejść do szczegółów fiszki/i)).toBeInTheDocument();
     });
   });
 
@@ -82,9 +80,7 @@ describe("CurrentCardsSection", () => {
 
   describe("Rendering – empty state", () => {
     it("should show empty state when cards length is 0 and not loading", () => {
-      renderWithProviders(
-        <CurrentCardsSection {...defaultProps} cards={[]} />
-      );
+      renderWithProviders(<CurrentCardsSection {...defaultProps} cards={[]} />);
 
       expect(screen.getByText(/ta talia nie zawiera jeszcze żadnych fiszek/i)).toBeInTheDocument();
       expect(screen.getByText(/wyszukaj i dodaj fiszki powyżej/i)).toBeInTheDocument();
@@ -105,9 +101,7 @@ describe("CurrentCardsSection", () => {
       const user = userEvent.setup();
       renderWithProviders(<CurrentCardsSection {...defaultProps} />);
 
-      await user.click(
-        screen.getByRole("button", { name: /usuń fiszkę z talii: card one/i })
-      );
+      await user.click(screen.getByRole("button", { name: /usuń fiszkę z talii: card one/i }));
 
       const dialog = screen.getByRole("alertdialog", { name: /usuń fiszkę z talii/i });
       expect(dialog).toBeInTheDocument();
@@ -124,13 +118,9 @@ describe("CurrentCardsSection", () => {
       } as unknown as UseRemoveCardReturn);
 
       const user = userEvent.setup();
-      renderWithProviders(
-        <CurrentCardsSection {...defaultProps} onCardRemoved={onCardRemoved} />
-      );
+      renderWithProviders(<CurrentCardsSection {...defaultProps} onCardRemoved={onCardRemoved} />);
 
-      await user.click(
-        screen.getByRole("button", { name: /usuń fiszkę z talii: card one/i })
-      );
+      await user.click(screen.getByRole("button", { name: /usuń fiszkę z talii: card one/i }));
       await user.click(screen.getByRole("button", { name: /usuń z talii/i }));
 
       expect(removeCard).toHaveBeenCalledWith("id-1");

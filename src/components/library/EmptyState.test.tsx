@@ -30,9 +30,7 @@ describe("EmptyState", () => {
     it("should render title and description for no-results", () => {
       renderWithProviders(<EmptyState variant="no-results" />);
       expect(screen.getByRole("heading", { name: "Brak wyników" })).toBeInTheDocument();
-      expect(
-        screen.getByText(/Nie znaleziono fiszek pasujących do wybranych filtrów/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Nie znaleziono fiszek pasujących do wybranych filtrów/i)).toBeInTheDocument();
     });
 
     it("should show clear filters button when onClearFilters is provided", async () => {

@@ -42,9 +42,7 @@ describe("FiltersEditorSection", () => {
       renderWithProviders(<FiltersEditorSection {...defaultProps} />);
 
       expect(screen.getByText("Filtry talii")).toBeInTheDocument();
-      expect(
-        screen.getByText(/wybierz tagi, które określają jakie fiszki należą do tej talii/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wybierz tagi, które określają jakie fiszki należą do tej talii/i)).toBeInTheDocument();
     });
 
     it("should render Tagi label", () => {
@@ -68,9 +66,7 @@ describe("FiltersEditorSection", () => {
         error: null,
       });
 
-      renderWithProviders(
-        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />
-      );
+      renderWithProviders(<FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />);
 
       expect(screen.getByText(/fiszek pasuje do wybranych tagów/i)).toBeInTheDocument();
       expect(screen.getByText("5")).toBeInTheDocument();
@@ -83,9 +79,7 @@ describe("FiltersEditorSection", () => {
         error: null,
       });
 
-      renderWithProviders(
-        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />
-      );
+      renderWithProviders(<FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />);
 
       expect(screen.getByText(/fiszka pasuje do wybranych tagów/i)).toBeInTheDocument();
     });
@@ -97,13 +91,9 @@ describe("FiltersEditorSection", () => {
         error: null,
       });
 
-      renderWithProviders(
-        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />
-      );
+      renderWithProviders(<FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} />);
 
-      expect(
-        screen.getByText(/brak fiszek pasujących do wybranych tagów/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/brak fiszek pasujących do wybranych tagów/i)).toBeInTheDocument();
     });
   });
 
@@ -114,16 +104,12 @@ describe("FiltersEditorSection", () => {
     });
 
     it("should disable save when not dirty", () => {
-      renderWithProviders(
-        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} isDirty={false} />
-      );
+      renderWithProviders(<FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} isDirty={false} />);
       expect(screen.getByRole("button", { name: /zapisz filtry/i })).toBeDisabled();
     });
 
     it("should enable save when tags selected and dirty", () => {
-      renderWithProviders(
-        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} isDirty={true} />
-      );
+      renderWithProviders(<FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} isDirty={true} />);
       expect(screen.getByRole("button", { name: /zapisz filtry/i })).not.toBeDisabled();
     });
 
@@ -141,12 +127,7 @@ describe("FiltersEditorSection", () => {
       const user = userEvent.setup();
 
       renderWithProviders(
-        <FiltersEditorSection
-          {...defaultProps}
-          selectedTagIds={["t1"]}
-          isDirty={true}
-          onSave={onSave}
-        />
+        <FiltersEditorSection {...defaultProps} selectedTagIds={["t1"]} isDirty={true} onSave={onSave} />
       );
 
       await user.click(screen.getByRole("button", { name: /zapisz filtry/i }));

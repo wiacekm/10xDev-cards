@@ -8,12 +8,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import {
-  validateFormField,
-  validateGenerationForm,
-  validateEditedCard,
-  GenerationFormSchema,
-} from "./validation";
+import { validateFormField, validateGenerationForm, validateEditedCard, GenerationFormSchema } from "./validation";
 
 describe("validation", () => {
   describe("validateFormField - inputText (BVA-01)", () => {
@@ -84,9 +79,7 @@ describe("validation", () => {
     });
 
     it("returns null for valid UUID array", () => {
-      const result = validateFormField("selectedTagIds", [
-        "550e8400-e29b-41d4-a716-446655440000",
-      ]);
+      const result = validateFormField("selectedTagIds", ["550e8400-e29b-41d4-a716-446655440000"]);
       expect(result).toBeNull();
     });
 

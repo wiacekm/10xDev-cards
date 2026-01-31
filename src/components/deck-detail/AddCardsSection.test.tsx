@@ -75,9 +75,7 @@ describe("AddCardsSection", () => {
       renderWithProviders(<AddCardsSection {...defaultProps} />);
 
       expect(screen.getByText("Dodaj fiszki")).toBeInTheDocument();
-      expect(
-        screen.getByText(/wyszukaj fiszki w bibliotece i dodaj je do tej talii/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wyszukaj fiszki w bibliotece i dodaj je do tej talii/i)).toBeInTheDocument();
     });
 
     it("should render search input with placeholder and aria-label", () => {
@@ -109,9 +107,7 @@ describe("AddCardsSection", () => {
 
       renderWithProviders(<AddCardsSection {...defaultProps} />);
 
-      expect(
-        screen.getByText(/wpisz co najmniej 2 znaki, aby wyszukać fiszki/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wpisz co najmniej 2 znaki, aby wyszukać fiszki/i)).toBeInTheDocument();
     });
 
     it("should show hint when query has 1 character (hasQuery false)", () => {
@@ -124,9 +120,7 @@ describe("AddCardsSection", () => {
 
       renderWithProviders(<AddCardsSection {...defaultProps} />);
 
-      expect(
-        screen.getByText(/wpisz co najmniej 2 znaki, aby wyszukać fiszki/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wpisz co najmniej 2 znaki, aby wyszukać fiszki/i)).toBeInTheDocument();
     });
   });
 
@@ -145,10 +139,7 @@ describe("AddCardsSection", () => {
   });
 
   describe("Rendering – search results", () => {
-    const mockResults = [
-      createFlashcard("id-1", "First flashcard"),
-      createFlashcard("id-2", "Second flashcard"),
-    ];
+    const mockResults = [createFlashcard("id-1", "First flashcard"), createFlashcard("id-2", "Second flashcard")];
 
     it("should display search results count when results exist", () => {
       vi.mocked(useAddCards).mockReturnValue({
@@ -177,9 +168,7 @@ describe("AddCardsSection", () => {
     });
 
     it("should display plural form for 5+ results", () => {
-      const fiveResults = Array.from({ length: 5 }, (_, i) =>
-        createFlashcard(`id-${i}`, `Card ${i}`)
-      );
+      const fiveResults = Array.from({ length: 5 }, (_, i) => createFlashcard(`id-${i}`, `Card ${i}`));
       vi.mocked(useAddCards).mockReturnValue({
         ...defaultMockReturn,
         searchQuery: "test",
@@ -218,9 +207,7 @@ describe("AddCardsSection", () => {
 
       renderWithProviders(<AddCardsSection {...defaultProps} />);
 
-      expect(
-        screen.getByText(/nie znaleziono fiszek pasujących do zapytania/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/nie znaleziono fiszek pasujących do zapytania/i)).toBeInTheDocument();
     });
   });
 
@@ -233,13 +220,9 @@ describe("AddCardsSection", () => {
         isSearching: false,
       });
 
-      renderWithProviders(
-        <AddCardsSection {...defaultProps} currentCardIds={["some-id"]} />
-      );
+      renderWithProviders(<AddCardsSection {...defaultProps} currentCardIds={["some-id"]} />);
 
-      expect(
-        screen.getByText(/wszystkie pasujące fiszki są już w tej talii/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wszystkie pasujące fiszki są już w tej talii/i)).toBeInTheDocument();
     });
   });
 

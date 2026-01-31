@@ -16,12 +16,7 @@ describe("FlashcardsLibrary", () => {
   });
 
   it("should render with initial tags and decks when provided", () => {
-    renderWithProviders(
-      <FlashcardsLibrary
-        initialTags={[{ id: "t1", name: "JS" }]}
-        initialDecks={[]}
-      />
-    );
+    renderWithProviders(<FlashcardsLibrary initialTags={[{ id: "t1", name: "JS" }]} initialDecks={[]} />);
     expect(screen.getByRole("heading", { name: "Moja Biblioteka" })).toBeInTheDocument();
   });
 });

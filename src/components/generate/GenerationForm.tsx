@@ -279,7 +279,14 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
       )}
 
       {/* Submit button */}
-      <Button type="submit" size="lg" className="w-full" disabled={!canSubmit} aria-describedby="submit-hint" data-testid="generate-submit-button">
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full"
+        disabled={!canSubmit}
+        aria-describedby="submit-hint"
+        data-testid="generate-submit-button"
+      >
         {isGenerating ? (
           <>
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />

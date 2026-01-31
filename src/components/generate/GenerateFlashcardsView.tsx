@@ -106,8 +106,12 @@ function GenerateFlashcardsViewInner() {
     <div className="flex flex-col gap-6" data-testid="generate-page">
       {/* Header */}
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight" data-testid="generate-heading">Generate Flashcards</h1>
-        <p className="text-muted-foreground" data-testid="generate-description">Paste your study material and let AI create flashcards for you.</p>
+        <h1 className="text-3xl font-bold tracking-tight" data-testid="generate-heading">
+          Generate Flashcards
+        </h1>
+        <p className="text-muted-foreground" data-testid="generate-description">
+          Paste your study material and let AI create flashcards for you.
+        </p>
       </div>
 
       {/* Rate limit alert */}

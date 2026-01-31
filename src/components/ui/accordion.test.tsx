@@ -1,11 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderWithProviders, screen, userEvent } from "@/test/test-utils";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "./accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./accordion";
 
 describe("Accordion", () => {
   describe("Rendering", () => {

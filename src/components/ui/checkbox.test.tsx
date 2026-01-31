@@ -31,9 +31,7 @@ describe("Checkbox", () => {
     it("should call onCheckedChange when clicked", async () => {
       const user = userEvent.setup();
       const onCheckedChange = vi.fn();
-      renderWithProviders(
-        <Checkbox aria-label="Accept" onCheckedChange={onCheckedChange} />
-      );
+      renderWithProviders(<Checkbox aria-label="Accept" onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByRole("checkbox", { name: /accept/i }));
       expect(onCheckedChange).toHaveBeenCalledWith(true);
     });
@@ -41,9 +39,7 @@ describe("Checkbox", () => {
     it("should not call onCheckedChange when disabled", async () => {
       const user = userEvent.setup();
       const onCheckedChange = vi.fn();
-      renderWithProviders(
-        <Checkbox aria-label="Accept" disabled onCheckedChange={onCheckedChange} />
-      );
+      renderWithProviders(<Checkbox aria-label="Accept" disabled onCheckedChange={onCheckedChange} />);
       await user.click(screen.getByRole("checkbox", { name: /accept/i }));
       expect(onCheckedChange).not.toHaveBeenCalled();
     });

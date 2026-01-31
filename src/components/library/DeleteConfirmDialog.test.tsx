@@ -12,13 +12,7 @@ describe("DeleteConfirmDialog", () => {
   describe("Rendering", () => {
     it("should render title and description for single delete (count 1)", () => {
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={vi.fn()}
-          onConfirm={vi.fn()}
-          count={1}
-          isLoading={false}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={vi.fn()} onConfirm={vi.fn()} count={1} isLoading={false} />
       );
       expect(screen.getByRole("alertdialog", { name: "Usuń fiszkę" })).toBeInTheDocument();
       expect(
@@ -28,13 +22,7 @@ describe("DeleteConfirmDialog", () => {
 
     it("should render title and description for bulk delete (count > 1)", () => {
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={vi.fn()}
-          onConfirm={vi.fn()}
-          count={5}
-          isLoading={false}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={vi.fn()} onConfirm={vi.fn()} count={5} isLoading={false} />
       );
       expect(screen.getByRole("alertdialog", { name: "Usuń 5 fiszek" })).toBeInTheDocument();
       expect(
@@ -44,13 +32,7 @@ describe("DeleteConfirmDialog", () => {
 
     it("should show Anuluj and Usuń buttons when not loading", () => {
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={vi.fn()}
-          onConfirm={vi.fn()}
-          count={1}
-          isLoading={false}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={vi.fn()} onConfirm={vi.fn()} count={1} isLoading={false} />
       );
       expect(screen.getByRole("button", { name: "Anuluj" })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Usuń" })).toBeInTheDocument();
@@ -58,13 +40,7 @@ describe("DeleteConfirmDialog", () => {
 
     it("should show Usuwanie... and disable buttons when isLoading", () => {
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={vi.fn()}
-          onConfirm={vi.fn()}
-          count={1}
-          isLoading={true}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={vi.fn()} onConfirm={vi.fn()} count={1} isLoading={true} />
       );
       expect(screen.getByRole("button", { name: "Anuluj" })).toBeDisabled();
       expect(screen.getByText("Usuwanie...")).toBeInTheDocument();
@@ -75,13 +51,7 @@ describe("DeleteConfirmDialog", () => {
     it("should call onConfirm when Usuń is clicked", async () => {
       const onConfirm = vi.fn();
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={vi.fn()}
-          onConfirm={onConfirm}
-          count={1}
-          isLoading={false}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={vi.fn()} onConfirm={onConfirm} count={1} isLoading={false} />
       );
       await userEvent.click(screen.getByRole("button", { name: "Usuń" }));
       expect(onConfirm).toHaveBeenCalledTimes(1);
@@ -90,13 +60,7 @@ describe("DeleteConfirmDialog", () => {
     it("should call onOpenChange(false) when Anuluj is clicked", async () => {
       const onOpenChange = vi.fn();
       renderWithProviders(
-        <DeleteConfirmDialog
-          open={true}
-          onOpenChange={onOpenChange}
-          onConfirm={vi.fn()}
-          count={1}
-          isLoading={false}
-        />
+        <DeleteConfirmDialog open={true} onOpenChange={onOpenChange} onConfirm={vi.fn()} count={1} isLoading={false} />
       );
       await userEvent.click(screen.getByRole("button", { name: "Anuluj" }));
       expect(onOpenChange).toHaveBeenCalledWith(false);

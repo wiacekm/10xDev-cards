@@ -138,9 +138,15 @@ base.describe("Generate Page", () => {
     await generatePage.saveSelectedButton.click();
 
     // Assert (Then): success toast or redirect to Library
-    const toast = page.locator('[data-sonner-toast]').first();
-    const gotToast = await toast.waitFor({ state: "visible", timeout: 15_000 }).then(() => true).catch(() => false);
-    const gotRedirect = await page.waitForURL(/\/app\/library/, { timeout: 15_000 }).then(() => true).catch(() => false);
+    const toast = page.locator("[data-sonner-toast]").first();
+    const gotToast = await toast
+      .waitFor({ state: "visible", timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
+    const gotRedirect = await page
+      .waitForURL(/\/app\/library/, { timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
     expect(gotToast || gotRedirect).toBe(true);
 
     didCreateFlashcards = true; // Mark for cleanup (afterEach deletes newest flashcard)

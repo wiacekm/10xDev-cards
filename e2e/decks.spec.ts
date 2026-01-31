@@ -33,39 +33,40 @@ base.describe("Decks", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  base("DECK-07 Decks – widok strony talii: heading, przycisk Utwórz talię, empty state lub siatka", async ({
-    page,
-  }) => {
-    base.skip(
-      !process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD,
-      "Set TEST_USER_EMAIL and TEST_USER_PASSWORD in .env.test to run"
-    );
+  base(
+    "DECK-07 Decks – widok strony talii: heading, przycisk Utwórz talię, empty state lub siatka",
+    async ({ page }) => {
+      base.skip(
+        !process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD,
+        "Set TEST_USER_EMAIL and TEST_USER_PASSWORD in .env.test to run"
+      );
 
-    // Arrange (Given): log in with test user
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
-    await page.waitForURL(/\/(app\/dashboard|app)/);
+      // Arrange (Given): log in with test user
+      const loginPage = new LoginPage(page);
+      await loginPage.goto();
+      await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
+      await page.waitForURL(/\/(app\/dashboard|app)/);
 
-    const decksPage = new DecksPage(page);
+      const decksPage = new DecksPage(page);
 
-    // Act (When): navigate to decks and wait for content
-    await decksPage.goto();
-    await decksPage.waitForLoaded();
+      // Act (When): navigate to decks and wait for content
+      await decksPage.goto();
+      await decksPage.waitForLoaded();
 
-    // Assert (Then): URL is decks page
-    await expect(page).toHaveURL(/\/app\/decks/);
+      // Assert (Then): URL is decks page
+      await expect(page).toHaveURL(/\/app\/decks/);
 
-    // Assert: heading and create button are visible
-    await expect(decksPage.heading).toBeVisible();
-    await expect(decksPage.createButton).toBeVisible();
-    await expect(decksPage.createButton).toHaveText(/Utwórz talię/);
+      // Assert: heading and create button are visible
+      await expect(decksPage.heading).toBeVisible();
+      await expect(decksPage.createButton).toBeVisible();
+      await expect(decksPage.createButton).toHaveText(/Utwórz talię/);
 
-    // Assert: either empty state or grid is visible (not both at once; content depends on user data)
-    const emptyVisible = await decksPage.emptyState.isVisible();
-    const gridVisible = await decksPage.grid.isVisible();
-    expect(emptyVisible || gridVisible).toBe(true);
-  });
+      // Assert: either empty state or grid is visible (not both at once; content depends on user data)
+      const emptyVisible = await decksPage.emptyState.isVisible();
+      const gridVisible = await decksPage.grid.isVisible();
+      expect(emptyVisible || gridVisible).toBe(true);
+    }
+  );
 
   base("DECK-06 Decks – create manual deck, open detail, add cards", async ({ page }) => {
     base.skip(
@@ -90,7 +91,7 @@ base.describe("Decks", () => {
     await decksPage.deckDialogSubmit.click();
 
     await waitForToast(page, 10_000);
-    await expect(page.locator('[data-sonner-toast]')).toContainText(/utworzona/i);
+    await expect(page.locator("[data-sonner-toast]")).toContainText(/utworzona/i);
 
     // Navigate to the new deck (click deck card by name)
     const deckCardButton = decksPage.getDeckCardByName(deckName);
@@ -106,13 +107,16 @@ base.describe("Decks", () => {
 
     // Search for cards (min 2 chars) – use a short query that may return results
     await deckDetailPage.searchCardsToAdd("a ");
-    const checkboxVisible = await deckDetailPage.firstSearchResultCheckbox.waitFor({ state: "visible", timeout: 10_000 }).then(() => true).catch(() => false);
+    const checkboxVisible = await deckDetailPage.firstSearchResultCheckbox
+      .waitFor({ state: "visible", timeout: 10_000 })
+      .then(() => true)
+      .catch(() => false);
     base.skip(!checkboxVisible, "No search results – user may have no flashcards; add test data to run DECK-06");
 
     await deckDetailPage.firstSearchResultCheckbox.check();
     await deckDetailPage.addSelectedButton.click();
 
     // Assert (Then): success toast
-    await expect(page.locator('[data-sonner-toast]').first()).toContainText(/dodano|fiszk/i);
+    await expect(page.locator("[data-sonner-toast]").first()).toContainText(/dodano|fiszk/i);
   });
 });

@@ -19,8 +19,7 @@ describe("Breadcrumbs", () => {
     });
 
     it("should truncate long text with ellipsis", () => {
-      const longFront =
-        "This is a very long flashcard front text that exceeds the maximum length of fifty characters";
+      const longFront = "This is a very long flashcard front text that exceeds the maximum length of fifty characters";
       renderWithProviders(<Breadcrumbs flashcardFront={longFront} />);
       const span = screen.getByText(/\.\.\.$/);
       expect(span).toBeInTheDocument();

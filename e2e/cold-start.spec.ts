@@ -75,9 +75,15 @@ base.describe("Cold Start Flow 3.1", () => {
     await generatePage.saveSelectedButton.click();
 
     // 9. Assert: toast or redirect to Library
-    const toast = page.locator('[data-sonner-toast]').first();
-    const gotToast = await toast.waitFor({ state: "visible", timeout: 15_000 }).then(() => true).catch(() => false);
-    const gotRedirect = await page.waitForURL(/\/app\/library/, { timeout: 15_000 }).then(() => true).catch(() => false);
+    const toast = page.locator("[data-sonner-toast]").first();
+    const gotToast = await toast
+      .waitFor({ state: "visible", timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
+    const gotRedirect = await page
+      .waitForURL(/\/app\/library/, { timeout: 15_000 })
+      .then(() => true)
+      .catch(() => false);
     expect(gotToast || gotRedirect).toBe(true);
 
     // 10. Library – verify we arrived

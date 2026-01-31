@@ -47,7 +47,10 @@ export function BatchActionBar({
   );
 
   return (
-    <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b" data-testid="generate-batch-action-bar">
+    <div
+      className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
+      data-testid="generate-batch-action-bar"
+    >
       <div className="flex items-center justify-between gap-4 py-3">
         {/* Left side: Select all + count */}
         <div className="flex items-center gap-4">

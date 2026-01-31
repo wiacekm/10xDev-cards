@@ -13,10 +13,7 @@ import type { EmptyStateProps } from "./types";
 export function EmptyState({ variant, onClearFilters }: EmptyStateProps) {
   if (variant === "no-flashcards") {
     return (
-      <div
-        className="flex flex-col items-center justify-center py-16 text-center"
-        data-testid="library-empty-state"
-      >
+      <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="library-empty-state">
         <div className="rounded-full bg-muted p-4 mb-4">
           <FileQuestion className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
         </div>
@@ -36,10 +33,7 @@ export function EmptyState({ variant, onClearFilters }: EmptyStateProps) {
 
   // variant === 'no-results'
   return (
-    <div
-      className="flex flex-col items-center justify-center py-16 text-center"
-      data-testid="library-empty-state"
-    >
+    <div className="flex flex-col items-center justify-center py-16 text-center" data-testid="library-empty-state">
       <div className="rounded-full bg-muted p-4 mb-4">
         <Search className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
       </div>

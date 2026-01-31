@@ -58,9 +58,7 @@ describe("AddToDeckDialog", () => {
           selectedCount={1}
         />
       );
-      expect(
-        screen.getByText("Wybierz talię, do której chcesz dodać tę fiszkę.")
-      ).toBeInTheDocument();
+      expect(screen.getByText("Wybierz talię, do której chcesz dodać tę fiszkę.")).toBeInTheDocument();
     });
 
     it("should show plural description for count > 1", () => {
@@ -74,9 +72,7 @@ describe("AddToDeckDialog", () => {
           selectedCount={3}
         />
       );
-      expect(
-        screen.getByText("Wybierz talię, do której chcesz dodać 3 fiszek.")
-      ).toBeInTheDocument();
+      expect(screen.getByText("Wybierz talię, do której chcesz dodać 3 fiszek.")).toBeInTheDocument();
     });
 
     it("should show deck select when decks are available", () => {

@@ -15,11 +15,7 @@ import { SORT_OPTIONS } from "./types";
 export function SortDropdown({ value, onChange }: SortDropdownProps) {
   return (
     <Select value={value} onValueChange={(v) => onChange(v as SortOption)}>
-      <SelectTrigger
-        className="w-full sm:w-[240px]"
-        aria-label="Sortowanie"
-        data-testid="library-sort-dropdown"
-      >
+      <SelectTrigger className="w-full sm:w-[240px]" aria-label="Sortowanie" data-testid="library-sort-dropdown">
         <div className="flex items-center gap-2">
           <ArrowUpDown className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           <SelectValue placeholder="Sortuj według..." />

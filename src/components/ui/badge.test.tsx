@@ -50,7 +50,11 @@ describe("Badge", () => {
     });
 
     it("should have data-variant attribute", () => {
-      renderWithProviders(<Badge variant="destructive" data-testid="badge">Badge</Badge>);
+      renderWithProviders(
+        <Badge variant="destructive" data-testid="badge">
+          Badge
+        </Badge>
+      );
       const badge = screen.getByTestId("badge");
       expect(badge).toHaveAttribute("data-variant", "destructive");
     });

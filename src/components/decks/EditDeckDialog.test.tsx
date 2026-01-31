@@ -103,9 +103,7 @@ describe("EditDeckDialog (decks)", () => {
       });
       const onSuccess = vi.fn();
       const onOpenChange = vi.fn();
-      renderWithProviders(
-        <EditDeckDialog {...defaultProps} onSuccess={onSuccess} onOpenChange={onOpenChange} />
-      );
+      renderWithProviders(<EditDeckDialog {...defaultProps} onSuccess={onSuccess} onOpenChange={onOpenChange} />);
       const nameInput = screen.getByPlaceholderText("Nazwa talii");
       await userEvent.clear(nameInput);
       await userEvent.type(nameInput, "Updated Deck");

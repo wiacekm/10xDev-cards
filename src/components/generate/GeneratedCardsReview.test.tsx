@@ -87,9 +87,7 @@ describe("GeneratedCardsReview", () => {
         createMockCard({ index: 1, front: "Q2", back: "A2", editedFront: "Q2", editedBack: "A2", isSelected: true }),
       ];
       const onCardsChange = vi.fn();
-      renderWithProviders(
-        <GeneratedCardsReview {...defaultProps} cards={cards} onCardsChange={onCardsChange} />
-      );
+      renderWithProviders(<GeneratedCardsReview {...defaultProps} cards={cards} onCardsChange={onCardsChange} />);
 
       await userEvent.click(screen.getByRole("checkbox", { name: /Select all cards/i }));
 
@@ -120,9 +118,7 @@ describe("GeneratedCardsReview", () => {
 
       await userEvent.click(screen.getByRole("button", { name: /Save Selected \(1\)/i }));
 
-      expect(onSave).toHaveBeenCalledWith(
-        expect.arrayContaining([expect.objectContaining({ isSelected: true })])
-      );
+      expect(onSave).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({ isSelected: true })]));
       expect(onSave).toHaveBeenCalledTimes(1);
     });
   });

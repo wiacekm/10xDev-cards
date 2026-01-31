@@ -43,12 +43,7 @@ describe("FlashcardForm", () => {
     });
 
     it("should display tag_ids error when present", () => {
-      renderWithProviders(
-        <FlashcardForm
-          {...defaultProps}
-          errors={{ tag_ids: "Please select at least one tag" }}
-        />
-      );
+      renderWithProviders(<FlashcardForm {...defaultProps} errors={{ tag_ids: "Please select at least one tag" }} />);
       expect(screen.getByRole("alert")).toHaveTextContent("Please select at least one tag");
     });
 

@@ -9,39 +9,48 @@ import { LoginButton } from "../components/auth";
 
 <PublicLayout title="10xCards - AI-powered Flashcards">
   <div data-testid="landing-page">
-  <header class="border-b border-border bg-card" data-testid="landing-hero">
-    <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl" data-testid="landing-heading">Generuj fiszki z AI w sekundach</h1>
-      <p class="mt-2 text-muted-foreground" data-testid="landing-description">Twórz talie fiszek z dowolnego tekstu. Ucz się skuteczniej z 10xCards.</p>
-      <div class="mt-6" data-testid="landing-login-cta">
-        <LoginButton client:load />
+    <header class="border-b border-border bg-card" data-testid="landing-hero">
+      <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+        <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl" data-testid="landing-heading">
+          Generuj fiszki z AI w sekundach
+        </h1>
+        <p class="mt-2 text-muted-foreground" data-testid="landing-description">
+          Twórz talie fiszek z dowolnego tekstu. Ucz się skuteczniej z 10xCards.
+        </p>
+        <div class="mt-6" data-testid="landing-login-cta">
+          <LoginButton client:load />
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <section id="features" class="border-b border-border bg-background" aria-labelledby="features-heading" data-testid="landing-features">
-    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-      <h2 id="features-heading" class="text-2xl font-semibold text-foreground">Dlaczego 10xCards</h2>
-      <ul class="mt-6 grid gap-6 sm:grid-cols-2" role="list">
-        <li class="rounded-lg border border-border bg-card p-4">
-          <h3 class="font-medium text-foreground">Generowanie z AI</h3>
-          <p class="mt-1 text-sm text-muted-foreground">Wklej tekst – otrzymaj gotowe fiszki w wybranym języku.</p>
-        </li>
-        <li class="rounded-lg border border-border bg-card p-4">
-          <h3 class="font-medium text-foreground">Algorytm FSRS</h3>
-          <p class="mt-1 text-sm text-muted-foreground">Spaced repetition – nauka w optymalnych odstępach czasu.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
+    <section
+      id="features"
+      class="border-b border-border bg-background"
+      aria-labelledby="features-heading"
+      data-testid="landing-features"
+    >
+      <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <h2 id="features-heading" class="text-2xl font-semibold text-foreground">Dlaczego 10xCards</h2>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2" role="list">
+          <li class="rounded-lg border border-border bg-card p-4">
+            <h3 class="font-medium text-foreground">Generowanie z AI</h3>
+            <p class="mt-1 text-sm text-muted-foreground">Wklej tekst – otrzymaj gotowe fiszki w wybranym języku.</p>
+          </li>
+          <li class="rounded-lg border border-border bg-card p-4">
+            <h3 class="font-medium text-foreground">Algorytm FSRS</h3>
+            <p class="mt-1 text-sm text-muted-foreground">Spaced repetition – nauka w optymalnych odstępach czasu.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  <footer class="bg-muted/30 py-8" role="contentinfo" data-testid="landing-footer">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6">
-      <nav class="flex flex-wrap gap-4 text-sm text-muted-foreground" aria-label="Stopka">
-        <a href="/privacy" class="hover:text-foreground hover:underline">Polityka prywatności</a>
-        <a href="/terms" class="hover:text-foreground hover:underline">Regulamin</a>
-      </nav>
-    </div>
-  </footer>
+    <footer class="bg-muted/30 py-8" role="contentinfo" data-testid="landing-footer">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <nav class="flex flex-wrap gap-4 text-sm text-muted-foreground" aria-label="Stopka">
+          <a href="/privacy" class="hover:text-foreground hover:underline">Polityka prywatności</a>
+          <a href="/terms" class="hover:text-foreground hover:underline">Regulamin</a>
+        </nav>
+      </div>
+    </footer>
   </div>
 </PublicLayout>

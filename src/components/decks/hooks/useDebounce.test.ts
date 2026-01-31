@@ -23,10 +23,9 @@ describe("useDebounce", () => {
   });
 
   it("should update debounced value after delay", () => {
-    const { result, rerender } = renderHook(
-      ({ value, delay }) => useDebounce(value, delay),
-      { initialProps: { value: "initial", delay: 500 } }
-    );
+    const { result, rerender } = renderHook(({ value, delay }) => useDebounce(value, delay), {
+      initialProps: { value: "initial", delay: 500 },
+    });
     expect(result.current).toBe("initial");
     rerender({ value: "updated", delay: 500 });
     expect(result.current).toBe("initial");
@@ -37,10 +36,9 @@ describe("useDebounce", () => {
   });
 
   it("should cancel previous timer when value changes before delay", () => {
-    const { result, rerender } = renderHook(
-      ({ value, delay }) => useDebounce(value, delay),
-      { initialProps: { value: "first", delay: 500 } }
-    );
+    const { result, rerender } = renderHook(({ value, delay }) => useDebounce(value, delay), {
+      initialProps: { value: "first", delay: 500 },
+    });
     rerender({ value: "second", delay: 500 });
     act(() => {
       vi.advanceTimersByTime(300);

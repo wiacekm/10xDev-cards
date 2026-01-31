@@ -20,24 +20,14 @@ describe("TagsSelector", () => {
 
   describe("Rendering", () => {
     it("should render combobox with placeholder when no selection", () => {
-      renderWithProviders(
-        <TagsSelector
-          availableTags={availableTags}
-          selectedTagIds={[]}
-          onChange={vi.fn()}
-        />
-      );
+      renderWithProviders(<TagsSelector availableTags={availableTags} selectedTagIds={[]} onChange={vi.fn()} />);
       expect(screen.getByRole("combobox", { name: /Wybierz tagi/i })).toBeInTheDocument();
       expect(screen.getByText("Wybierz tagi...")).toBeInTheDocument();
     });
 
     it("should show selected tags as badges", () => {
       renderWithProviders(
-        <TagsSelector
-          availableTags={availableTags}
-          selectedTagIds={["t1", "t2"]}
-          onChange={vi.fn()}
-        />
+        <TagsSelector availableTags={availableTags} selectedTagIds={["t1", "t2"]} onChange={vi.fn()} />
       );
       expect(screen.getByText("JavaScript")).toBeInTheDocument();
       expect(screen.getByText("React")).toBeInTheDocument();
@@ -60,11 +50,7 @@ describe("TagsSelector", () => {
     it("should call onChange without tag when remove button on badge is clicked", async () => {
       const onChange = vi.fn();
       renderWithProviders(
-        <TagsSelector
-          availableTags={availableTags}
-          selectedTagIds={["t1", "t2"]}
-          onChange={onChange}
-        />
+        <TagsSelector availableTags={availableTags} selectedTagIds={["t1", "t2"]} onChange={onChange} />
       );
       const removeButton = screen.getByRole("button", { name: /Usuń tag JavaScript/i });
       await userEvent.click(removeButton);

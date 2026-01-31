@@ -60,9 +60,7 @@ describe("StartLearningButton", () => {
 
     it("should show hint when dueCount is 0", () => {
       renderWithProviders(<StartLearningButton deckId="deck-1" dueCount={0} />);
-      expect(
-        screen.getByText(/wszystkie karty w tej talii są już powtórzone/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/wszystkie karty w tej talii są już powtórzone/i)).toBeInTheDocument();
     });
   });
 

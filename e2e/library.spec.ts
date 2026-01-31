@@ -113,11 +113,14 @@ base.describe("Library", () => {
     await page.getByRole("button", { name: /Usuń zaznaczone/i }).click();
 
     // Confirm in dialog
-    await page.getByRole("alertdialog").getByRole("button", { name: /^Usuń$/i }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: /^Usuń$/i })
+      .click();
 
     // Assert: success toast
     await waitForToast(page, 10_000);
-    await expect(page.locator('[data-sonner-toast]')).toContainText(/usunięt|fiszk|delet/i);
+    await expect(page.locator("[data-sonner-toast]")).toContainText(/usunięt|fiszk|delet/i);
   });
 
   base("Flashcard detail edit – edit front, save, toast", async ({ page }) => {
@@ -158,6 +161,6 @@ base.describe("Library", () => {
 
     // Assert: success toast
     await waitForToast(page, 10_000);
-    await expect(page.locator('[data-sonner-toast]')).toContainText(/zapisano|zaktualizowano|updated|saved/i);
+    await expect(page.locator("[data-sonner-toast]")).toContainText(/zapisano|zaktualizowano|updated|saved/i);
   });
 });

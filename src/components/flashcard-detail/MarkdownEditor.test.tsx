@@ -31,16 +31,12 @@ describe("MarkdownEditor", () => {
     });
 
     it("should show error when provided", () => {
-      renderWithProviders(
-        <MarkdownEditor {...defaultProps} value="" error="Pole jest wymagane" />
-      );
+      renderWithProviders(<MarkdownEditor {...defaultProps} value="" error="Pole jest wymagane" />);
       expect(screen.getByRole("alert")).toHaveTextContent("Pole jest wymagane");
     });
 
     it("should have aria-invalid when error is present", () => {
-      renderWithProviders(
-        <MarkdownEditor {...defaultProps} value="" error="Error" />
-      );
+      renderWithProviders(<MarkdownEditor {...defaultProps} value="" error="Error" />);
       expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid", "true");
     });
   });
@@ -66,18 +62,14 @@ describe("MarkdownEditor", () => {
     });
 
     it("should toggle to preview mode when Podgląd clicked", async () => {
-      renderWithProviders(
-        <MarkdownEditor {...defaultProps} value="**bold** and *italic*" />
-      );
+      renderWithProviders(<MarkdownEditor {...defaultProps} value="**bold** and *italic*" />);
       await userEvent.click(screen.getByRole("button", { name: /Przełącz na podgląd/i }));
       expect(screen.getByRole("button", { name: /Przełącz na edycję/i })).toBeInTheDocument();
       expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     });
 
     it("should render markdown in preview mode", async () => {
-      renderWithProviders(
-        <MarkdownEditor {...defaultProps} value="**bold**" />
-      );
+      renderWithProviders(<MarkdownEditor {...defaultProps} value="**bold**" />);
       await userEvent.click(screen.getByRole("button", { name: /Przełącz na podgląd/i }));
       const preview = document.querySelector('[aria-label="Podgląd: Przód fiszki - treść pytania"]');
       expect(preview).toBeInTheDocument();
@@ -101,13 +93,7 @@ describe("MarkdownEditor", () => {
 
   describe("Character limit", () => {
     it("should show over-limit styling when exceeding maxLength", () => {
-      renderWithProviders(
-        <MarkdownEditor
-          {...defaultProps}
-          value={"x".repeat(5001)}
-          maxLength={5000}
-        />
-      );
+      renderWithProviders(<MarkdownEditor {...defaultProps} value={"x".repeat(5001)} maxLength={5000} />);
       const countSpan = screen.getByText("5001/5000");
       expect(countSpan).toHaveClass("text-destructive");
     });

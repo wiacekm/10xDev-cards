@@ -91,13 +91,7 @@ describe("EditDeckDialog", () => {
       vi.mocked(useUpdateDeck).mockReturnValue({ updateDeck, isUpdating: false });
 
       const user = userEvent.setup();
-      renderWithProviders(
-        <EditDeckDialog
-          {...defaultProps}
-          onOpenChange={onOpenChange}
-          onSuccess={onSuccess}
-        />
-      );
+      renderWithProviders(<EditDeckDialog {...defaultProps} onOpenChange={onOpenChange} onSuccess={onSuccess} />);
 
       const nameInput = screen.getByPlaceholderText("Nazwa talii");
       await user.clear(nameInput);

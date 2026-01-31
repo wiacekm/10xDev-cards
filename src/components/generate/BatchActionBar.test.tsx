@@ -56,9 +56,7 @@ describe("BatchActionBar", () => {
   describe("User interactions", () => {
     it("should call onSelectAllChange when checkbox is clicked", async () => {
       const onSelectAllChange = vi.fn();
-      renderWithProviders(
-        <BatchActionBar {...defaultProps} onSelectAllChange={onSelectAllChange} />
-      );
+      renderWithProviders(<BatchActionBar {...defaultProps} onSelectAllChange={onSelectAllChange} />);
       await userEvent.click(screen.getByRole("checkbox"));
       expect(onSelectAllChange).toHaveBeenCalled();
     });

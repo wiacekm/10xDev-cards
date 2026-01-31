@@ -7,9 +7,7 @@ import { renderWithProviders, screen } from "@/test/test-utils";
 import { DeckDetail } from "./DeckDetail";
 
 vi.mock("./DeckDetailContent", () => ({
-  DeckDetailContent: ({ deckId }: { deckId: string }) => (
-    <div data-testid="deck-detail-content">Deck: {deckId}</div>
-  ),
+  DeckDetailContent: ({ deckId }: { deckId: string }) => <div data-testid="deck-detail-content">Deck: {deckId}</div>,
 }));
 
 describe("DeckDetail", () => {

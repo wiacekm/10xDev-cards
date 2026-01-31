@@ -28,9 +28,7 @@ describe("SearchResultItem", () => {
   describe("Rendering – structure", () => {
     it("should render flashcard front text", () => {
       const flashcard = createFlashcard("id-1", "Hello world");
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
       expect(screen.getByText("Hello world")).toBeInTheDocument();
     });
@@ -38,9 +36,7 @@ describe("SearchResultItem", () => {
     it("should truncate front text longer than 80 characters", () => {
       const longFront = "a".repeat(90);
       const flashcard = createFlashcard("id-1", longFront);
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
       const truncated = longFront.slice(0, 80).trim() + "...";
       expect(screen.getByText(truncated)).toBeInTheDocument();
@@ -48,9 +44,7 @@ describe("SearchResultItem", () => {
 
     it("should have role button and aria-pressed for selection state", () => {
       const flashcard = createFlashcard("id-1", "Card");
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={true} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={true} onToggleSelect={vi.fn()} />);
 
       const row = screen.getByRole("button", { name: /zaznacz fiszkę: card/i });
       expect(row).toBeInTheDocument();
@@ -59,14 +53,9 @@ describe("SearchResultItem", () => {
 
     it("should show aria-pressed false when not selected", () => {
       const flashcard = createFlashcard("id-1", "Card");
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
-      expect(screen.getByRole("button", { name: /zaznacz fiszkę: card/i })).toHaveAttribute(
-        "aria-pressed",
-        "false"
-      );
+      expect(screen.getByRole("button", { name: /zaznacz fiszkę: card/i })).toHaveAttribute("aria-pressed", "false");
     });
   });
 
@@ -78,9 +67,7 @@ describe("SearchResultItem", () => {
         { id: "t3", name: "Tag3" },
       ];
       const flashcard = createFlashcard("id-1", "Card", tags);
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
       expect(screen.getByText("Tag1")).toBeInTheDocument();
       expect(screen.getByText("Tag2")).toBeInTheDocument();
@@ -95,18 +82,14 @@ describe("SearchResultItem", () => {
         { id: "t4", name: "Tag4" },
       ];
       const flashcard = createFlashcard("id-1", "Card", tags);
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
       expect(screen.getByText("+1")).toBeInTheDocument();
     });
 
     it("should not show tags section when no tags", () => {
       const flashcard = createFlashcard("id-1", "Card", []);
-      renderWithProviders(
-        <SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />
-      );
+      renderWithProviders(<SearchResultItem flashcard={flashcard} isSelected={false} onToggleSelect={vi.fn()} />);
 
       expect(screen.queryByText("Tag1")).not.toBeInTheDocument();
     });

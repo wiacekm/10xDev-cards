@@ -19,9 +19,7 @@ describe("SearchBar", () => {
     });
 
     it("should render with custom placeholder", () => {
-      renderWithProviders(
-        <SearchBar value="" onChange={vi.fn()} isLoading={false} placeholder="Custom placeholder" />
-      );
+      renderWithProviders(<SearchBar value="" onChange={vi.fn()} isLoading={false} placeholder="Custom placeholder" />);
       expect(screen.getByPlaceholderText("Custom placeholder")).toBeInTheDocument();
     });
 

@@ -1,13 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderWithProviders, screen, userEvent } from "@/test/test-utils";
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverDescription,
-} from "./popover";
+import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from "./popover";
 
 describe("Popover", () => {
   describe("Rendering", () => {

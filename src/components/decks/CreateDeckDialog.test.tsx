@@ -85,14 +85,10 @@ describe("CreateDeckDialog", () => {
       });
       const onSuccess = vi.fn();
       const onOpenChange = vi.fn();
-      renderWithProviders(
-        <CreateDeckDialog {...defaultProps} onSuccess={onSuccess} onOpenChange={onOpenChange} />
-      );
+      renderWithProviders(<CreateDeckDialog {...defaultProps} onSuccess={onSuccess} onOpenChange={onOpenChange} />);
       await userEvent.type(screen.getByPlaceholderText("Nazwa talii"), "New Deck");
       await userEvent.click(screen.getByRole("button", { name: /Utwórz talię/i }));
-      expect(mutateAsync).toHaveBeenCalledWith(
-        expect.objectContaining({ name: "New Deck", type: "manual" })
-      );
+      expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ name: "New Deck", type: "manual" }));
       await vi.waitFor(() => {
         expect(onOpenChange).toHaveBeenCalledWith(false);
         expect(onSuccess).toHaveBeenCalled();

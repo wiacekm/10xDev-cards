@@ -21,9 +21,7 @@ describe("DeleteConfirmDialog", () => {
       renderWithProviders(<DeleteConfirmDialog {...defaultProps} />);
       expect(screen.getByRole("alertdialog")).toBeInTheDocument();
       expect(screen.getByText("Usuń fiszkę")).toBeInTheDocument();
-      expect(
-        screen.getByText(/Czy na pewno chcesz usunąć tę fiszkę\?/)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Czy na pewno chcesz usunąć tę fiszkę\?/)).toBeInTheDocument();
     });
 
     it("should render Cancel and Delete buttons", () => {

@@ -70,9 +70,7 @@ describe("RemoveCardConfirmDialog", () => {
       const onConfirm = vi.fn();
       const user = userEvent.setup();
 
-      renderWithProviders(
-        <RemoveCardConfirmDialog {...defaultProps} onConfirm={onConfirm} />
-      );
+      renderWithProviders(<RemoveCardConfirmDialog {...defaultProps} onConfirm={onConfirm} />);
 
       await user.click(screen.getByRole("button", { name: /usuń z talii/i }));
 

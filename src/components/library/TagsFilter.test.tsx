@@ -17,9 +17,7 @@ const mockTags = [
 describe("TagsFilter", () => {
   describe("Rendering", () => {
     it("should render combobox with placeholder when no tags selected", () => {
-      renderWithProviders(
-        <TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={vi.fn()} />
-      );
+      renderWithProviders(<TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={vi.fn()} />);
       expect(screen.getByRole("combobox", { name: "Wybierz tagi" })).toBeInTheDocument();
       expect(screen.getByText("Wybierz tagi...")).toBeInTheDocument();
     });
@@ -32,9 +30,7 @@ describe("TagsFilter", () => {
     });
 
     it("should show selected tags as badges", () => {
-      renderWithProviders(
-        <TagsFilter availableTags={mockTags} selectedTagIds={["tag-1"]} onChange={vi.fn()} />
-      );
+      renderWithProviders(<TagsFilter availableTags={mockTags} selectedTagIds={["tag-1"]} onChange={vi.fn()} />);
       const badge = screen.getByText("JavaScript");
       expect(badge).toBeInTheDocument();
     });
@@ -43,9 +39,7 @@ describe("TagsFilter", () => {
   describe("User interactions", () => {
     it("should call onChange with added tag when user selects a tag", async () => {
       const onChange = vi.fn();
-      renderWithProviders(
-        <TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={onChange} />
-      );
+      renderWithProviders(<TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={onChange} />);
       await userEvent.click(screen.getByRole("combobox"));
       await userEvent.click(screen.getByRole("option", { name: "JavaScript" }));
       expect(onChange).toHaveBeenCalledWith(["tag-1"]);
@@ -53,18 +47,14 @@ describe("TagsFilter", () => {
 
     it("should call onChange without tag when user clicks badge to remove", async () => {
       const onChange = vi.fn();
-      renderWithProviders(
-        <TagsFilter availableTags={mockTags} selectedTagIds={["tag-1"]} onChange={onChange} />
-      );
+      renderWithProviders(<TagsFilter availableTags={mockTags} selectedTagIds={["tag-1"]} onChange={onChange} />);
       const badge = screen.getByText("JavaScript");
       await userEvent.click(badge);
       expect(onChange).toHaveBeenCalledWith([]);
     });
 
     it("should filter tags by search input", async () => {
-      renderWithProviders(
-        <TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={vi.fn()} />
-      );
+      renderWithProviders(<TagsFilter availableTags={mockTags} selectedTagIds={[]} onChange={vi.fn()} />);
       await userEvent.click(screen.getByRole("combobox"));
       const searchInput = screen.getByPlaceholderText("Szukaj tagów...");
       await userEvent.type(searchInput, "react");

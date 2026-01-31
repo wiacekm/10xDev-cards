@@ -21,9 +21,7 @@ describe("RollbackConfirmDialog", () => {
       renderWithProviders(<RollbackConfirmDialog {...defaultProps} />);
       expect(screen.getByRole("alertdialog")).toBeInTheDocument();
       expect(screen.getByText("Przywróć poprzednią wersję")).toBeInTheDocument();
-      expect(
-        screen.getByText(/Czy na pewno chcesz przywrócić poprzednią wersję/)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Czy na pewno chcesz przywrócić poprzednią wersję/)).toBeInTheDocument();
     });
 
     it("should render Cancel and Przywróć buttons", () => {

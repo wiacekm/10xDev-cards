@@ -21,18 +21,14 @@ const baseFilters: FlashcardsFilterState = {
 
 describe("useFlashcardSelection", () => {
   it("should start with empty selection", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     expect(result.current.selectedIds.size).toBe(0);
     expect(result.current.selectedCount).toBe(0);
     expect(result.current.isAllOnPageSelected).toBe(false);
   });
 
   it("should toggle selection for a single id", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     act(() => {
       result.current.toggleSelection("id-1");
     });
@@ -46,9 +42,7 @@ describe("useFlashcardSelection", () => {
   });
 
   it("should select all when selectAll is called", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     act(() => {
       result.current.selectAll(["id-1", "id-2"]);
     });
@@ -58,9 +52,7 @@ describe("useFlashcardSelection", () => {
   });
 
   it("should deselect all when deselectAll is called", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     act(() => {
       result.current.selectAll(["id-1", "id-2"]);
     });
@@ -72,9 +64,7 @@ describe("useFlashcardSelection", () => {
   });
 
   it("should clear selection when clearSelection is called", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1"]));
     act(() => {
       result.current.toggleSelection("id-1");
     });
@@ -85,9 +75,7 @@ describe("useFlashcardSelection", () => {
   });
 
   it("should report isAllOnPageSelected true when all current page ids are selected", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     act(() => {
       result.current.selectAll(["id-1", "id-2"]);
     });
@@ -95,9 +83,7 @@ describe("useFlashcardSelection", () => {
   });
 
   it("should report isAllOnPageSelected false when only some are selected", () => {
-    const { result } = renderHook(() =>
-      useFlashcardSelection(baseFilters, ["id-1", "id-2"])
-    );
+    const { result } = renderHook(() => useFlashcardSelection(baseFilters, ["id-1", "id-2"]));
     act(() => {
       result.current.toggleSelection("id-1");
     });

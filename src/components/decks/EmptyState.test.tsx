@@ -14,9 +14,7 @@ describe("EmptyState", () => {
       renderWithProviders(<EmptyState variant="no-decks" />);
       expect(screen.getByRole("status", { name: "Brak talii" })).toBeInTheDocument();
       expect(screen.getByText("Brak talii")).toBeInTheDocument();
-      expect(
-        screen.getByText(/Nie masz jeszcze żadnych talii. Utwórz swoją pierwszą talię/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Nie masz jeszcze żadnych talii. Utwórz swoją pierwszą talię/i)).toBeInTheDocument();
     });
 
     it("should show create button when onCreateClick is provided", async () => {
@@ -39,9 +37,7 @@ describe("EmptyState", () => {
       renderWithProviders(<EmptyState variant="no-results" />);
       expect(screen.getByRole("status", { name: "Nie znaleziono talii" })).toBeInTheDocument();
       expect(screen.getByText("Nie znaleziono talii")).toBeInTheDocument();
-      expect(
-        screen.getByText(/Brak talii pasujących do wybranych filtrów/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Brak talii pasujących do wybranych filtrów/i)).toBeInTheDocument();
     });
 
     it("should not show create button for no-results even when onCreateClick is provided", () => {

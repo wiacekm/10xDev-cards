@@ -29,12 +29,7 @@ describe("TagSelector", () => {
     });
 
     it("should display selected tags as badges", () => {
-      renderWithProviders(
-        <TagSelector
-          {...defaultProps}
-          selectedTags={[{ id: "t1", name: "JavaScript" }]}
-        />
-      );
+      renderWithProviders(<TagSelector {...defaultProps} selectedTags={[{ id: "t1", name: "JavaScript" }]} />);
       expect(screen.getByText("JavaScript")).toBeInTheDocument();
     });
   });
@@ -53,11 +48,7 @@ describe("TagSelector", () => {
     it("should call onTagsChange when tag is removed via X button", async () => {
       const onTagsChange = vi.fn();
       renderWithProviders(
-        <TagSelector
-          {...defaultProps}
-          selectedTags={[{ id: "t1", name: "JavaScript" }]}
-          onTagsChange={onTagsChange}
-        />
+        <TagSelector {...defaultProps} selectedTags={[{ id: "t1", name: "JavaScript" }]} onTagsChange={onTagsChange} />
       );
 
       await userEvent.click(screen.getByRole("button", { name: /Remove JavaScript/i }));

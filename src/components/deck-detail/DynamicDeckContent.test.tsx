@@ -50,9 +50,7 @@ describe("DynamicDeckContent", () => {
   });
 
   it("should render save button and pass onFiltersSaved to FiltersEditorSection", () => {
-    renderWithProviders(
-      <DynamicDeckContent {...defaultProps} onFiltersSaved={vi.fn()} />
-    );
+    renderWithProviders(<DynamicDeckContent {...defaultProps} onFiltersSaved={vi.fn()} />);
 
     const saveButton = screen.getByRole("button", { name: /zapisz filtry/i });
     expect(saveButton).toBeInTheDocument();

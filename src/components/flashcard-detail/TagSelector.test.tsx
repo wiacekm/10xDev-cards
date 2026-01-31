@@ -35,9 +35,7 @@ describe("TagSelector", () => {
     });
 
     it("should display selected tags as badges", () => {
-      renderWithProviders(
-        <TagSelector {...defaultProps} selectedTagIds={["1", "2"]} />
-      );
+      renderWithProviders(<TagSelector {...defaultProps} selectedTagIds={["1", "2"]} />);
       expect(screen.getByText("JavaScript")).toBeInTheDocument();
       expect(screen.getByText("React")).toBeInTheDocument();
     });
@@ -62,27 +60,21 @@ describe("TagSelector", () => {
 
     it("should call onChange when tag is removed via badge X", async () => {
       const onChange = vi.fn();
-      renderWithProviders(
-        <TagSelector {...defaultProps} selectedTagIds={["1"]} onChange={onChange} />
-      );
+      renderWithProviders(<TagSelector {...defaultProps} selectedTagIds={["1"]} onChange={onChange} />);
       await userEvent.click(screen.getByRole("button", { name: /Usuń tag JavaScript/i }));
       expect(onChange).toHaveBeenCalledWith([]);
     });
 
     it("should call onChange when clear all is clicked", async () => {
       const onChange = vi.fn();
-      renderWithProviders(
-        <TagSelector {...defaultProps} selectedTagIds={["1", "2"]} onChange={onChange} />
-      );
+      renderWithProviders(<TagSelector {...defaultProps} selectedTagIds={["1", "2"]} onChange={onChange} />);
       await userEvent.click(screen.getByRole("button", { name: /Wyczyść wszystkie tagi/i }));
       expect(onChange).toHaveBeenCalledWith([]);
     });
 
     it("should toggle tag off when already selected", async () => {
       const onChange = vi.fn();
-      renderWithProviders(
-        <TagSelector {...defaultProps} selectedTagIds={["1"]} onChange={onChange} />
-      );
+      renderWithProviders(<TagSelector {...defaultProps} selectedTagIds={["1"]} onChange={onChange} />);
       await userEvent.click(screen.getByRole("combobox"));
       await userEvent.click(screen.getByRole("option", { name: /JavaScript/i }));
       expect(onChange).toHaveBeenCalledWith([]);
