@@ -92,7 +92,7 @@ describe("FlashcardPreviewItem", () => {
 
     it("should display source excerpt when accordion expanded", async () => {
       renderWithProviders(wrapInAccordion(<FlashcardPreviewItem {...defaultProps} />));
-      await userEvent.click(screen.getByRole("button", { name: /Card 1/i }));
+      await userEvent.click(screen.getByRole("button", { name: /What is React\?/i }));
       expect(screen.getByText(/Source Excerpt/i)).toBeInTheDocument();
     });
   });
@@ -116,7 +116,7 @@ describe("FlashcardPreviewItem", () => {
   describe("Accordion expansion", () => {
     it("should expand to show Front and Back textareas when accordion is opened", async () => {
       renderWithProviders(wrapInAccordion(<FlashcardPreviewItem {...defaultProps} />));
-      await userEvent.click(screen.getByRole("button", { name: /Card 1/i }));
+      await userEvent.click(screen.getByRole("button", { name: /What is React\?/i }));
       expect(screen.getByLabelText(/Front \(Question\)/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/Back \(Answer\)/i)).toBeInTheDocument();
     });
@@ -126,7 +126,7 @@ describe("FlashcardPreviewItem", () => {
     it("should call onCardChange when front textarea changes", async () => {
       const onCardChange = vi.fn();
       renderWithProviders(wrapInAccordion(<FlashcardPreviewItem {...defaultProps} onCardChange={onCardChange} />));
-      await userEvent.click(screen.getByRole("button", { name: /Card 1/i }));
+      await userEvent.click(screen.getByRole("button", { name: /What is React\?/i }));
       const frontTextarea = screen.getByLabelText(/Front \(Question\)/i);
       fireEvent.change(frontTextarea, { target: { value: "New question" } });
       expect(onCardChange).toHaveBeenCalledWith(0, expect.objectContaining({ editedFront: "New question" }));
@@ -143,7 +143,7 @@ describe("FlashcardPreviewItem", () => {
           />
         )
       );
-      await userEvent.click(screen.getByRole("button", { name: /Card 1/i }));
+      await userEvent.click(screen.getByRole("button", { name: /What is React\?/i }));
       expect(screen.getByText("Front cannot be empty")).toBeInTheDocument();
     });
   });

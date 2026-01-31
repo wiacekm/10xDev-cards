@@ -38,7 +38,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   const { filters, setFilters, clearFilters, hasActiveFilters } = useFlashcardFilters();
 
   // Data fetching with React Query
-  const { data, isLoading, error, refetch } = useFlashcardsQuery(filters);
+  const { data, isLoading, error, refetch, isFetching } = useFlashcardsQuery(filters);
   const { data: tags = [] } = useAvailableTagsQuery(initialTags);
   const { data: decks = [] } = useAvailableDecksQuery(initialDecks);
 

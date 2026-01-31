@@ -14,14 +14,14 @@ describe("DeckStatsCards", () => {
       renderWithProviders(<DeckStatsCards totalCards={42} dueCards={0} />);
 
       expect(screen.getByText("Wszystkich kart")).toBeInTheDocument();
-      expect(screen.getByText("42")).toBeInTheDocument();
+      expect(screen.getByText("42 kart")).toBeInTheDocument();
     });
 
     it("should render Do nauki label and due count", () => {
       renderWithProviders(<DeckStatsCards totalCards={10} dueCards={5} />);
 
       expect(screen.getByText("Do nauki")).toBeInTheDocument();
-      expect(screen.getAllByText("5").some((el) => el.textContent === "5")).toBe(true);
+      expect(screen.getByText("5 kart")).toBeInTheDocument();
     });
 
     it("should show two cards (total and due)", () => {
@@ -44,7 +44,7 @@ describe("DeckStatsCards", () => {
       renderWithProviders(<DeckStatsCards totalCards={10} dueCards={0} />);
 
       expect(screen.getByText("Do nauki")).toBeInTheDocument();
-      expect(screen.getByText("0")).toBeInTheDocument();
+      expect(screen.getByText("0 kart")).toBeInTheDocument();
     });
   });
 
@@ -52,14 +52,14 @@ describe("DeckStatsCards", () => {
     it("should render zero total and zero due", () => {
       renderWithProviders(<DeckStatsCards totalCards={0} dueCards={0} />);
 
-      const zeros = screen.getAllByText("0");
-      expect(zeros.length).toBe(2);
+      const zeroKart = screen.getAllByText("0 kart");
+      expect(zeroKart.length).toBe(2);
     });
 
     it("should render singular total (1)", () => {
       renderWithProviders(<DeckStatsCards totalCards={1} dueCards={0} />);
 
-      expect(screen.getByText("1")).toBeInTheDocument();
+      expect(screen.getByText("1 karta")).toBeInTheDocument();
     });
   });
 });

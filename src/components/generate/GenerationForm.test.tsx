@@ -53,10 +53,12 @@ describe("GenerationForm", () => {
   });
 
   describe("Validation", () => {
-    it("should enable submit when text meets minimum length", async () => {
+    it("should enable submit when text meets minimum length", () => {
       renderWithProviders(<GenerationForm {...defaultProps} />);
       const textarea = screen.getByLabelText(/Source Text/i);
-      await userEvent.type(textarea, "a".repeat(FORM_CONSTRAINTS.INPUT_TEXT_MIN_LENGTH));
+      fireEvent.change(textarea, {
+        target: { value: "a".repeat(FORM_CONSTRAINTS.INPUT_TEXT_MIN_LENGTH) },
+      });
 
       expect(screen.getByRole("button", { name: /Generate/i })).not.toBeDisabled();
     });
@@ -69,10 +71,10 @@ describe("GenerationForm", () => {
       expect(screen.getByText(/Maximum/i)).toBeInTheDocument();
     });
 
-    it("should display count in button when valid", async () => {
+    it("should display count in button when valid", () => {
       renderWithProviders(<GenerationForm {...defaultProps} />);
       const textarea = screen.getByLabelText(/Source Text/i);
-      await userEvent.type(textarea, "a".repeat(100));
+      fireEvent.change(textarea, { target: { value: "a".repeat(100) } });
 
       expect(screen.getByRole("button", { name: /Generate 5 Flashcard/i })).toBeInTheDocument();
     });
@@ -84,14 +86,15 @@ describe("GenerationForm", () => {
       renderWithProviders(<GenerationForm {...defaultProps} onSubmit={onSubmit} />);
 
       const textarea = screen.getByLabelText(/Source Text/i);
-      await userEvent.clear(textarea);
-      await userEvent.paste("a".repeat(100));
+      const validText = "a".repeat(100);
+      fireEvent.change(textarea, { target: { value: validText } });
 
       await userEvent.click(screen.getByRole("button", { name: /Generate/i }));
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
       const [payload] = onSubmit.mock.calls[0];
       expect(payload.inputText).toHaveLength(100);
+      expect(payload.inputText).toBe(validText);
       expect(payload.language).toBe("en");
       expect(payload.count).toBe(5);
       expect(payload.selectedTagIds).toEqual([]);
