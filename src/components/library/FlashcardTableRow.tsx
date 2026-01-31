@@ -137,6 +137,8 @@ function FlashcardTableRowComponent({
   return (
     <TableRow
       className={cn("cursor-pointer hover:bg-muted/50 transition-colors", isSelected && "bg-muted/30")}
+      data-testid="library-table-row"
+      data-card-id={flashcard.id}
       onClick={onRowClick}
       data-testid={`flashcard-row-${flashcard.id}`}
     >

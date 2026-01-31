@@ -69,7 +69,7 @@ export function LibraryPagination({ currentPage, totalPages, onPageChange }: Lib
   };
 
   return (
-    <Pagination>
+    <Pagination data-testid="library-pagination">
       <PaginationContent>
         {/* Previous button */}
         <PaginationItem>

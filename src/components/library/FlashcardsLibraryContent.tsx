@@ -224,7 +224,12 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   // Error state
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-16" role="alert" aria-live="assertive">
+      <div
+        className="flex flex-col items-center justify-center py-16"
+        role="alert"
+        aria-live="assertive"
+        data-testid="library-page"
+      >
         <p className="text-destructive mb-4">Wystąpił błąd podczas ładowania fiszek</p>
         <button
           onClick={() => refetch()}
@@ -240,11 +245,15 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
   const manualDecks = useMemo(() => decks.filter((d) => d.type === "manual"), [decks]);
 
   return (
-    <div className="flex flex-col gap-6" role="main">
+    <div className="flex flex-col gap-6" role="main" data-testid="library-page">
       {/* Header */}
       <header className="flex flex-col gap-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Moja Biblioteka</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">Przeglądaj, wyszukuj i zarządzaj swoimi fiszkami</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" data-testid="library-heading">
+          Moja Biblioteka
+        </h1>
+        <p className="text-sm sm:text-base text-muted-foreground" data-testid="library-description">
+          Przeglądaj, wyszukuj i zarządzaj swoimi fiszkami
+        </p>
       </header>
 
       {/* Toolbar: Search + Filters + Sort */}
@@ -291,7 +300,13 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
         ) : (
           <>
             {/* Results count - screen reader announcement */}
-            <div className="text-sm text-muted-foreground" aria-live="polite" aria-atomic="true" role="status">
+            <div
+              className="text-sm text-muted-foreground"
+              aria-live="polite"
+              aria-atomic="true"
+              role="status"
+              data-testid="library-results-count"
+            >
               {pagination && (
                 <>
                   Wyświetlono {flashcards.length} z {pagination.total} fiszek

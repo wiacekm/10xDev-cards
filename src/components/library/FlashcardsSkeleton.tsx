@@ -14,7 +14,7 @@ const SKELETON_ROWS = 10;
 
 export function FlashcardsSkeleton() {
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border" data-testid="library-skeleton">
       <Table>
         <TableHeader>
           <TableRow>

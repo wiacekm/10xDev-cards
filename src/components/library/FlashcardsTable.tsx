@@ -39,7 +39,7 @@ export function FlashcardsTable({
   const isSomeSelected = selectedIds.size > 0 && !isAllSelected;
 
   return (
-    <div className="rounded-md border" role="region" aria-label="Tabela fiszek">
+    <div className="rounded-md border" role="region" aria-label="Tabela fiszek" data-testid="library-table">
       <Table>
         <TableHeader>
           <TableRow>

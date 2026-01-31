@@ -32,6 +32,7 @@ export function BatchOperationsBar({
       className="sticky top-0 z-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 p-4 bg-muted/95 backdrop-blur-sm rounded-lg border shadow-sm"
       role="toolbar"
       aria-label="Operacje na zaznaczonych fiszkach"
+      data-testid="library-batch-bar"
     >
       {/* Selected count */}
       <span className="text-sm font-medium text-center sm:text-left" aria-live="polite">

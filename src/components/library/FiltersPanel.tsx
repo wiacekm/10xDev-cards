@@ -28,7 +28,7 @@ export function FiltersPanel({
     filters.tags.length > 0 || filters.deck_id !== null || filters.state !== "all" || filters.archived !== false;
 
   return (
-    <div className="flex flex-col gap-4" role="search" aria-label="Filtry fiszek">
+    <div className="flex flex-col gap-4" role="search" aria-label="Filtry fiszek" data-testid="library-filters-panel">
       {/* Filters row - responsive grid on larger screens */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-start gap-3">
         {/* Tags filter */}
@@ -67,6 +67,7 @@ export function FiltersPanel({
             onClick={onClearFilters}
             className="h-10 text-muted-foreground hover:text-foreground w-full sm:w-auto"
             aria-label="Wyczyść wszystkie filtry"
+            data-testid="library-clear-filters"
           >
             <X className="h-4 w-4 mr-1" aria-hidden="true" />
             Wyczyść filtry

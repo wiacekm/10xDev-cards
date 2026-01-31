@@ -217,6 +217,8 @@
 
 ### 5.3 Biblioteka fiszek
 
+**Konwencja selektorów (data-testid) dla Library:** `library-page`, `library-heading`, `library-description`, `library-search`, `library-filters-panel`, `library-clear-filters`, `library-sort-dropdown`, `library-table`, `library-table-row`, `library-results-count`, `library-empty-state`, `library-empty-state-cta`, `library-empty-state-clear-filters`, `library-pagination`, `library-batch-bar`, `library-skeleton`. Format: `library-{element}` (kebab-case). Użycie w Page Object: `await page.getByTestId('library-heading')`. Selektorów używać wyłącznie w Page Objects, nie w plikach spec.
+
 | ID | Scenariusz | Kroki | Oczekiwany rezultat | Typ |
 |----|------------|--------|----------------------|-----|
 | LIB-01 | Lista z paginacją | GET /api/flashcards?page=1&limit=20 | 200, data[], pagination (page, limit, total, total_pages) | Integracja |
