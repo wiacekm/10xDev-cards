@@ -6,6 +6,7 @@
 import { defineMiddleware } from "astro:middleware";
 
 import { createSupabaseServerInstance } from "../db/supabase.client.ts";
+import { logError } from "@/lib/log-error";
 
 function isPublicPath(pathname: string): boolean {
   if (pathname === "/" || pathname === "/login" || pathname === "/register") return true;
@@ -40,7 +41,26 @@ export const onRequest = defineMiddleware(async ({ locals, cookies, url, request
     return redirect(loginUrl);
   }
 
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+  let profile = (await supabase.from("profiles").select("role").eq("id", user.id).single()).data;
+
+  // Ensure profile exists: flashcards.user_id references profiles(id). If user was created
+  // outside app (e.g. dashboard, OAuth callback), profile may be missing.
+  if (!profile) {
+    const { error: insertError } = await supabase.from("profiles").insert({
+      id: user.id,
+      role: "user",
+      preferences: {},
+    });
+    if (insertError?.code === "23505") {
+      profile = (await supabase.from("profiles").select("role").eq("id", user.id).single()).data;
+    } else if (insertError) {
+      logError("Middleware: failed to ensure profile exists", insertError);
+      const loginUrl = `/login?redirect=${encodeURIComponent(pathname)}`;
+      return redirect(loginUrl);
+    } else {
+      profile = { role: "user" as const };
+    }
+  }
 
   const role = (profile?.role ?? "user") as "user" | "admin";
 
