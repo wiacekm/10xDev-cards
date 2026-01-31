@@ -36,7 +36,9 @@ export default defineConfig({
     video: "retain-on-failure",
   },
 
-  /* Configure projects for major browsers */
+  /* Configure projects for major browsers.
+   * Cleanup: afterEach only (see e2e/lib/cleanup.ts and per-spec afterEach hooks).
+   */
   projects: [
     {
       name: "chromium",

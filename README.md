@@ -121,7 +121,7 @@ npm run preview
 - **`npm run test:e2e:debug`**: debug E2E tests
 - **`npm run test:e2e:codegen`**: generate E2E tests with Playwright codegen
 
-See [TESTING.md](./TESTING.md) for comprehensive testing guide and [TESTING-CHEATSHEET.md](./TESTING-CHEATSHEET.md) for quick reference.
+See [TESTING.md](./TESTING.md) for setup, running, and writing tests (`src/test/`, `e2e/`, `npm run test:run`, `npm run test:e2e`). Quick reference: [TESTING-CHEATSHEET.md](./TESTING-CHEATSHEET.md).
 
 ## Project scope
 
@@ -191,5 +191,6 @@ No `LICENSE` file is present in this repository. Until a license is added, treat
 
 ### Additional documentation
 
+- **Testing**: [TESTING.md](./TESTING.md) — setup, unit (Vitest) and E2E (Playwright), `src/test/`, `e2e/`, commands. Quick reference: [TESTING-CHEATSHEET.md](./TESTING-CHEATSHEET.md).
 - **PRD**: `/.ai/prd.md`
 - **Tech stack notes**: `/.ai/tech-stack.md`

@@ -3,6 +3,7 @@ import { LoginPage } from "./page-objects/LoginPage";
 import { DecksPage } from "./page-objects/DecksPage";
 import { DeckDetailPage } from "./page-objects/DeckDetailPage";
 import { waitForToast } from "./lib/wait-helpers";
+import { deleteDeckById } from "./lib/cleanup";
 
 /**
  * Decks page E2E tests
@@ -10,9 +11,19 @@ import { waitForToast } from "./lib/wait-helpers";
  * - Unauthenticated redirect: no auth required (always runnable).
  * - DECK-07: requires test user in DB and TEST_USER_EMAIL / TEST_USER_PASSWORD in .env.test
  *   (skipped when not set).
+ *
+ * Cleanup: afterEach deletes created deck (DECK-06).
  */
 
+let lastCreatedDeckId: string | null = null;
+
 base.describe("Decks", () => {
+  base.afterEach(async ({ page }) => {
+    if (lastCreatedDeckId) {
+      await deleteDeckById(page, lastCreatedDeckId);
+    }
+    lastCreatedDeckId = null;
+  });
   base("unauthenticated user is redirected to login when visiting /app/decks", async ({ page }) => {
     // Arrange (Given): unauthenticated user
     // Act (When): visit protected decks route
@@ -87,6 +98,8 @@ base.describe("Decks", () => {
     await page.waitForURL(/\/app\/decks\/[0-9a-f-]+/i);
     const deckId = page.url().match(/\/app\/decks\/([0-9a-f-]+)/i)?.[1];
     expect(deckId).toBeDefined();
+
+    lastCreatedDeckId = deckId!; // Mark for cleanup (afterEach deletes deck)
 
     const deckDetailPage = new DeckDetailPage(page, deckId!);
     await deckDetailPage.waitForLoaded();

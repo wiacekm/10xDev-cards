@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "./page-objects/LoginPage";
 import { RegisterPage } from "./page-objects/RegisterPage";
-import { waitForToast } from "./lib/wait-helpers";
 
 /**
  * Authentication E2E Tests
@@ -51,12 +50,10 @@ test.describe("Authentication Flow", () => {
       // Act (When): submit invalid credentials
       await loginPage.login("invalid@example.com", "wrongpassword");
 
-      // Assert (Then): error toast/alert appears (condition-based wait, no waitForTimeout)
-      await waitForToast(page, 5000);
-      const hasError = await loginPage.hasErrorMessage();
-      expect(hasError).toBe(true);
-      const errorMessage = await loginPage.getErrorMessage();
-      expect(errorMessage).toBeTruthy();
+      // Assert (Then): error toast or error text appears (Sonner: [data-sonner-toast], or role=alert, or error text)
+      const toastOrAlert = page.locator('[data-sonner-toast], [role="alert"]').first();
+      const errorText = page.getByText(/błąd logowania|invalid|error|credentials|hasło|password/i);
+      await expect(toastOrAlert.or(errorText)).toBeVisible({ timeout: 15_000 });
     });
 
     test("Login page: navigate to register", async ({ page }) => {

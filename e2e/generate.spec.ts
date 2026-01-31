@@ -1,6 +1,7 @@
 import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "./page-objects/LoginPage";
 import { GeneratePage } from "./page-objects/GeneratePage";
+import { deleteNewestFlashcards } from "./lib/cleanup";
 
 /**
  * Generate Page E2E Tests
@@ -11,9 +12,19 @@ import { GeneratePage } from "./page-objects/GeneratePage";
  * - GEN-UI-02: form validation - submit disabled when text too short
  *
  * Uses Given/When/Then (Arrange/Act/Assert) structure.
+ *
+ * Cleanup: afterEach deletes created flashcards (GEN-07).
  */
 
+let didCreateFlashcards = false;
+
 base.describe("Generate Page", () => {
+  base.afterEach(async ({ page }) => {
+    if (didCreateFlashcards) {
+      await deleteNewestFlashcards(page, 1);
+    }
+    didCreateFlashcards = false;
+  });
   base("AUTH-04 / Generate: unauthenticated user is redirected to login", async ({ page }) => {
     // Arrange (Given): unauthenticated user
     // Act (When): visit protected generate route
@@ -131,5 +142,7 @@ base.describe("Generate Page", () => {
     const gotToast = await toast.waitFor({ state: "visible", timeout: 15_000 }).then(() => true).catch(() => false);
     const gotRedirect = await page.waitForURL(/\/app\/library/, { timeout: 15_000 }).then(() => true).catch(() => false);
     expect(gotToast || gotRedirect).toBe(true);
+
+    didCreateFlashcards = true; // Mark for cleanup (afterEach deletes newest flashcard)
   });
 });
