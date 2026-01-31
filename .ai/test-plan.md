@@ -190,6 +190,15 @@
 | AUTH-07 | Rejestracja – walidacja hasła | POST /api/auth/register z hasłem &lt; 8 znaków / bez wielkiej/cyfry | 422, komunikat walidacji | Jednostka/Integracja |
 | AUTH-08 | Usunięcie konta bez nagłówka | DELETE /api/users/me bez X-Confirm-Deletion: true | 400, brak usunięcia | Integracja |
 
+### 5.1.5 Dashboard
+
+| ID | Scenariusz | Kroki | Oczekiwany rezultat | Typ |
+|----|------------|--------|----------------------|-----|
+| DASH-01 | Dashboard – widok zalogowanego użytkownika | GET /app/dashboard z sesją | 200, widoczny nagłówek (Dashboard/Witaj), sekcja szybkich akcji, statystyki lub empty state | E2E |
+| DASH-02 | Dashboard – empty state dla nowego użytkownika | GET /app/dashboard, użytkownik bez fiszek | Widoczny komunikat "Witaj! Wygeneruj pierwsze fiszki", przycisk "Generuj fiszki" | E2E |
+
+**Konwencja selektorów (data-testid) dla Dashboard:** `dashboard-heading`, `dashboard-due-count`, `dashboard-quick-actions`, `dashboard-generate-button`, `dashboard-start-learning-button`, `dashboard-stat-total`, `dashboard-stat-due`, `dashboard-stat-reviewed`, `dashboard-stat-streak`, `dashboard-recent-activity`, `dashboard-empty-state`, `dashboard-empty-state-cta`. Format ogólny: `{strona-lub-komponent}-{element}` (kebab-case).
+
 ### 5.2 Generowanie fiszek (AI)
 
 | ID | Scenariusz | Kroki | Oczekiwany rezultat | Typ |

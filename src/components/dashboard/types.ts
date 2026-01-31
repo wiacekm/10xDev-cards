@@ -62,6 +62,8 @@ export interface StatCardProps {
   value: number | string;
   icon: ReactNode;
   ariaLabel: string;
+  /** Optional data-testid for E2E tests */
+  dataTestId?: string;
 }
 
 export interface RecentActivityProps {

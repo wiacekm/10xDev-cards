@@ -26,13 +26,13 @@ export function QuickActions({ decks, startLearningDisabled = true, onStartSessi
   };
 
   return (
-    <section aria-labelledby="quick-actions-heading">
+    <section aria-labelledby="quick-actions-heading" data-testid="dashboard-quick-actions">
       <h2 id="quick-actions-heading" className="text-lg font-semibold mb-4">
         Szybkie akcje
       </h2>
       <div className="flex flex-wrap items-center gap-4">
         <Button asChild>
-          <a href="/app/generate">
+          <a href="/app/generate" data-testid="dashboard-generate-button">
             <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
             Generuj fiszki
           </a>
@@ -59,6 +59,7 @@ export function QuickActions({ decks, startLearningDisabled = true, onStartSessi
             onClick={handleStart}
             disabled={startLearningDisabled || !selectedDeckId || !canStart || isStarting}
             title={startLearningDisabled ? "Dostępne po wdrożeniu API sesji" : undefined}
+            data-testid="dashboard-start-learning-button"
           >
             <Play className="mr-2 h-4 w-4" aria-hidden="true" />
             Rozpocznij naukę

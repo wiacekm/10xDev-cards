@@ -24,17 +24,17 @@ export class LoginPage extends BasePage {
   }
 
   /**
-   * Get password input field
+   * Get password input field (matches "Hasło" or "Password")
    */
   get passwordInput() {
-    return this.getByLabel(/password/i);
+    return this.getByLabel(/hasło|password/i);
   }
 
   /**
-   * Get login button
+   * Get login button (matches "Zaloguj się", "Log in", "Sign in")
    */
   get loginButton() {
-    return this.getByRole("button", { name: /log in|sign in/i });
+    return this.getByRole("button", { name: /zaloguj|log in|sign in/i });
   }
 
   /**

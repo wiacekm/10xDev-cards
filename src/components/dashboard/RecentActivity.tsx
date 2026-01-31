@@ -20,7 +20,7 @@ export function RecentActivity({ items }: RecentActivityProps) {
   }
 
   return (
-    <section aria-labelledby="recent-activity-heading">
+    <section aria-labelledby="recent-activity-heading" data-testid="dashboard-recent-activity">
       <h2 id="recent-activity-heading" className="text-lg font-semibold mb-4">
         Ostatnia aktywność
       </h2>

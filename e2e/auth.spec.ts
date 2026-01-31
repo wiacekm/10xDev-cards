@@ -65,11 +65,16 @@ test.describe("Authentication Flow", () => {
   test.describe("Registration Flow", () => {
     test("should display registration form", async ({ page }) => {
       await page.goto("/register");
+      if (page.url().includes("/login")) {
+        test.skip(true, "Register not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
-      // Verify form elements
+      // Verify form elements (labels: Email, Hasło, Potwierdź hasło; button: Zarejestruj się)
+      // Use exact "Hasło" so we don't match "Potwierdź hasło" (strict mode: 1 element)
       await expect(page.getByLabel(/email/i)).toBeVisible();
-      await expect(page.getByLabel(/password/i)).toBeVisible();
-      await expect(page.getByRole("button", { name: /register|sign up/i })).toBeVisible();
+      await expect(page.getByLabel(/^hasło$/i)).toBeVisible();
+      await expect(page.getByLabel(/potwierdź|confirm/i)).toBeVisible();
+      await expect(page.getByRole("button", { name: /register|sign up|zarejestruj/i })).toBeVisible();
     });
 
     test("should validate password requirements", async ({ page }) => {
@@ -78,9 +83,9 @@ test.describe("Authentication Flow", () => {
         test.skip(true, "Register not available when ENABLE_GOOGLE_OAUTH=true");
       }
 
-      // Fill form with weak password
+      // Fill form with weak password (labels: Email, Hasło, Potwierdź hasło)
       await page.getByLabel(/email/i).fill("test@example.com");
-      await page.getByLabel(/password/i).fill("weak");
+      await page.getByLabel(/hasło|password/i).first().fill("weak");
       await page.getByLabel(/potwierdź|confirm/i).fill("weak");
       await page.getByRole("button", { name: /register|sign up|zarejestruj/i }).click();
 
@@ -150,6 +155,8 @@ test.describe("Authentication Flow", () => {
 
 /**
  * Visual Regression Tests
+ * To create or update snapshots after UI changes, run:
+ *   npx playwright test e2e/auth.spec.ts -g "Visual" --update-snapshots
  */
 test.describe("Visual Tests", () => {
   test("login page should match snapshot", async ({ page }) => {
