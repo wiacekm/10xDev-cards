@@ -168,7 +168,9 @@ test.describe("Authentication Flow", () => {
 
 /**
  * Visual Regression Tests
- * To create or update snapshots: npx playwright test e2e/auth.spec.ts -g "Visual" --update-snapshots
+ * Platform-specific snapshots: darwin (local) and linux (CI).
+ * To update darwin snapshots: npx playwright test e2e/auth.spec.ts -g "Visual" --update-snapshots
+ * To update linux snapshots: run in CI or Linux Docker, then copy from test-results artifacts.
  */
 test.describe("Visual Tests", () => {
   test("login page should match snapshot", async ({ page }) => {
