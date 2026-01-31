@@ -54,7 +54,7 @@ export function RegisterForm() {
 
   if (isSuccess) {
     return (
-      <div className="space-y-4 text-center">
+      <div className="space-y-4 text-center" data-testid="register-success">
         <div className="text-green-600 dark:text-green-400" aria-hidden="true">
           <svg className="mx-auto size-16" fill="currentColor" viewBox="0 0 20 20">
             <path
@@ -90,6 +90,7 @@ export function RegisterForm() {
             required
             disabled={isLoading}
             autoComplete="email"
+            data-testid="register-email"
           />
         </div>
         <div className="space-y-2">
@@ -103,6 +104,7 @@ export function RegisterForm() {
             required
             disabled={isLoading}
             autoComplete="new-password"
+            data-testid="register-password"
           />
           <p className="text-xs text-muted-foreground">Hasło musi zawierać: wielką literę, małą literę i cyfrę</p>
         </div>
@@ -117,9 +119,10 @@ export function RegisterForm() {
             required
             disabled={isLoading}
             autoComplete="new-password"
+            data-testid="register-confirm"
           />
         </div>
-        <Button type="submit" disabled={isLoading} className="w-full">
+        <Button type="submit" disabled={isLoading} className="w-full" data-testid="register-submit">
           {isLoading ? "Rejestrowanie..." : "Zarejestruj się"}
         </Button>
         <p className="text-center text-sm text-muted-foreground">
@@ -127,6 +130,7 @@ export function RegisterForm() {
           <a
             href="/login"
             className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            data-testid="register-login-link"
           >
             Zaloguj się
           </a>

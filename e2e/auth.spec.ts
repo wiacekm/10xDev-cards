@@ -74,14 +74,20 @@ test.describe("Authentication Flow", () => {
 
     test("should validate password requirements", async ({ page }) => {
       await page.goto("/register");
+      if (page.url().includes("/login")) {
+        test.skip(true, "Register not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
       // Fill form with weak password
       await page.getByLabel(/email/i).fill("test@example.com");
       await page.getByLabel(/password/i).fill("weak");
-      await page.getByRole("button", { name: /register|sign up/i }).click();
+      await page.getByLabel(/potwierdź|confirm/i).fill("weak");
+      await page.getByRole("button", { name: /register|sign up|zarejestruj/i }).click();
 
-      // Verify validation message (adjust based on your implementation)
-      await page.waitForTimeout(500);
+      // Assert: either API/validation error is shown or we remain on register (form still visible)
+      await expect(page).toHaveURL(/\/register/);
+      const submitButton = page.getByRole("button", { name: /register|sign up|zarejestruj/i });
+      await expect(submitButton).toBeVisible();
     });
   });
 

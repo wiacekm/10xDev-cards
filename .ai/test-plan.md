@@ -129,7 +129,7 @@
 
 **Techniki:** User stories (jak wyżej), przejścia stanów (niezalogowany → zalogowany → wylogowany; brak fiszek → pierwsza generacja → lista).
 
-**Narzędzie:** Playwright (Chromium/Firefox/WebKit), testy przeciwko `astro dev` lub `astro preview`.
+**Narzędzie:** Playwright (Chromium/Firefox/WebKit), testy przeciwko `astro e2e:dev
 
 ### 4.4 Testy wydajnościowe (Performance) – podstawowe
 
@@ -384,6 +384,34 @@ utworzona → [zmiana filtrów] → przeliczenie card_count → zaktualizowana
 - Szybkość: brak realnych wywołań API w CI (koszt, czas)
 - Powtarzalność: deterministyczne odpowiedzi
 - Edge cases: łatwe testowanie 429, timeout, błędów bez manipulacji prawdziwym API
+
+### 7.2 Konwencje E2E (Playwright)
+
+**Page Object Model (POM):**
+- Każdy widok aplikacji (strona lub złożony flow łączący wiele komponentów) ma odpowiadający Page Object w `e2e/page-objects/`.
+- Page Object reprezentuje cały ekran/widok (np. Register page = nagłówek, karta, formularz, linki), nie pojedynczy komponent.
+
+**Konwencja nazewnictwa selektorów (`data-testid`):**
+- Format: `{strona-lub-komponent}-{element}` w kebab-case.
+- Przykłady: `register-email`, `register-submit`, `login-email`, `login-submit`, `dashboard-generate-button`.
+- W kodzie: `await page.getByTestId('register-email')`. Selektorów używamy wyłącznie w Page Objects, nie w plikach spec.
+
+**Struktura testu (Given / When / Then = Arrange / Act / Assert):**
+- **Arrange (Given):** Nawigacja, dane wejściowe, stan początkowy (np. `await registerPage.goto()`).
+- **Act (When):** Akcja użytkownika (np. `await registerPage.fillForm(...); await registerPage.submit()`).
+- **Assert (Then):** Asercje na stanie UI lub URL (np. `await expect(page).toHaveURL(/\/login/); expect(...).toBeVisible()`).
+- W komentarzach można używać etykiet `// Arrange`, `// Act`, `// Assert`.
+
+**Oznaczanie ukończenia testu (powiązanie z planem):**
+- W opisie testu (test name) lub w pierwszym komentarzu bloku podać ID scenariusza z planu testów (np. AUTH-07).
+- Przykład: `test('AUTH-07 Register – walidacja hasła: weak password returns validation', async ({ page }) => { ... })`.
+
+**Izolacja i równoległość:**
+- Każdy test uruchamiany w osobnym kontekście przeglądarki (Playwright domyślnie). Nie polegać na współdzielonym stanie między testami.
+- Funkcje pomocnicze wspólne dla E2E: umieszczać w `e2e/lib/` (framework library) lub w fixture'ach `e2e/fixtures/`.
+
+**Wymóg: brak testów „zawsze prawdziwych”:**
+- Każdy test musi zawierać co najmniej jedną asercję weryfikującą oczekiwany rezultat (np. widoczność elementu, URL, treść). Unikać testów kończących się tylko `waitForTimeout` bez assert.
 
 ---
 

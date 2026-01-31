@@ -38,10 +38,10 @@ export class LoginPage extends BasePage {
   }
 
   /**
-   * Get register link
+   * Get register link (matches "Zarejestruj się" or "Register" / "Sign up")
    */
   get registerLink() {
-    return this.getByRole("link", { name: /register|sign up/i });
+    return this.getByRole("link", { name: /register|sign up|zarejestruj/i });
   }
 
   /**
