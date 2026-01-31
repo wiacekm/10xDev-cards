@@ -23,6 +23,12 @@ const baseConfig = tseslint.config({
   },
 });
 
+/** Allow console in API routes and services (intentional server-side logging). */
+const consoleOverrides = tseslint.config({
+  files: ["src/pages/api/**/*.ts", "src/lib/services/**/*.ts"],
+  rules: { "no-console": "off" },
+});
+
 const jsxA11yConfig = tseslint.config({
   files: ["**/*.{js,jsx,ts,tsx}"],
   extends: [jsxA11y.flatConfigs.recommended],
@@ -56,11 +62,24 @@ const reactConfig = tseslint.config({
   },
 });
 
+/** E2E (Playwright): no React hooks, allow void in fixture types, allow non-null after skip. */
+const e2eOverrides = tseslint.config({
+  files: ["e2e/**/*.ts"],
+  rules: {
+    "react-hooks/rules-of-hooks": "off",
+    "@typescript-eslint/no-invalid-void-type": "off",
+    "@typescript-eslint/no-non-null-assertion": "off",
+    "@typescript-eslint/no-useless-constructor": "off",
+  },
+});
+
 export default tseslint.config(
   includeIgnoreFile(gitignorePath),
   baseConfig,
+  consoleOverrides,
   jsxA11yConfig,
   reactConfig,
+  e2eOverrides,
   eslintPluginAstro.configs["flat/recommended"],
   eslintPluginPrettier
 );

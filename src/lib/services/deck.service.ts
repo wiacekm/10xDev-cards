@@ -304,7 +304,6 @@ export async function removeCardFromDeck(
   const { error: deleteError } = await supabase.from("card_decks").delete().eq("deck_id", deckId).eq("card_id", cardId);
 
   if (deleteError) {
-    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[removeCardFromDeck] Failed to remove card from deck:", deleteError);
     return {
       success: false,
@@ -324,7 +323,6 @@ export async function removeCardFromDeck(
     .eq("deck_id", deckId);
 
   if (countError) {
-    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[removeCardFromDeck] Failed to count cards:", countError);
   }
 

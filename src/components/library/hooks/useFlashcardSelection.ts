@@ -73,18 +73,10 @@ export function useFlashcardSelection(
   /**
    * Reset selection when filters or page changes
    */
+  const tagsKey = filters.tags.join(",");
   useEffect(() => {
     clearSelection();
-    // Dependencies: only the filter values that should trigger a reset
-  }, [
-    filters.page,
-    filters.q,
-    filters.tags.join(","),
-    filters.state,
-    filters.deck_id,
-    filters.archived,
-    clearSelection,
-  ]);
+  }, [filters.page, filters.q, tagsKey, filters.state, filters.deck_id, filters.archived, clearSelection]);
 
   return {
     selectedIds,

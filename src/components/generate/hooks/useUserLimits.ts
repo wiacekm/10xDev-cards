@@ -74,6 +74,7 @@ export function useUserLimits(refreshInterval: number = LIMITS_REFRESH_INTERVAL)
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to fetch limits";
       setError(message);
+      // eslint-disable-next-line no-console -- log for debugging limits fetch errors
       console.error("Error fetching user limits:", err);
     } finally {
       setIsLoading(false);

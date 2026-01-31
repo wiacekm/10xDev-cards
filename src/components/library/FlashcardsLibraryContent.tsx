@@ -99,7 +99,7 @@ export function FlashcardsLibraryContent({ initialTags, initialDecks }: Flashcar
     (sort: typeof filters.sort) => {
       setFilters({ sort });
     },
-    [setFilters]
+    [filters, setFilters]
   );
 
   /**

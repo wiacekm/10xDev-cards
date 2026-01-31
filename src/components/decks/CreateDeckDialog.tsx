@@ -95,6 +95,7 @@ export function CreateDeckDialog({
       onSuccess();
     } catch (error) {
       toast.error("Nie udało się utworzyć talii");
+      // eslint-disable-next-line no-console -- log for debugging create deck errors
       console.error("Create deck error:", error);
     }
   };

@@ -122,6 +122,7 @@ export function EditDeckDialog({
       onSuccess();
     } catch (error) {
       toast.error("Nie udało się zaktualizować talii");
+      // eslint-disable-next-line no-console -- log for debugging update deck errors
       console.error("Update deck error:", error);
     }
   };

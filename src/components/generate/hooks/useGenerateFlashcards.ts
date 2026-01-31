@@ -247,6 +247,7 @@ export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFl
         setError(message);
         toast.error("Generation failed", { description: message });
         setViewState("idle");
+        // eslint-disable-next-line no-console -- log for debugging generation errors
         console.error("Error generating flashcards:", err);
       }
     },
@@ -340,9 +341,10 @@ export function useGenerateFlashcards(initialTags: TagDTO[] = []): UseGenerateFl
       setError(message);
       toast.error("Save failed", { description: message });
       setViewState("reviewing");
+      // eslint-disable-next-line no-console -- log for debugging save errors
       console.error("Error saving flashcards:", err);
     }
-  }, [batchId, selectedCards, selectedCount, hasValidationErrors]);
+  }, [batchId, selectedCards, selectedCount, hasValidationErrors, reset]);
 
   /**
    * Cancel current operation and return to idle

@@ -44,6 +44,7 @@ export function StartLearningButton({ deckId, dueCount, disabled }: StartLearnin
       // Navigate to session page
       window.location.href = `/app/session/${response.session_id}`;
     } catch (error) {
+      // eslint-disable-next-line no-console -- log for debugging failed session creation
       console.error("Failed to create session:", error);
       toast.error("Nie udało się rozpocząć sesji nauki. Spróbuj ponownie.");
       setIsCreating(false);

@@ -135,7 +135,6 @@ export const DELETE: APIRoute = async (context) => {
     };
     return jsonResponse(response, 200);
   } catch (error) {
-    // eslint-disable-next-line no-console -- intentional server-side error logging
     console.error("[DELETE /api/decks/:id/cards/:card_id] Unexpected error:", error);
     return jsonResponse(createErrorResponse("INTERNAL_SERVER_ERROR", "An unexpected error occurred"), 500);
   }

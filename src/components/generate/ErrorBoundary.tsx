@@ -74,6 +74,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log error to console in development
+    // eslint-disable-next-line no-console -- intentional error logging in ErrorBoundary
     console.error("ErrorBoundary caught an error:", error, errorInfo);
 
     // In production, you could send this to an error tracking service

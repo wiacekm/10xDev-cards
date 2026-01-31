@@ -167,7 +167,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
 
     // Handle unexpected errors
-    // eslint-disable-next-line no-console
     console.error("Unexpected error in POST /api/flashcards/batch:", error);
     return jsonResponse(
       createErrorResponse("INTERNAL_ERROR", "An unexpected error occurred while saving flashcards"),

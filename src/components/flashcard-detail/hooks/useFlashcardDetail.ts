@@ -126,6 +126,7 @@ function saveDraftToStorage(flashcardId: string, state: FlashcardFormState): voi
   try {
     localStorage.setItem(getDraftKey(flashcardId), JSON.stringify(state));
   } catch (e) {
+    // eslint-disable-next-line no-console -- draft save failure is non-fatal
     console.warn("Failed to save draft to localStorage:", e);
   }
 }
@@ -137,6 +138,7 @@ function loadDraftFromStorage(flashcardId: string): FlashcardFormState | null {
       return JSON.parse(stored) as FlashcardFormState;
     }
   } catch (e) {
+    // eslint-disable-next-line no-console -- draft load failure is non-fatal
     console.warn("Failed to load draft from localStorage:", e);
   }
   return null;
@@ -146,6 +148,7 @@ function clearDraftFromStorage(flashcardId: string): void {
   try {
     localStorage.removeItem(getDraftKey(flashcardId));
   } catch (e) {
+    // eslint-disable-next-line no-console -- draft clear failure is non-fatal
     console.warn("Failed to clear draft from localStorage:", e);
   }
 }

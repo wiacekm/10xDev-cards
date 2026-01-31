@@ -91,7 +91,7 @@ export function FlashcardPreviewItem({
     (tags: typeof card.editedTags) => {
       onCardChange(index, { editedTags: tags });
     },
-    [index, onCardChange]
+    [index, onCardChange, card]
   );
 
   /**
