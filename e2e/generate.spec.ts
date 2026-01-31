@@ -99,4 +99,37 @@ base.describe("Generate Page", () => {
     // Assert (Then): submit button is enabled (form validation passes)
     await expect(generatePage.submitButton).toBeEnabled();
   });
+
+  base("GEN-07 Generate – submit, review, save selected, toast or redirect to Library", async ({ page }) => {
+    base.skip(
+      !process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD,
+      "Set TEST_USER_EMAIL and TEST_USER_PASSWORD in .env.test to run"
+    );
+
+    // Arrange (Given): log in and navigate to generate page
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
+    await page.waitForURL(/\/(app\/dashboard|app)/);
+
+    const generatePage = new GeneratePage(page);
+    await generatePage.goto();
+    await generatePage.waitForFormLoaded();
+
+    // Act (When): fill valid text (100+ chars), submit, wait for review section (AI may take 10–60s)
+    await generatePage.fillMinimalValidText();
+    await generatePage.submitButton.click();
+
+    await page.getByTestId("generate-review-section").waitFor({ state: "visible", timeout: 60_000 });
+
+    // Select first card (checkbox has aria-label "Select card 1")
+    await page.getByRole("checkbox", { name: /Select card 1/i }).check();
+    await generatePage.saveSelectedButton.click();
+
+    // Assert (Then): success toast or redirect to Library
+    const toast = page.locator('[data-sonner-toast]').first();
+    const gotToast = await toast.waitFor({ state: "visible", timeout: 15_000 }).then(() => true).catch(() => false);
+    const gotRedirect = await page.waitForURL(/\/app\/library/, { timeout: 15_000 }).then(() => true).catch(() => false);
+    expect(gotToast || gotRedirect).toBe(true);
+  });
 });

@@ -111,12 +111,22 @@ test.describe("Authentication Flow", () => {
   });
 
   test.describe("Protected Routes", () => {
-    test("AUTH-04 Protected route: unauthenticated user redirected to login", async ({ page }) => {
+    test("AUTH-04 Protected route (dashboard): unauthenticated user redirected to login", async ({ page }) => {
       // Arrange (Given): unauthenticated user
       // Act (When): visit protected route
       await page.goto("/app/dashboard");
 
       // Assert (Then): redirected to login
+      await expect(page).toHaveURL(/\/login/);
+    });
+
+    test("AUTH-04 Protected route (profile): unauthenticated user redirected to login", async ({ page }) => {
+      await page.goto("/app/profile");
+      await expect(page).toHaveURL(/\/login/);
+    });
+
+    test("AUTH-04 Protected route (usage): unauthenticated user redirected to login", async ({ page }) => {
+      await page.goto("/app/usage");
       await expect(page).toHaveURL(/\/login/);
     });
   });

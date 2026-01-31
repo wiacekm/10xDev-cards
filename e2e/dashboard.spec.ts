@@ -43,4 +43,30 @@ base.describe("Dashboard", () => {
     await expect(dashboardPage.quickActions).toBeVisible();
     await expect(dashboardPage.generateButton).toBeVisible();
   });
+
+  base("DASH-02 Dashboard – empty state: welcome message and CTA when user has no cards", async ({ page }) => {
+    base.skip(
+      !process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD,
+      "Set TEST_USER_EMAIL and TEST_USER_PASSWORD in .env.test to run"
+    );
+
+    // Arrange (Given): log in with test user (ideally one with no flashcards)
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
+    await page.waitForURL(/\/(app\/dashboard|app)/);
+
+    const dashboardPage = new DashboardPage(page);
+    await dashboardPage.goto();
+    await dashboardPage.waitForLoaded();
+
+    // Act (When): check if empty state is visible (user has no cards)
+    const emptyVisible = await dashboardPage.emptyState.isVisible();
+    base.skip(!emptyVisible, "Empty state not shown – user may have cards; use a test user with no flashcards");
+
+    // Assert (Then): empty state shows welcome message and Generate CTA
+    await expect(dashboardPage.emptyState).toContainText(/Witaj! Wygeneruj pierwsze fiszki/);
+    await expect(dashboardPage.emptyStateCta).toBeVisible();
+    await expect(dashboardPage.emptyStateCta).toHaveText(/Generuj fiszki/);
+  });
 });
