@@ -8,17 +8,18 @@ import { LoginButton } from "../components/auth";
 ---
 
 <PublicLayout title="10xCards - AI-powered Flashcards">
-  <header class="border-b border-border bg-card">
+  <div data-testid="landing-page">
+  <header class="border-b border-border bg-card" data-testid="landing-hero">
     <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Generuj fiszki z AI w sekundach</h1>
-      <p class="mt-2 text-muted-foreground">Twórz talie fiszek z dowolnego tekstu. Ucz się skuteczniej z 10xCards.</p>
-      <div class="mt-6">
+      <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl" data-testid="landing-heading">Generuj fiszki z AI w sekundach</h1>
+      <p class="mt-2 text-muted-foreground" data-testid="landing-description">Twórz talie fiszek z dowolnego tekstu. Ucz się skuteczniej z 10xCards.</p>
+      <div class="mt-6" data-testid="landing-login-cta">
         <LoginButton client:load />
       </div>
     </div>
   </header>
 
-  <section id="features" class="border-b border-border bg-background" aria-labelledby="features-heading">
+  <section id="features" class="border-b border-border bg-background" aria-labelledby="features-heading" data-testid="landing-features">
     <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
       <h2 id="features-heading" class="text-2xl font-semibold text-foreground">Dlaczego 10xCards</h2>
       <ul class="mt-6 grid gap-6 sm:grid-cols-2" role="list">
@@ -34,7 +35,7 @@ import { LoginButton } from "../components/auth";
     </div>
   </section>
 
-  <footer class="bg-muted/30 py-8" role="contentinfo">
+  <footer class="bg-muted/30 py-8" role="contentinfo" data-testid="landing-footer">
     <div class="mx-auto max-w-4xl px-4 sm:px-6">
       <nav class="flex flex-wrap gap-4 text-sm text-muted-foreground" aria-label="Stopka">
         <a href="/privacy" class="hover:text-foreground hover:underline">Polityka prywatności</a>
@@ -42,4 +43,5 @@ import { LoginButton } from "../components/auth";
       </nav>
     </div>
   </footer>
+  </div>
 </PublicLayout>

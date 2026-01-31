@@ -1,153 +1,159 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "./page-objects/LoginPage";
+import { RegisterPage } from "./page-objects/RegisterPage";
+import { waitForToast } from "./lib/wait-helpers";
 
 /**
  * Authentication E2E Tests
- *
- * Prerequisites:
- * - Supabase instance running (local or remote)
- * - Test user created in database
+ * Prerequisites: Supabase instance running, test user in DB when using TEST_USER_EMAIL/PASSWORD.
+ * Scenario IDs per .ai/test-plan.md §5.1 and §7.2.
  */
 
 test.describe("Authentication Flow", () => {
   test.describe("Login Page", () => {
-    test("should display login form elements", async ({ page }) => {
+    test("Login page: display form elements (email/password mode)", async ({ page }) => {
+      // Arrange (Given): navigate to login
       const loginPage = new LoginPage(page);
       await loginPage.goto();
+      if (await loginPage.googleButton.isVisible()) {
+        test.skip(true, "Email/password form not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
-      // Verify form elements are visible
+      // Assert (Then): form elements visible
       await expect(loginPage.emailInput).toBeVisible();
       await expect(loginPage.passwordInput).toBeVisible();
       await expect(loginPage.loginButton).toBeVisible();
     });
 
-    test("should show validation errors for empty fields", async ({ page }) => {
+    test("Login page: validation on empty submit", async ({ page }) => {
+      // Arrange (Given): navigate to login
       const loginPage = new LoginPage(page);
       await loginPage.goto();
+      if (await loginPage.googleButton.isVisible()) {
+        test.skip(true, "Email/password form not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
-      // Try to submit empty form
+      // Act (When): submit empty form
       await loginPage.loginButton.click();
 
-      // Verify validation (adjust based on your implementation)
+      // Assert (Then): validation (e.g. focus on first invalid field)
       await expect(loginPage.emailInput).toBeFocused();
     });
 
-    test("should show error for invalid credentials", async ({ page }) => {
+    test("Login page: error shown for invalid credentials", async ({ page }) => {
+      // Arrange (Given): navigate to login
       const loginPage = new LoginPage(page);
       await loginPage.goto();
+      if (await loginPage.googleButton.isVisible()) {
+        test.skip(true, "Email/password form not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
-      // Try to login with invalid credentials
+      // Act (When): submit invalid credentials
       await loginPage.login("invalid@example.com", "wrongpassword");
 
-      // Wait for error message
-      await page.waitForTimeout(1000);
-
-      // Verify error is shown (adjust based on your implementation)
+      // Assert (Then): error toast/alert appears (condition-based wait, no waitForTimeout)
+      await waitForToast(page, 5000);
       const hasError = await loginPage.hasErrorMessage();
-      if (hasError) {
-        const errorMessage = await loginPage.getErrorMessage();
-        expect(errorMessage).toBeTruthy();
-      }
+      expect(hasError).toBe(true);
+      const errorMessage = await loginPage.getErrorMessage();
+      expect(errorMessage).toBeTruthy();
     });
 
-    test("should navigate to register page", async ({ page }) => {
+    test("Login page: navigate to register", async ({ page }) => {
+      // Arrange (Given): navigate to login
       const loginPage = new LoginPage(page);
       await loginPage.goto();
+      if (await loginPage.googleButton.isVisible()) {
+        test.skip(true, "Email/password form not available when ENABLE_GOOGLE_OAUTH=true");
+      }
 
-      // Click register link
+      // Act (When): click register link
       await loginPage.registerLink.click();
 
-      // Verify navigation to register page
+      // Assert (Then): on register page
       await expect(page).toHaveURL(/\/register/);
     });
   });
 
   test.describe("Registration Flow", () => {
-    test("should display registration form", async ({ page }) => {
-      await page.goto("/register");
+    test("AUTH – register view: display registration form", async ({ page }) => {
+      // Arrange (Given): navigate to register
+      const registerPage = new RegisterPage(page);
+      await registerPage.goto();
       if (page.url().includes("/login")) {
         test.skip(true, "Register not available when ENABLE_GOOGLE_OAUTH=true");
       }
 
-      // Verify form elements (labels: Email, Hasło, Potwierdź hasło; button: Zarejestruj się)
-      // Use exact "Hasło" so we don't match "Potwierdź hasło" (strict mode: 1 element)
-      await expect(page.getByLabel(/email/i)).toBeVisible();
-      await expect(page.getByLabel(/^hasło$/i)).toBeVisible();
-      await expect(page.getByLabel(/potwierdź|confirm/i)).toBeVisible();
-      await expect(page.getByRole("button", { name: /register|sign up|zarejestruj/i })).toBeVisible();
+      // Assert (Then): form elements visible
+      await expect(registerPage.emailInput).toBeVisible();
+      await expect(registerPage.passwordInput).toBeVisible();
+      await expect(registerPage.confirmInput).toBeVisible();
+      await expect(registerPage.submitButton).toBeVisible();
+      await expect(registerPage.loginLink).toBeVisible();
     });
 
-    test("should validate password requirements", async ({ page }) => {
-      await page.goto("/register");
+    test("AUTH-07 Register: weak password validation", async ({ page }) => {
+      // Arrange (Given): navigate to register
+      const registerPage = new RegisterPage(page);
+      await registerPage.goto();
       if (page.url().includes("/login")) {
         test.skip(true, "Register not available when ENABLE_GOOGLE_OAUTH=true");
       }
 
-      // Fill form with weak password (labels: Email, Hasło, Potwierdź hasło)
-      await page.getByLabel(/email/i).fill("test@example.com");
-      await page.getByLabel(/hasło|password/i).first().fill("weak");
-      await page.getByLabel(/potwierdź|confirm/i).fill("weak");
-      await page.getByRole("button", { name: /register|sign up|zarejestruj/i }).click();
+      // Act (When): fill form with weak password and submit
+      await registerPage.fillForm("test@example.com", "weak", "weak");
+      await registerPage.submit();
 
-      // Assert: either API/validation error is shown or we remain on register (form still visible)
+      // Assert (Then): remain on register, form still visible
       await expect(page).toHaveURL(/\/register/);
-      const submitButton = page.getByRole("button", { name: /register|sign up|zarejestruj/i });
-      await expect(submitButton).toBeVisible();
+      await expect(registerPage.submitButton).toBeVisible();
     });
   });
 
   test.describe("Protected Routes", () => {
-    test("should redirect to login when accessing protected route", async ({ page }) => {
-      // Try to access protected route without authentication
+    test("AUTH-04 Protected route: unauthenticated user redirected to login", async ({ page }) => {
+      // Arrange (Given): unauthenticated user
+      // Act (When): visit protected route
       await page.goto("/app/dashboard");
 
-      // Should redirect to login
+      // Assert (Then): redirected to login
       await expect(page).toHaveURL(/\/login/);
     });
   });
 
   test.describe("Session Management", () => {
-    test("should maintain session after page reload", async ({ page }) => {
-      // This test requires valid credentials
-      // Skip if not in test environment
+    test("Session: persists after reload", async ({ page }) => {
       test.skip(!process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD, "Test credentials not configured");
 
+      // Arrange (Given): log in
       const loginPage = new LoginPage(page);
       await loginPage.goto();
-
-      // Login with test credentials
       await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
-
-      // Wait for redirect
       await page.waitForURL(/\/app/);
 
-      // Reload page
+      // Act (When): reload
       await page.reload();
 
-      // Should still be authenticated
+      // Assert (Then): still authenticated
       await expect(page).toHaveURL(/\/app/);
     });
   });
 
   test.describe("Logout", () => {
-    test("should logout successfully", async ({ page }) => {
-      // This test requires valid credentials
+    test("AUTH-06 Logout: user redirected after logout", async ({ page }) => {
       test.skip(!process.env.TEST_USER_EMAIL || !process.env.TEST_USER_PASSWORD, "Test credentials not configured");
 
+      // Arrange (Given): log in
       const loginPage = new LoginPage(page);
       await loginPage.goto();
-
-      // Login
       await loginPage.login(process.env.TEST_USER_EMAIL!, process.env.TEST_USER_PASSWORD!);
-
-      // Wait for redirect
       await page.waitForURL(/\/app/);
 
-      // Find and click logout button (adjust selector based on your implementation)
-      const logoutButton = page.getByRole("button", { name: /log out|sign out/i });
+      // Act (When): click logout
+      const logoutButton = page.getByRole("button", { name: /log out|sign out|wyloguj/i });
       await logoutButton.click();
 
-      // Should redirect to home or login
+      // Assert (Then): redirect to home or login
       await expect(page).toHaveURL(/\/(login)?$/);
     });
   });
@@ -155,15 +161,13 @@ test.describe("Authentication Flow", () => {
 
 /**
  * Visual Regression Tests
- * To create or update snapshots after UI changes, run:
- *   npx playwright test e2e/auth.spec.ts -g "Visual" --update-snapshots
+ * To create or update snapshots: npx playwright test e2e/auth.spec.ts -g "Visual" --update-snapshots
  */
 test.describe("Visual Tests", () => {
   test("login page should match snapshot", async ({ page }) => {
-    await page.goto("/login");
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
     await page.waitForLoadState("networkidle");
-
-    // Take screenshot and compare
     await expect(page).toHaveScreenshot("login-page.png", {
       fullPage: true,
       animations: "disabled",
@@ -173,7 +177,6 @@ test.describe("Visual Tests", () => {
   test("register page should match snapshot", async ({ page }) => {
     await page.goto("/register");
     await page.waitForLoadState("networkidle");
-
     await expect(page).toHaveScreenshot("register-page.png", {
       fullPage: true,
       animations: "disabled",

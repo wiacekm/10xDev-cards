@@ -66,6 +66,7 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
           disabled={isLoading}
           className="w-full"
           aria-label="Sign in with Google"
+          data-testid="login-google-button"
         >
           {isLoading ? "Przekierowywanie..." : "Kontynuuj z Google"}
         </Button>
@@ -82,6 +83,7 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
               required
               disabled={isLoading}
               autoComplete="email"
+              data-testid="login-email"
             />
           </div>
 
@@ -96,10 +98,11 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
               required
               disabled={isLoading}
               autoComplete="current-password"
+              data-testid="login-password"
             />
           </div>
 
-          <Button type="submit" disabled={isLoading} className="w-full">
+          <Button type="submit" disabled={isLoading} className="w-full" data-testid="login-submit">
             {isLoading ? "Logowanie..." : "Zaloguj się"}
           </Button>
 
@@ -117,6 +120,7 @@ export function LoginForm({ enableGoogleOAuth }: LoginFormProps) {
             <a
               href="/register"
               className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              data-testid="login-register-link"
             >
               Zarejestruj się
             </a>

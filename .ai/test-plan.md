@@ -1,7 +1,7 @@
 # Plan testów – 10xCards
 
-**Wersja:** 1.1  
-**Data:** 2026-01-30  
+**Wersja:** 1.2  
+**Data:** 2026-01-31  
 **Status:** Do wdrożenia
 
 ---
@@ -410,9 +410,14 @@ utworzona → [zmiana filtrów] → przeliczenie card_count → zaktualizowana
 - Page Object reprezentuje cały ekran/widok (np. Register page = nagłówek, karta, formularz, linki), nie pojedynczy komponent.
 
 **Konwencja nazewnictwa selektorów (`data-testid`):**
-- Format: `{strona-lub-komponent}-{element}` w kebab-case.
-- Przykłady: `register-email`, `register-submit`, `login-email`, `login-submit`, `dashboard-generate-button`.
-- W kodzie: `await page.getByTestId('register-email')`. Selektorów używamy wyłącznie w Page Objects, nie w plikach spec.
+- **Format globalny:** `{strona-lub-komponent}-{element}` w kebab-case.
+- **Prefiksy widoków:** `landing-`, `login-`, `register-`, `dashboard-`, `generate-`, `library-`, `library-detail-`, `decks-`, `deck-detail-`, `session-`, `profile-`, `usage-`, `admin-*`.
+- W kodzie: `await page.getByTestId('register-email')`. Selektorów używamy **wyłącznie w Page Objects**, nie w plikach spec.
+- Preferować `data-testid` dla krytycznych flow (mniejsza zależność od i18n niż role/label).
+
+**Landing (/):** `landing-page`, `landing-hero`, `landing-heading`, `landing-description`, `landing-login-cta`, `landing-features`, `landing-footer`.
+
+**Login (/login):** `login-page`, `login-heading`, `login-email`, `login-password`, `login-submit`, `login-register-link`, `login-google-button` (gdy OAuth włączony).
 
 **Struktura testu (Given / When / Then = Arrange / Act / Assert):**
 - **Arrange (Given):** Nawigacja, dane wejściowe, stan początkowy (np. `await registerPage.goto()`).
@@ -427,9 +432,34 @@ utworzona → [zmiana filtrów] → przeliczenie card_count → zaktualizowana
 **Izolacja i równoległość:**
 - Każdy test uruchamiany w osobnym kontekście przeglądarki (Playwright domyślnie). Nie polegać na współdzielonym stanie między testami.
 - Funkcje pomocnicze wspólne dla E2E: umieszczać w `e2e/lib/` (framework library) lub w fixture'ach `e2e/fixtures/`.
+- **Fixture `authenticatedPage`** (`e2e/fixtures/auth.ts`): preferowane dla testów wymagających zalogowanego użytkownika – zamiast powtarzać LoginPage + login + waitForURL w każdym teście, użyć `test.extend` z `authenticatedPage` lub w przyszłości `storageState` dla szybszego uruchamiania.
 
 **Wymóg: brak testów „zawsze prawdziwych”:**
 - Każdy test musi zawierać co najmniej jedną asercję weryfikującą oczekiwany rezultat (np. widoczność elementu, URL, treść). Unikać testów kończących się tylko `waitForTimeout` bez assert.
+
+### 7.3 Plan wdrożenia brakujących testów E2E
+
+Poniższe scenariusze są zdefiniowane w planie lub wynikają z analizy pokrycia; **nie są jeszcze zaimplementowane**. Kolejność sugerowana do wdrożenia:
+
+| Priorytet | ID / Nazwa | Opis | Kroki (krótko) |
+|-----------|------------|------|----------------|
+| P1 | **DASH-02** | Dashboard empty state dla nowego użytkownika | User bez fiszek → /app/dashboard → widoczny komunikat „Witaj! Wygeneruj pierwsze fiszki”, CTA „Generuj fiszki”. |
+| P1 | **GEN-07** | Generate → review → Save selected → Library | Zalogowany → Generate → wklej 100+ znaków → Submit → czekaj na review section → zaznacz część kart → Save selected → toast sukcesu, redirect do Library lub odświeżenie. |
+| P1 | **LIB-09** | Library: wyszukiwanie i wejście w szczegóły | Library → wpisanie zapytania (debounce) → klik w wiersz tabeli → URL /app/library/:id, widok szczegółów fiszki. |
+| P1 | **DECK-06** | Tworzenie talii i dodanie kart | Decks → Create Deck (manual, name) → Deck Detail → Search cards → Add selected → talia z kartami widoczna. |
+| P2 | **Cold start (flow 3.1)** | Pierwszy użytkownik: Landing → Login → Dashboard (empty) → Generate → Review → Save → Library | Pełna ścieżka z mockiem AI; weryfikacja empty state i pierwszej generacji. |
+| P2 | **Dynamic deck** | Tworzenie talii dynamic z filtrem tagów | Create Deck (type: dynamic) → wybór tagu → expect live count / lista kart. |
+| P2 | **Library: filtry** | Filtry tag/deck/state/archived | Ustaw filtry → expect URL lub lista odzwierciedla filtry i liczbę wyników. |
+| P2 | **Library: batch** | Zaznaczenie wielu kart → Add to deck / Bulk delete | Zaznacz karty → akcja → potwierdzenie → toast sukcesu, aktualizacja listy. |
+| P2 | **Flashcard detail: edycja i zapis** | Edycja front/back → Save | Library → klik karty → zmiana treści → Save → toast, treść zaktualizowana. |
+| P3 | **Learning session** (jeśli zaimplementowane) | Start learning → odpowiedzi → podsumowanie | Start z deck → Show answer → rating (Good) → kolejne karty → koniec sesji → summary. |
+| P3 | **AUTH-01** | OAuth Google (E2E z mockiem) | /login → Kontynuuj z Google → mock OAuth callback → redirect /app/dashboard. |
+| P3 | **Protected routes** | Profile, Usage bez sesji | GET /app/profile, /app/usage bez auth → redirect /login. |
+
+**Uwagi do implementacji:**
+- Dla GEN-07 i Cold start: użyć MSW lub mock API generacji (sekcja 7.1), aby uniknąć realnych wywołań OpenRouter.
+- Page Objects do utworzenia przy wdrożeniu: `LandingPage` (gotowy w frameworku), `FlashcardDetailPage`, `DeckDetailPage`, `LearningSessionPage`, `ProfilePage` – zgodnie z konwencją 7.2.
+- Każdy nowy test: nazwa z ID scenariusza (np. `DASH-02`), struktura Given/When/Then, asercje zamiast `waitForTimeout`.
 
 ---
 
@@ -648,3 +678,4 @@ Każdy raport błędu powinien zawierać:
 |--------|------|--------|-------|
 | 1.0 | 2026-01-30 | Pierwotna wersja – MVP scope | QA/SDET |
 | 1.1 | 2026-01-30 | Dodano: Analiza ryzyka (sekcja 2), Założenia/Gaps (sekcja 3.3), Kryteria wyjścia (sekcja 9.2), Metryki KPIs (sekcja 9.3), Strategia danych testowych (sekcja 6.4), Mock OpenRouter (sekcja 7.1), Strategia regresji (sekcja 8.1), Rozszerzony cykl życia defektu (sekcja 11.3), Security checklist OWASP (sekcja 4.5.2), State diagrams (sekcja 5.7) | QA/SDET |
+| 1.2 | 2026-01-31 | Dodano: Globalna konwencja selektorów i prefiksy (7.2), konwencje Landing/Login, nota o fixture authenticatedPage, sekcja 7.3 Plan wdrożenia brakujących testów E2E (tabela scenariuszy P1–P3, uwagi do implementacji) | QA/SDET |

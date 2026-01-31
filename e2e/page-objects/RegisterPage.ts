@@ -57,11 +57,6 @@ export class RegisterPage extends BasePage {
     return this.getByTestId("register-success");
   }
 
-  /** "Wróć do logowania" button in success state */
-  get backToLoginButton() {
-    return this.getByTestId("register-back-to-login");
-  }
-
   /**
    * Fill registration form (does not submit)
    */

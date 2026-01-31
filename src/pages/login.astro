@@ -15,9 +15,9 @@ const enableGoogleOAuth = import.meta.env.ENABLE_GOOGLE_OAUTH === "true";
 ---
 
 <PublicLayout title="Zaloguj się - 10xCards">
-  <div class="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+  <div class="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12" data-testid="login-page">
     <div class="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-sm">
-      <h1 class="text-center text-2xl font-semibold text-foreground">Zaloguj się do 10xCards</h1>
+      <h1 class="text-center text-2xl font-semibold text-foreground" data-testid="login-heading">Zaloguj się do 10xCards</h1>
       <div class="mt-6">
         <LoginForm client:only="react" enableGoogleOAuth={enableGoogleOAuth} />
       </div>
