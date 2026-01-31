@@ -199,6 +199,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
         </div>
         <Textarea
           id="input-text"
+          data-testid="generate-source-text"
           value={inputText}
           onChange={handleTextChange}
           placeholder="Paste the text you want to create flashcards from... (minimum 100 characters)"
@@ -228,7 +229,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
         <div className="space-y-2">
           <Label htmlFor="language">Language</Label>
           <Select value={language} onValueChange={handleLanguageChange} disabled={isGenerating || isDisabled}>
-            <SelectTrigger id="language">
+            <SelectTrigger id="language" data-testid="generate-language-select">
               <SelectValue placeholder="Select language" />
             </SelectTrigger>
             <SelectContent>
@@ -250,6 +251,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
           </div>
           <Slider
             id="count"
+            data-testid="generate-count-slider"
             value={[count]}
             onValueChange={handleCountChange}
             min={FORM_CONSTRAINTS.COUNT_MIN}
@@ -277,7 +279,7 @@ export function GenerationForm({ onSubmit, isGenerating, isDisabled }: Generatio
       )}
 
       {/* Submit button */}
-      <Button type="submit" size="lg" className="w-full" disabled={!canSubmit} aria-describedby="submit-hint">
+      <Button type="submit" size="lg" className="w-full" disabled={!canSubmit} aria-describedby="submit-hint" data-testid="generate-submit-button">
         {isGenerating ? (
           <>
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />

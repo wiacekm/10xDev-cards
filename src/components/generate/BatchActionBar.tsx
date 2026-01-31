@@ -47,7 +47,7 @@ export function BatchActionBar({
   );
 
   return (
-    <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+    <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b" data-testid="generate-batch-action-bar">
       <div className="flex items-center justify-between gap-4 py-3">
         {/* Left side: Select all + count */}
         <div className="flex items-center gap-4">
@@ -71,12 +71,12 @@ export function BatchActionBar({
 
         {/* Right side: Action buttons */}
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={onCancel} disabled={isSaving}>
+          <Button variant="outline" onClick={onCancel} disabled={isSaving} data-testid="generate-cancel-button">
             <X className="mr-2 h-4 w-4" />
             Cancel
           </Button>
 
-          <Button onClick={onSave} disabled={!canSave}>
+          <Button onClick={onSave} disabled={!canSave} data-testid="generate-save-selected-button">
             {isSaving ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

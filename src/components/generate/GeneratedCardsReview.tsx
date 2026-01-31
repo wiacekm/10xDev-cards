@@ -132,11 +132,11 @@ export function GeneratedCardsReview({
   }, [cards, onSave]);
 
   return (
-    <div ref={containerRef} className="space-y-4" tabIndex={-1} role="region" aria-label="Review generated flashcards">
+    <div ref={containerRef} className="space-y-4" tabIndex={-1} role="region" aria-label="Review generated flashcards" data-testid="generate-review-section">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Review Generated Cards</h2>
+          <h2 className="text-xl font-semibold" data-testid="generate-review-heading">Review Generated Cards</h2>
           <p className="text-sm text-muted-foreground">
             Review, edit, and select the flashcards you want to save.
             {cardsWithErrors > 0 && (

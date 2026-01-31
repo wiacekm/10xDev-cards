@@ -46,7 +46,7 @@ function getProgressColor(percentage: number): string {
  */
 function LimitsWidgetSkeleton() {
   return (
-    <Card>
+    <Card data-testid="generate-limits-widget">
       <CardHeader className="pb-2">
         <Skeleton className="h-5 w-24" />
       </CardHeader>
@@ -93,7 +93,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
 
   if (!limits) {
     return (
-      <Card>
+      <Card data-testid="generate-limits-widget">
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-medium">Daily Limits</CardTitle>
         </CardHeader>
@@ -112,7 +112,7 @@ export function LimitsWidget({ limits, isLoading, onRefresh }: LimitsWidgetProps
   const generationsPercentage = calculatePercentage(limits.generations.used, limits.generations.limit);
 
   return (
-    <Card>
+    <Card data-testid="generate-limits-widget">
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium">Daily Limits</CardTitle>

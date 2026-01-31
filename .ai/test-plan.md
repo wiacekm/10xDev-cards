@@ -199,6 +199,10 @@
 
 **Konwencja selektorów (data-testid) dla Dashboard:** `dashboard-heading`, `dashboard-due-count`, `dashboard-quick-actions`, `dashboard-generate-button`, `dashboard-start-learning-button`, `dashboard-stat-total`, `dashboard-stat-due`, `dashboard-stat-reviewed`, `dashboard-stat-streak`, `dashboard-recent-activity`, `dashboard-empty-state`, `dashboard-empty-state-cta`. Format ogólny: `{strona-lub-komponent}-{element}` (kebab-case).
 
+### 5.2.1 Generate Page (E2E)
+
+**Konwencja selektorów (data-testid) dla Generate:** `generate-page`, `generate-heading`, `generate-description`, `generate-source-text`, `generate-language-select`, `generate-count-slider`, `generate-submit-button`, `generate-limits-widget`, `generate-loading-overlay`, `generate-review-section`, `generate-review-heading`, `generate-batch-action-bar`, `generate-save-selected-button`, `generate-cancel-button`, `generate-card-item-{index}`. Format: `generate-{element}` (kebab-case). Użycie: `await page.getByTestId('generate-heading')`.
+
 ### 5.2 Generowanie fiszek (AI)
 
 | ID | Scenariusz | Kroki | Oczekiwany rezultat | Typ |

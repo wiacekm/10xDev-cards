@@ -104,6 +104,7 @@ export function FlashcardPreviewItem({
   return (
     <AccordionItem
       value={`card-${index}`}
+      data-testid={`generate-card-item-${index}`}
       className={cn("border rounded-lg px-4", hasErrors && "border-destructive", !isSelected && "opacity-60")}
     >
       <div className="flex items-start gap-3 py-4">
