@@ -43,7 +43,12 @@ function DeckCardSkeleton() {
  */
 export function DecksSkeleton({ count = 6 }: DecksSkeletonProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-label="Ładowanie talii...">
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      role="status"
+      aria-label="Ładowanie talii..."
+      data-testid="decks-skeleton"
+    >
       {Array.from({ length: count }).map((_, index) => (
         <DeckCardSkeleton key={index} />
       ))}

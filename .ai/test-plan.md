@@ -233,6 +233,8 @@
 
 ### 5.4 Talie (Decks)
 
+**Konwencja selektorów (data-testid) dla Decks:** `decks-page`, `decks-heading`, `decks-create-button`, `decks-grid`, `decks-empty-state`, `decks-empty-state-cta`, `decks-skeleton`, `deck-card`, `deck-card-name`, `deck-card-start-learning`, `deck-card-actions-menu`, `deck-dialog`, `deck-dialog-name`, `deck-dialog-description`, `deck-dialog-submit`, `deck-dialog-cancel`. Format: `decks-{element}` lub `deck-{element}` (dla pojedynczej talii/dialogu), kebab-case. Użycie w Page Object: `await page.getByTestId('decks-heading')`. Selektorów używać wyłącznie w Page Objects, nie w plikach spec.
+
 | ID | Scenariusz | Kroki | Oczekiwany rezultat | Typ |
 |----|------------|--------|----------------------|-----|
 | DECK-01 | Lista talii | GET /api/decks | 200, decks[] | Integracja |
@@ -241,6 +243,7 @@
 | DECK-04 | Dodanie kart do talii manual | POST /api/decks/:id/cards (card_ids[]) | 200, added, card_count | Integracja |
 | DECK-05 | Usunięcie karty z talii | DELETE /api/decks/:id/cards/:card_id | 200, card_count zmniejszony | Integracja |
 | DECK-06 | E2E: tworzenie talii i dodanie kart | Decks → Create Deck → Deck Detail → Search cards → Add selected | Talia z kartami widoczna na liście | E2E |
+| DECK-07 | E2E: widok strony talii (zalogowany) | GET /app/decks z sesją | 200, widoczny nagłówek "Moje Talie", przycisk "Utwórz talię", empty state lub siatka talii | E2E |
 
 ### 5.5 Tagi (admin w przyszłości)
 

@@ -38,6 +38,7 @@ export function EmptyState({ variant, onCreateClick }: EmptyStateProps) {
       className="flex flex-col items-center justify-center py-16 px-4 text-center"
       role="status"
       aria-label={config.title}
+      data-testid="decks-empty-state"
     >
       <div className="rounded-full bg-muted p-4 mb-4">
         <Icon className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
@@ -45,7 +46,7 @@ export function EmptyState({ variant, onCreateClick }: EmptyStateProps) {
       <h3 className="text-lg font-semibold mb-2">{config.title}</h3>
       <p className="text-muted-foreground max-w-md mb-6">{config.description}</p>
       {config.showCTA && onCreateClick && (
-        <Button onClick={onCreateClick} className="gap-2">
+        <Button onClick={onCreateClick} className="gap-2" data-testid="decks-empty-state-cta">
           <Plus className="h-4 w-4" aria-hidden="true" />
           {config.ctaLabel}
         </Button>

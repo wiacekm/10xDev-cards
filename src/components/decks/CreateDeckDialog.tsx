@@ -103,7 +103,7 @@ export function CreateDeckDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[500px]" data-testid="deck-dialog">
         <DialogHeader>
           <DialogTitle>Utwórz nową talię</DialogTitle>
           <DialogDescription>
@@ -123,6 +123,7 @@ export function CreateDeckDialog({
               {...register("name")}
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "name-error" : undefined}
+              data-testid="deck-dialog-name"
             />
             <div className="flex justify-between text-xs">
               {errors.name ? (
@@ -141,7 +142,13 @@ export function CreateDeckDialog({
           {/* Description field */}
           <div className="space-y-2">
             <Label htmlFor="description">Opis</Label>
-            <Textarea id="description" placeholder="Opcjonalny opis talii" {...register("description")} rows={3} />
+            <Textarea
+              id="description"
+              placeholder="Opcjonalny opis talii"
+              {...register("description")}
+              rows={3}
+              data-testid="deck-dialog-description"
+            />
             <div className="flex justify-end text-xs">
               <span className="text-muted-foreground">
                 {descriptionValue?.length || 0}/{MAX_DECK_DESCRIPTION_LENGTH}
@@ -164,10 +171,15 @@ export function CreateDeckDialog({
               variant="ghost"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting || createDeck.isPending}
+              data-testid="deck-dialog-cancel"
             >
               Anuluj
             </Button>
-            <Button type="submit" disabled={!isFormValid || isSubmitting || createDeck.isPending}>
+            <Button
+              type="submit"
+              disabled={!isFormValid || isSubmitting || createDeck.isPending}
+              data-testid="deck-dialog-submit"
+            >
               {(isSubmitting || createDeck.isPending) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Utwórz talię
             </Button>

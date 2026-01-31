@@ -10,7 +10,12 @@ import type { DecksGridProps } from "./types";
  */
 export function DecksGrid({ decks, onStartLearning, onEdit, onDelete, onViewDetails }: DecksGridProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="list" aria-label="Lista talii">
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+      role="list"
+      aria-label="Lista talii"
+      data-testid="decks-grid"
+    >
       {decks.map((deck) => (
         <div key={deck.id} role="listitem">
           <DeckCard

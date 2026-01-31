@@ -52,7 +52,10 @@ export function DeckCard({ deck, onStartLearning, onEdit, onDelete, onViewDetail
   // Note: In production, you'd want due_count from API. For now we'll assume cards are available
 
   return (
-    <Card className={cn("flex flex-col transition-shadow hover:shadow-md", deck.is_archived && "opacity-60")}>
+    <Card
+      className={cn("flex flex-col transition-shadow hover:shadow-md", deck.is_archived && "opacity-60")}
+      data-testid="deck-card"
+    >
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-1 min-w-0 flex-1">
@@ -61,6 +64,7 @@ export function DeckCard({ deck, onStartLearning, onEdit, onDelete, onViewDetail
                 onClick={onViewDetails}
                 className="text-left hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded"
                 aria-label={`Zobacz szczegóły talii ${deck.name}`}
+                data-testid="deck-card-name"
               >
                 {deck.name}
               </button>
@@ -77,6 +81,7 @@ export function DeckCard({ deck, onStartLearning, onEdit, onDelete, onViewDetail
                 size="icon"
                 className="h-8 w-8 flex-shrink-0"
                 aria-label={`Opcje dla talii ${deck.name}`}
+                data-testid="deck-card-actions-menu"
               >
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
@@ -119,6 +124,7 @@ export function DeckCard({ deck, onStartLearning, onEdit, onDelete, onViewDetail
           className="w-full gap-2"
           aria-label={`Rozpocznij naukę talii ${deck.name}`}
           title={deck.is_archived ? "Talia jest zarchiwizowana" : !hasDueCards ? "Brak kart w talii" : undefined}
+          data-testid="deck-card-start-learning"
         >
           <Play className="h-4 w-4" />
           Rozpocznij naukę

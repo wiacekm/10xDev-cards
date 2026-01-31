@@ -148,7 +148,7 @@ export function DecksListContent({ initialTags }: DecksListProps) {
   const emptyVariant = hasActiveFilters ? "no-results" : "no-decks";
 
   return (
-    <div className="flex flex-col gap-6" role="main">
+    <div className="flex flex-col gap-6" role="main" data-testid="decks-page">
       {/* Header with title, filters and create button */}
       <DecksHeader
         onCreateClick={handleCreateClick}
